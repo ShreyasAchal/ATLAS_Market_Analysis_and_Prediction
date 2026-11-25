@@ -1,0 +1,12 @@
+{
+  "version": "0.2.2",
+  "ai_provider": "groq",
+  "groq_model": "openai/gpt-oss-120b",
+  "openrouter_model": "",
+  "max_documents_per_run": 3,
+  "max_ai_calls_per_day": 12,
+  "max_document_chars": 10000,
+  "bullish_threshold": 0.55,
+  "low_upward_threshold": 0.45,
+  "news_window_days": 10
+}

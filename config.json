@@ -1,0 +1,18 @@
+{
+  "horizon_sessions": 5,
+  "symbol": "CL=F",
+  "calendar": "CMEGlobex_CL",
+  "timezone": "America/New_York",
+  "price_field": "close",
+  "cutoff": "end_of_labelled_date",
+  "completion_grace_minutes": 30,
+  "train_fraction": 0.6,
+  "validation_fraction": 0.2,
+  "logistic_C_candidates": [0.1, 1.0, 10.0],
+  "threshold": 0.5,
+  "random_state": 42,
+  "min_train_rows": 250,
+  "cache_hours": 6,
+  "news_article_limit_per_feed": 2,
+  "evaluation_status": "exploratory_unverified_contract_mapping"
+}
