@@ -155,10 +155,6 @@ The default AI configuration uses Groq with `openai/gpt-oss-120b`. No
 paid OpenAI account is required. Provider access, model availability and
 request quotas still apply.
 
-> **Important:** Never commit API keys, `.env` files, passwords or other
-> credentials to GitHub. Configure them locally through the setup
-> process.
-
 ------------------------------------------------------------------------
 
 ## How to install and run
