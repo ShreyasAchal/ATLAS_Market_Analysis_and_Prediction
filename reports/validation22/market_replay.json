@@ -1,0 +1,8 @@
+{
+  "verified_at": "2026-11-22T22:44:37.688622+00:00",
+  "model_id": "market_b55f45589ad2440f",
+  "feature_replay": "passed",
+  "prediction_replay": "passed",
+  "rows_compared": 415,
+  "maximum_absolute_probability_difference": 0.0
+}

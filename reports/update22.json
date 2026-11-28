@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-11-25T09:44:52.652322+00:00",
+  "market_updated": true,
+  "finz_status": "ok",
+  "evidence_documents": {
+    "fundamentals": 6,
+    "macro_news": 9
+  },
+  "ai_methods": {
+    "fundamentals": "AI partial signals",
+    "macro_news": "AI partial signals",
+    "market": "Statistical market model"
+  },
+  "forecast_id": "350304896c80743e338b49ae"
+}

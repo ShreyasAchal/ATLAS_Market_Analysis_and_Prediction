@@ -1,0 +1,232 @@
+{
+  "provider": "finzdata",
+  "retrieved_at": "2026-11-25T09:41:48.507143+00:00",
+  "sha256": "d97faeddcac391c7910c181d29320a8d009590f8b593f1924feee1456153b8e0",
+  "quality": {
+    "rejected": [
+      {
+        "contract": "CLF27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLF28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLF29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLG27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLG28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLG29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLH27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLH28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLH29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLJ27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLJ28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLJ29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLK27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLK28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLK29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLM27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLM28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLM29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLN27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLN28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLN29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLQ27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLQ28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLQ29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLU27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLU28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLU29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLV27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLV28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLV29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLX27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLX28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLX29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLZ27",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLZ28",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      },
+      {
+        "contract": "CLZ29",
+        "date": "2026-11-23T00:00:00",
+        "status": "preliminary"
+      }
+    ],
+    "missing_sessions_by_contract": {
+      "CLF27": [],
+      "CLF28": [],
+      "CLF29": [],
+      "CLG27": [],
+      "CLG28": [],
+      "CLG29": [],
+      "CLH27": [],
+      "CLH28": [],
+      "CLH29": [],
+      "CLJ27": [],
+      "CLJ28": [],
+      "CLJ29": [],
+      "CLK27": [],
+      "CLK28": [],
+      "CLK29": [],
+      "CLM27": [],
+      "CLM28": [],
+      "CLM29": [],
+      "CLN27": [],
+      "CLN28": [],
+      "CLN29": [],
+      "CLQ27": [],
+      "CLQ28": [],
+      "CLQ29": [],
+      "CLU27": [],
+      "CLU28": [],
+      "CLU29": [],
+      "CLV27": [],
+      "CLV28": [],
+      "CLV29": [],
+      "CLX27": [],
+      "CLX28": [],
+      "CLX29": [],
+      "CLZ26": [],
+      "CLZ27": [],
+      "CLZ28": [],
+      "CLZ29": []
+    },
+    "strict_evaluation_allowed": false,
+    "note": "Provider final flags checked; expiry and exchange timing still need validation. Display only, not the Yahoo model input."
+  },
+  "rows": 703,
+  "status": "ok"
+}

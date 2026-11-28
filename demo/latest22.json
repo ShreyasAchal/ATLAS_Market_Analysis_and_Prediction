@@ -1,0 +1,446 @@
+{
+  "baseline_combined": {
+    "agreement": "1 upward, 1 downward, 1 no clear direction.",
+    "coverage": 3,
+    "direction": "no_clear_direction",
+    "notice": "Equal-weight directional vote, not a probability or validated confidence score. Shared AI models and related sources are not independent confirmations.",
+    "score": 0.0,
+    "status": "three_components",
+    "weights": {
+      "fundamentals": 0.3333333333333333,
+      "macro_news": 0.3333333333333333,
+      "market": 0.3333333333333333
+    }
+  },
+  "combined": {
+    "ai_issue": "AI synthesis disabled or fewer than two usable components",
+    "coverage": 3,
+    "direction": "no_clear_direction",
+    "evidence_sufficient": true,
+    "explanation": "Available component estimates are averaged using fixed evidence-quality weights. These weights have not been learned from forecast performance.",
+    "method": "Quality-weighted fallback",
+    "notice": "Shared sources/models are correlated. Weighting does not prove accuracy.",
+    "probability_higher": 0.5,
+    "probability_kind": "Heuristic pooled estimate; not calibrated",
+    "status": "three_components",
+    "weights": {
+      "fundamentals": 0.25,
+      "macro_news": 0.25,
+      "market": 0.5
+    }
+  },
+  "components": {
+    "fundamentals": {
+      "ai_issue": "AI disabled explicitly for this run",
+      "counterarguments": [
+        "These assumed relationships can reverse; supply shocks and already-priced expectations may dominate."
+      ],
+      "direction": "downward",
+      "evidence_sufficient": true,
+      "explanation": "Simple fallback rule: inventory and production decreases vote upward; increases vote downward. Opposing signs cancel. It ignores expectations, seasonality and demand.",
+      "facts": [
+        {
+          "claim": "Inventory and production changes are compared with the previous week, without a consensus-surprise assumption.",
+          "quote": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 417.797, previous 414.417, change 3.38 million barrels; observation week 2026-11-13.\nU.S. crude oil domestic production: current 14032, previous 14013, change 19 thousand barrels/day; observation week 2026-11-13.",
+          "source_id": "076774316c5df5b139f1"
+        }
+      ],
+      "human_reviewed": false,
+      "invalidation": "New reports, opposite market responses or stale inputs would invalidate this simple outlook.",
+      "method": "Rule-based fallback",
+      "probability_higher": 0.45,
+      "probability_kind": "Rule-based illustrative estimate; not an AI forecast or calibrated probability",
+      "quality": {
+        "label": "Limited",
+        "reasons": [
+          "Simple rules ignore expectations and competing mechanisms"
+        ],
+        "weight": 0.25
+      },
+      "status": "rule_fallback"
+    },
+    "macro_news": {
+      "ai_issue": "AI disabled explicitly for this run",
+      "counterarguments": [
+        "These assumed relationships can reverse; supply shocks and already-priced expectations may dominate."
+      ],
+      "direction": "no_clear_direction",
+      "evidence_sufficient": true,
+      "explanation": "Simple fallback rule: a weaker dollar and lower two-year yield vote upward for crude; increases vote downward. This is a simplified macro proxy, not news reasoning or a fitted model.",
+      "facts": [
+        {
+          "claim": "The change over five reported observations supplies one mechanical vote.",
+          "quote": "US two-year Treasury yield: 4.76 on 2026-11-19, versus 4.86 on 2026-11-12; change over five observations -0.1. This is current-vintage downloaded data, not a historical release reconstruction.",
+          "source_id": "b54fb510aef221d6bafc"
+        },
+        {
+          "claim": "The change over five reported observations supplies one mechanical vote.",
+          "quote": "Broad US dollar index: 122.65 on 2026-11-13, versus 121.506 on 2026-11-05; change over five observations 1.1442. This is current-vintage downloaded data, not a historical release reconstruction.",
+          "source_id": "168be446ce76b2817a34"
+        }
+      ],
+      "human_reviewed": false,
+      "invalidation": "New reports, opposite market responses or stale inputs would invalidate this simple outlook.",
+      "method": "Rule-based fallback",
+      "probability_higher": 0.5,
+      "probability_kind": "Rule-based illustrative estimate; not an AI forecast or calibrated probability",
+      "quality": {
+        "label": "Limited",
+        "reasons": [
+          "Simple rules ignore expectations and competing mechanisms"
+        ],
+        "weight": 0.25
+      },
+      "status": "rule_fallback"
+    },
+    "market": {
+      "contributions": [
+        {
+          "feature": "ma_gap_20",
+          "log_odds_contribution": -0.1790865990179608,
+          "value": -8.1354965209961
+        },
+        {
+          "feature": "volatility_20",
+          "log_odds_contribution": 0.11386982527547881,
+          "value": 2.9470158148409222
+        },
+        {
+          "feature": "change_5",
+          "log_odds_contribution": 0.10642865915575506,
+          "value": -5.149993896484375
+        },
+        {
+          "feature": "range_1",
+          "log_odds_contribution": -0.04971174454238153,
+          "value": 3.2900009155273438
+        },
+        {
+          "feature": "ma_gap_5",
+          "log_odds_contribution": 0.024795931111428634,
+          "value": -0.9119979858398466
+        },
+        {
+          "feature": "volume_log_change_5",
+          "log_odds_contribution": 0.002429352102388287,
+          "value": 0.31087860373447285
+        },
+        {
+          "feature": "change_1",
+          "log_odds_contribution": -0.001517933318617246,
+          "value": 0.20000457763671875
+        }
+      ],
+      "counterarguments": [
+        "The development evaluation has not established a convincing advantage over a simple baseline."
+      ],
+      "direction": "upward",
+      "evidence_sufficient": true,
+      "explanation": "A logistic regression combines historical price features. Its probability is exploratory and uncalibrated; the directional vote uses 45% / 55% bands.",
+      "inputs": {
+        "change_1": 0.20000457763671875,
+        "change_5": -5.149993896484375,
+        "ma_gap_20": -8.1354965209961,
+        "ma_gap_5": -0.9119979858398466,
+        "range_1": 3.2900009155273438,
+        "volatility_20": 2.9470158148409222,
+        "volume_log_change_5": 0.31087860373447285
+      },
+      "intercept": 0.2096928081264822,
+      "invalidation": "Unexpected news, contract rolls or missing price inputs can weaken this estimate.",
+      "method": "Statistical market model",
+      "model_id": "market_b55f45589ad2440f",
+      "probability_higher": 0.556482952904075,
+      "probability_kind": "Uncalibrated statistical estimate",
+      "quality": {
+        "label": "Limited",
+        "reasons": [
+          "Development evaluation has not shown a convincing advantage over baseline",
+          "Historical contract mapping remains unresolved"
+        ],
+        "weight": 0.5
+      },
+      "short_feature_fallback": false,
+      "status": "assessed"
+    }
+  },
+  "forecast_id": "0bb6052f3979763bacb1cd1c",
+  "generated_at": "2026-11-22T22:49:26.517893+00:00",
+  "generated_before_first_target_open": true,
+  "horizon_sessions": 5,
+  "id": "d84692d69a31cacf76e3b602",
+  "information_cutoff": "2026-11-22T22:49:26.470795+00:00",
+  "issues": [],
+  "outcome_session": "2026-11-27",
+  "price_definition": "Yahoo CL=F provider close, unresolved historical contracts/rolls",
+  "reference_age_sessions": 0,
+  "reference_price": 83.41000366210938,
+  "reference_session": "2026-11-20",
+  "source_checks": [
+    {
+      "status": "offline_cache",
+      "title": "eia_weekly_index",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_issue_20261118",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/wpsr_2026_11_18.php"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_archive_9937d7a68d70b5a1",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/summary.txt"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_archive_e21b596176f2c4b9",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/table1.csv"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_issue_20261112",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/wpsr_2026_11_12.php"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_archive_d538289520dcbfbe",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/summary.txt"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_archive_ec3b1c9cf6479186",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/table1.csv"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_issue_20261104",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/wpsr_2026_11_04.php"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_archive_94414e0f1211fd80",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/summary.txt"
+    },
+    {
+      "status": "offline_cache",
+      "title": "eia_archive_63aa151caaa4c456",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/table1.csv"
+    },
+    {
+      "status": "usable_numeric_data",
+      "title": "Broad US dollar index",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+    },
+    {
+      "status": "usable_numeric_data",
+      "title": "US two-year Treasury yield",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+    },
+    {
+      "status": "offline_cache",
+      "title": "oilprice_rss",
+      "url": "https://oilprice.com/rss/main"
+    },
+    {
+      "status": "offline_cache",
+      "title": "news_ba84295befe06fab",
+      "url": "https://oilprice.com/Energy/Energy-General/Oil-Prices-Caught-Between-a-Looming-Glut-and-Middle-East-Turmoil.html"
+    },
+    {
+      "status": "publisher_summary_only",
+      "title": "Oil Prices Caught Between a Looming Glut and Middle East Turmoil"
+    },
+    {
+      "status": "offline_cache",
+      "title": "news_a10e2e4b6fbbbed3",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Saudi-Arabia-Expands-Oil-Storage-in-Japan-as-Tokyo-Restocks.html"
+    },
+    {
+      "status": "publisher_summary_only",
+      "title": "Saudi Arabia Expands Oil Storage in Japan as Tokyo Restocks"
+    },
+    {
+      "status": "offline_cache",
+      "title": "news_f98dc9e2612c1168",
+      "url": "https://oilprice.com/Energy/Energy-General/US-Oil-Drillers-Pick-Up-the-Pace-Just-as-Oil-Prices-Fall.html"
+    },
+    {
+      "status": "publisher_summary_only",
+      "title": "U.S. Oil Drillers Pick Up the Pace Just as Oil Prices Fall"
+    },
+    {
+      "reason": "No verified cached response for cnbc_energy_rss. Run collect online first.",
+      "status": "failed",
+      "title": "cnbc_energy_rss",
+      "url": "https://www.cnbc.com/id/19836768/device/rss/rss.html"
+    }
+  ],
+  "sources": {
+    "fundamentals": [
+      {
+        "available_at": "2026-11-22T21:09:42.599697+00:00",
+        "event_group": "eia_2026-11-18",
+        "fetch_mode": "offline_cache",
+        "id": "cedc58dfe5b1b5131118",
+        "kind": "eia_summary",
+        "published_at": "2026-11-18T00:00:00-05:00",
+        "text": "For the week ending November 13, 2026, U.S. refineries processed 16.9 million barrels per day (b/d), down 129,000 b/d from the previous week, at 95.7% capacity utilization. Gasoline output averaged 9.4 million b/d, and distillate production increased to 5.2 million b/d. \r\n\r\nCrude oil imports decreased 1.1 million b/d to 5.6 million b/d, although the four-week average of 6.3 million b/d is 13.0% above the year-ago level. Gasoline imports averaged 533,000 b/d; distillate imports averaged 133,000 b/d. \r\n\r\nCommercial crude oil inventories (excluding the Strategic Petroleum Reserve) increased 3.4 million barrels to 417.8 million barrels, 3% below the five-year average. Gasoline inventories increased 5.2 million barrels, 3% above the five-year average. Distillate inventories increased 1.6 million barrels, 7% below the five-year average. Propane/propylene inventories remained unchanged, 12% above the five-year average. Total commercial petroleum inventories increased by 9.2 million barrels for the week.\r\n\r\nOver the past four weeks, total product supplied averaged 20.6 million b/d, down 0.3% year over year. The four-week average for gasoline product supplied decreased 1.8% year over year to 8.7 million b/d, while the four-week average for distillate product supplied increased 4.3% to 4.0 million b/d. The four-week average for jet fuel product supplied increased 0.3% year over year.",
+        "title": "EIA weekly summary \u2014 18 Nov 2026",
+        "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/summary.txt"
+      },
+      {
+        "available_at": "2026-11-22T21:09:50.522359+00:00",
+        "event_group": "eia_2026-11-18",
+        "fetch_mode": "offline_cache",
+        "id": "076774316c5df5b139f1",
+        "kind": "eia_table",
+        "published_at": "2026-11-18T00:00:00-05:00",
+        "rows": [
+          {
+            "label": "Commercial (Excluding SPR)",
+            "observation_date": "2026-11-13",
+            "previous_value": 414.417,
+            "unit": "million barrels",
+            "value": 417.797
+          },
+          {
+            "label": "U.S. crude oil domestic production",
+            "observation_date": "2026-11-13",
+            "previous_value": 14013.0,
+            "unit": "thousand barrels/day",
+            "value": 14032.0
+          }
+        ],
+        "text": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 417.797, previous 414.417, change 3.38 million barrels; observation week 2026-11-13.\nU.S. crude oil domestic production: current 14032, previous 14013, change 19 thousand barrels/day; observation week 2026-11-13.",
+        "title": "EIA weekly figures \u2014 18 Nov 2026",
+        "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/table1.csv"
+      },
+      {
+        "available_at": "2026-11-22T21:10:05.901571+00:00",
+        "event_group": "eia_2026-11-12",
+        "fetch_mode": "offline_cache",
+        "id": "e10f5a89cdb60312efe5",
+        "kind": "eia_summary",
+        "published_at": "2026-11-12T00:00:00-05:00",
+        "text": "For the week ending November 06, 2026, U.S. refineries processed 17.0 million barrels per day (b/d), up 322,000 b/d from the previous week, at 95.2% capacity utilization. Gasoline output averaged 9.6 million b/d, and distillate production decreased to 5.1 million b/d. \r\n\r\nCrude oil imports increased 325,000 b/d to 6.7 million b/d, and the four-week average of 6.3 million b/d is 14.0% above the year-ago level. Gasoline imports averaged 202,000 b/d; distillate imports averaged 99,000 b/d. \r\n\r\nCommercial crude oil inventories (excluding the Strategic Petroleum Reserve) increased 4.7 million barrels to 414.4 million barrels, 4% below the five-year average. Gasoline inventories increased 1.8 million barrels, 1% above the five-year average. Distillate inventories increased 4.1 million barrels, 8% below the five-year average. Propane/propylene inventories increased 0.1 million barrels, 12% above the five-year average. Total commercial petroleum inventories increased by 11.4 million barrels for the week.\r\n\r\nOver the past four weeks, total product supplied averaged 20.8 million b/d, up 0.9% year over year. The four-week average for gasoline product supplied decreased 1.0% year over year to 8.7 million b/d, while the four-week average for distillate product supplied increased 4.2% to 3.9 million b/d. The four-week average for jet fuel product supplied increased 1.8% year over year.",
+        "title": "EIA weekly summary \u2014 12 Nov 2026",
+        "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/summary.txt"
+      },
+      {
+        "available_at": "2026-11-22T21:10:13.705607+00:00",
+        "event_group": "eia_2026-11-12",
+        "fetch_mode": "offline_cache",
+        "id": "1234fd121baa28f14647",
+        "kind": "eia_table",
+        "published_at": "2026-11-12T00:00:00-05:00",
+        "rows": [
+          {
+            "label": "Commercial (Excluding SPR)",
+            "observation_date": "2026-11-06",
+            "previous_value": 409.76,
+            "unit": "million barrels",
+            "value": 414.417
+          },
+          {
+            "label": "U.S. crude oil domestic production",
+            "observation_date": "2026-11-06",
+            "previous_value": 14003.0,
+            "unit": "thousand barrels/day",
+            "value": 14013.0
+          }
+        ],
+        "text": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 414.417, previous 409.76, change 4.657 million barrels; observation week 2026-11-06.\nU.S. crude oil domestic production: current 14013, previous 14003, change 10 thousand barrels/day; observation week 2026-11-06.",
+        "title": "EIA weekly figures \u2014 12 Nov 2026",
+        "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/table1.csv"
+      },
+      {
+        "available_at": "2026-11-22T21:10:29.290907+00:00",
+        "event_group": "eia_2026-11-04",
+        "fetch_mode": "offline_cache",
+        "id": "af79130ca3462ca4affe",
+        "kind": "eia_summary",
+        "published_at": "2026-11-04T00:00:00-05:00",
+        "text": "For the week ending October 30, 2026, U.S. refineries processed 16.7 million barrels per day (b/d), up 199,000 b/d from the previous week, at 94.5% capacity utilization. Gasoline output averaged 9.7 million b/d, and distillate production decreased to 5.2 million b/d. \r\n\r\nCrude oil imports decreased 1,000 b/d to 6.4 million b/d, although the four-week average of 6.1 million b/d is 9.5% above the year-ago level. Gasoline imports averaged 351,000 b/d; distillate imports averaged 117,000 b/d. \r\n\r\nCommercial crude oil inventories (excluding the Strategic Petroleum Reserve) decreased 0.9 million barrels to 409.8 million barrels, 4% below the five-year average. Gasoline inventories decreased 0.2 million barrels, 2% below the five-year average. Distillate inventories decreased 3.6 million barrels, 13% below the five-year average. Propane/propylene inventories decreased 1.6 million barrels, 10% above the five-year average. Total commercial petroleum inventories decreased by 8.2 million barrels for the week.\r\n\r\nOver the past four weeks, total product supplied averaged 21.2 million b/d, up 4.2% year over year. The four-week average for gasoline product supplied decreased 0.4% year over year to 8.6 million b/d, while the four-week average for distillate product supplied increased 8.7% to 4.2 million b/d. The four-week average for jet fuel product supplied decreased 2.8% year over year.",
+        "title": "EIA weekly summary \u2014 04 Nov 2026",
+        "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/summary.txt"
+      },
+      {
+        "available_at": "2026-11-22T21:10:37.436140+00:00",
+        "event_group": "eia_2026-11-04",
+        "fetch_mode": "offline_cache",
+        "id": "7278220282aa0701fce6",
+        "kind": "eia_table",
+        "published_at": "2026-11-04T00:00:00-05:00",
+        "rows": [
+          {
+            "label": "Commercial (Excluding SPR)",
+            "observation_date": "2026-10-30",
+            "previous_value": 410.625,
+            "unit": "million barrels",
+            "value": 409.76
+          },
+          {
+            "label": "U.S. crude oil domestic production",
+            "observation_date": "2026-10-30",
+            "previous_value": 13992.0,
+            "unit": "thousand barrels/day",
+            "value": 14003.0
+          }
+        ],
+        "text": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 409.76, previous 410.625, change -0.865 million barrels; observation week 2026-10-30.\nU.S. crude oil domestic production: current 14003, previous 13992, change 11 thousand barrels/day; observation week 2026-10-30.",
+        "title": "EIA weekly figures \u2014 04 Nov 2026",
+        "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/table1.csv"
+      }
+    ],
+    "macro_news": [
+      {
+        "available_at": "2026-11-22T18:41:51.005542+00:00",
+        "change": -0.10000000000000053,
+        "event_group": "fred_yield",
+        "fetch_mode": "network",
+        "id": "b54fb510aef221d6bafc",
+        "kind": "macro_table",
+        "normalized_title": "us two year treasury yield",
+        "published_at": null,
+        "series": "fred_yield",
+        "text": "US two-year Treasury yield: 4.76 on 2026-11-19, versus 4.86 on 2026-11-12; change over five observations -0.1. This is current-vintage downloaded data, not a historical release reconstruction.",
+        "title": "US two-year Treasury yield",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+      },
+      {
+        "available_at": "2026-11-22T18:41:46.204427+00:00",
+        "change": 1.1441999999999979,
+        "event_group": "fred_dollar",
+        "fetch_mode": "network",
+        "id": "168be446ce76b2817a34",
+        "kind": "macro_table",
+        "normalized_title": "broad us dollar index",
+        "published_at": null,
+        "series": "fred_dollar",
+        "text": "Broad US dollar index: 122.65 on 2026-11-13, versus 121.506 on 2026-11-05; change over five observations 1.1442. This is current-vintage downloaded data, not a historical release reconstruction.",
+        "title": "Broad US dollar index",
+        "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+      }
+    ]
+  },
+  "strict_evaluation_allowed": false,
+  "version_id": "d6fb70cfb9cf37f19a6d",
+  "weighted_combined": {
+    "coverage": 3,
+    "direction": "no_clear_direction",
+    "evidence_sufficient": true,
+    "explanation": "Available component estimates are averaged using fixed evidence-quality weights. These weights have not been learned from forecast performance.",
+    "method": "Quality-weighted fallback",
+    "notice": "Shared sources/models are correlated. Weighting does not prove accuracy.",
+    "probability_higher": 0.5,
+    "probability_kind": "Heuristic pooled estimate; not calibrated",
+    "status": "three_components",
+    "weights": {
+      "fundamentals": 0.25,
+      "macro_news": 0.25,
+      "market": 0.5
+    }
+  },
+  "demonstration_notice": "Historical real-source rules-only snapshot. No live or simulated AI judgment is included."
+}

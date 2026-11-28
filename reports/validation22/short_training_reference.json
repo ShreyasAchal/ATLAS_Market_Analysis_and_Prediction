@@ -1,0 +1,57 @@
+{
+  "model_id": "short_b1edb9e3e7fb693f",
+  "features": [
+    "change_1",
+    "change_5",
+    "range_1"
+  ],
+  "selected_C": 10.0,
+  "test": {
+    "n": 412,
+    "higher_fraction": 0.5097087378640777,
+    "accuracy": 0.5169902912621359,
+    "balanced_accuracy": 0.5081801037246582,
+    "brier_score": 0.25151740571924536,
+    "confusion_matrix_labels": [
+      "not higher",
+      "higher"
+    ],
+    "confusion_matrix": [
+      [
+        11,
+        191
+      ],
+      [
+        8,
+        202
+      ]
+    ]
+  },
+  "baseline_test": {
+    "n": 412,
+    "higher_fraction": 0.5097087378640777,
+    "accuracy": 0.5097087378640777,
+    "balanced_accuracy": 0.5,
+    "brier_score": 0.2528282840585334,
+    "confusion_matrix_labels": [
+      "not higher",
+      "higher"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        202
+      ],
+      [
+        0,
+        210
+      ]
+    ]
+  },
+  "splits": {
+    "train": 1231,
+    "validation": 407,
+    "test": 412
+  },
+  "notice": "Fallback only when long-window features are missing. Different eligible dates; not a paired superiority comparison."
+}

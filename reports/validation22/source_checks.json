@@ -1,0 +1,166 @@
+{
+  "collected_at": "2026-11-22T22:49:26.371920+00:00",
+  "source_policy": "Fixed EIA/FRED/Federal Reserve/OilPrice RSS/CNBC energy RSS pool; no broad search discovery. News availability is not guaranteed.",
+  "checks": [
+    {
+      "title": "eia_weekly_index",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_issue_20261118",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/wpsr_2026_11_18.php",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_archive_9937d7a68d70b5a1",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/summary.txt",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_archive_e21b596176f2c4b9",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/table1.csv",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_issue_20261112",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/wpsr_2026_11_12.php",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_archive_d538289520dcbfbe",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/summary.txt",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_archive_ec3b1c9cf6479186",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/table1.csv",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_issue_20261104",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/wpsr_2026_11_04.php",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_archive_94414e0f1211fd80",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/summary.txt",
+      "status": "offline_cache"
+    },
+    {
+      "title": "eia_archive_63aa151caaa4c456",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/table1.csv",
+      "status": "offline_cache"
+    },
+    {
+      "title": "Broad US dollar index",
+      "status": "usable_numeric_data",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+    },
+    {
+      "title": "US two-year Treasury yield",
+      "status": "usable_numeric_data",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+    },
+    {
+      "title": "oilprice_rss",
+      "url": "https://oilprice.com/rss/main",
+      "status": "offline_cache"
+    },
+    {
+      "title": "news_ba84295befe06fab",
+      "url": "https://oilprice.com/Energy/Energy-General/Oil-Prices-Caught-Between-a-Looming-Glut-and-Middle-East-Turmoil.html",
+      "status": "offline_cache"
+    },
+    {
+      "title": "Oil Prices Caught Between a Looming Glut and Middle East Turmoil",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_a10e2e4b6fbbbed3",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Saudi-Arabia-Expands-Oil-Storage-in-Japan-as-Tokyo-Restocks.html",
+      "status": "offline_cache"
+    },
+    {
+      "title": "Saudi Arabia Expands Oil Storage in Japan as Tokyo Restocks",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_f98dc9e2612c1168",
+      "url": "https://oilprice.com/Energy/Energy-General/US-Oil-Drillers-Pick-Up-the-Pace-Just-as-Oil-Prices-Fall.html",
+      "status": "offline_cache"
+    },
+    {
+      "title": "U.S. Oil Drillers Pick Up the Pace Just as Oil Prices Fall",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "cnbc_energy_rss",
+      "url": "https://www.cnbc.com/id/19836768/device/rss/rss.html",
+      "status": "failed",
+      "reason": "No verified cached response for cnbc_energy_rss. Run collect online first."
+    }
+  ],
+  "news_articles": 3,
+  "eligible_counts": {
+    "fundamentals": 6,
+    "macro_news": 5
+  },
+  "sources": [
+    {
+      "title": "EIA weekly summary \u2014 18 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/summary.txt",
+      "kind": "eia_summary"
+    },
+    {
+      "title": "EIA weekly figures \u2014 18 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/table1.csv",
+      "kind": "eia_table"
+    },
+    {
+      "title": "EIA weekly summary \u2014 12 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/summary.txt",
+      "kind": "eia_summary"
+    },
+    {
+      "title": "EIA weekly figures \u2014 12 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/table1.csv",
+      "kind": "eia_table"
+    },
+    {
+      "title": "EIA weekly summary \u2014 04 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/summary.txt",
+      "kind": "eia_summary"
+    },
+    {
+      "title": "EIA weekly figures \u2014 04 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/table1.csv",
+      "kind": "eia_table"
+    },
+    {
+      "title": "US two-year Treasury yield",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+      "kind": "macro_table"
+    },
+    {
+      "title": "Broad US dollar index",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "kind": "macro_table"
+    },
+    {
+      "title": "Oil Prices Caught Between a Looming Glut and Middle East Turmoil (publisher RSS summary)",
+      "url": "https://oilprice.com/Energy/Energy-General/Oil-Prices-Caught-Between-a-Looming-Glut-and-Middle-East-Turmoil.html",
+      "kind": "news_summary"
+    },
+    {
+      "title": "Saudi Arabia Expands Oil Storage in Japan as Tokyo Restocks (publisher RSS summary)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Saudi-Arabia-Expands-Oil-Storage-in-Japan-as-Tokyo-Restocks.html",
+      "kind": "news_summary"
+    },
+    {
+      "title": "U.S. Oil Drillers Pick Up the Pace Just as Oil Prices Fall (publisher RSS summary)",
+      "url": "https://oilprice.com/Energy/Energy-General/US-Oil-Drillers-Pick-Up-the-Pace-Just-as-Oil-Prices-Fall.html",
+      "kind": "news_summary"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "2.2",
+  "tests": 50,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "fresh_python_312_environment": "installation and pip check passed",
+  "ai_transport_validation": "simulated responses only; private live keys unavailable",
+  "market_replay_rows": 415,
+  "maximum_probability_difference": 0.0,
+  "ui_validation": "Streamlit AppTest navigation/dialogs/authentication; no browser visual screenshot claimed",
+  "windows_execution": "not executed in this Linux environment",
+  "source_run": "recent real cached EIA/FRED/OilPrice evidence; explicit rules-only output"
+}

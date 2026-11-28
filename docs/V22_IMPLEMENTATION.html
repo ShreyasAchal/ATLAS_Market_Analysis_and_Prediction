@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS V2.2</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#172b42}h1,h2,h3{color:#116957}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #ccd6df;padding:10px;text-align:left}th{background:#edf6f4}pre{background:#edf1f6;padding:16px;overflow:auto}code{font-size:.9em}a{color:#156682}.toc{padding:14px;background:#f2f5f7}@media print{body{font-size:11pt;margin:0}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style><body><div class="toc">
+<ul>
+<li><a href="#atlas-v22-implementation-record">ATLAS V2.2 — implementation record</a><ul>
+<li><a href="#1-retained-functionality">1. Retained functionality</a></li>
+<li><a href="#2-observed-failures-and-implemented-changes">2. Observed failures and implemented changes</a></li>
+<li><a href="#3-data-and-sources">3. Data and sources</a></li>
+<li><a href="#4-ai-assessment-and-repair">4. AI assessment and repair</a></li>
+<li><a href="#5-probability-and-weighting-policy">5. Probability and weighting policy</a></li>
+<li><a href="#6-dashboard-and-reproducibility">6. Dashboard and reproducibility</a></li>
+<li><a href="#7-evaluation">7. Evaluation</a></li>
+<li><a href="#8-verification-and-remaining-work">8. Verification and remaining work</a></li>
+<li><a href="#9-suggested-submission-wording">9. Suggested submission wording</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="atlas-v22-implementation-record">ATLAS V2.2 — implementation record</h1>
+<p>Prepared 23 November 2026 (India). This is an implementation upgrade, not evidence of improved forecasting accuracy.</p>
+<h2 id="1-retained-functionality">1. Retained functionality</h2>
+<p>The three-component dashboard, daily five-session target, dark layout, popup explanations, user/developer separation, readable source links, Yahoo history, separate optional FinzData feed, chronological market evaluation, short-feature fallback and immutable history remain.</p>
+<p>Historical CL=F contract/roll mapping is unresolved. The model uses the provider close series; the app does not claim exchange-settlement equivalence or interpolate missing prices.</p>
+<h2 id="2-observed-failures-and-implemented-changes">2. Observed failures and implemented changes</h2>
+<table>
+<thead>
+<tr>
+<th>V2.1 issue</th>
+<th>V2.2 change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One unsupported number rejected the full response</td>
+<td>AI selects supplied passage IDs; Python supplies text and numbers. Signals are validated individually.</td>
+</tr>
+<tr>
+<td>Generated quotation did not match a news summary</td>
+<td>AI no longer generates quotations. A valid ID retrieves the original passage.</td>
+</tr>
+<tr>
+<td>Useful signals disappeared with a rejected response</td>
+<td>One repair uses surviving evidence. If it fails, valid individual AI impacts can form a conservative partial-signal output. Rejected overall probability/narrative are discarded.</td>
+</tr>
+<tr>
+<td>Collected sources existed but missing macro output looked neutral</td>
+<td><code>Awaiting evidence</code> is distinct from balanced evidence / <code>No clear direction</code>.</td>
+</tr>
+<tr>
+<td>Equal votes did not interpret interactions</td>
+<td>A third AI call synthesizes accepted evidence from every usable component. Missing component citations trigger repair/fallback.</td>
+</tr>
+<tr>
+<td>No probability-like output</td>
+<td>Estimated P(higher), explicit statistical/subjective/rule labels and separate evidence quality.</td>
+</tr>
+<tr>
+<td>Broad discovery was inconsistent</td>
+<td>Fixed source pool; GDELT discovery removed from the current flow.</td>
+</tr>
+<tr>
+<td>Generic market explanation</td>
+<td>Actual standardized-feature log-odds contributions and intercept are saved, with major influences explained.</td>
+</tr>
+<tr>
+<td>Optional FinzData malformed response could stop processing</td>
+<td>Empty/non-list bar responses are handled as optional-provider failures.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-data-and-sources">3. Data and sources</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Inputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market</td>
+<td>Yahoo CL=F daily history; separately trained short-feature fallback. FinzData remains a separate contract view/cross-check where a matching identity/date can be verified.</td>
+</tr>
+<tr>
+<td>Fundamentals</td>
+<td>Up to three recent EIA weekly releases, their summaries and inventory/production tables. Python calculates weekly changes.</td>
+</tr>
+<tr>
+<td>Macro &amp; news</td>
+<td>FRED broad dollar and two-year Treasury series, recent relevant Federal Reserve releases, OilPrice RSS and optional CNBC energy RSS.</td>
+</tr>
+</tbody>
+</table>
+<p>Recency gates: EIA within thirty-five days, numerical macro observations/documents within fourteen days, news within seven days. Retrieval and reported publication must precede the saved shared cutoff. Unknown publication times remain labelled. Macro history is current-vintage data, not reconstructed historical releases.</p>
+<p>Deduplication checks URLs while removing tracking parameters, identical text and near-identical news titles. Data-selection parameters remain intact, preventing the dollar and yield series from being incorrectly merged. EIA weekly-inventory news is removed from macro to reduce overlap. EIA tables/summaries share a release group. Different descriptions of one event can still survive; synthesis is instructed to avoid double-counting. This is not perfect semantic deduplication.</p>
+<p>Release checks found six EIA documents and three eligible OilPrice RSS summaries. Full OilPrice article-body extraction failed in those checks; summaries remain labelled and downweighted. CNBC returned HTTP 403. Successful EIA/OilPrice reads were reproduced from recent cached responses; not every check was a fresh network download. No access restriction was bypassed. Both numerical FRED series remain after correcting query-aware deduplication.</p>
+<h2 id="4-ai-assessment-and-repair">4. AI assessment and repair</h2>
+<p>Each component receives bounded passages, source URLs/timestamps and the same forecast reference/cutoff. Documents are treated as untrusted data. The model selects passage IDs, interpreted impact and causal channel, then provides a conditional explanation, counterarguments, invalidation and subjective probability.</p>
+<p>Validation checks passage existence, repeated selections, schema, probability increments and numerical narrative. Source numbers/quotations are attached in Python. A bad signal does not remove other signals. One repair per role is allowed under a shared daily request budget: normally three calls for a complete run, at most six with all repairs. HTTP failures do not silently switch to paid models.</p>
+<p>Repeated source metadata is compacted in the API packet, and completion length is capped. When response headers report insufficient remaining token capacity, the next call waits for the reported reset, up to one minute; longer resets require a later retry. Token usage is retained when reported. These controls follow <a href="https://console.groq.com/docs/rate-limits">Groq's rate-limit documentation</a>; actual account limits may differ. Strict JSON schemas follow the <a href="https://console.groq.com/docs/structured-outputs">structured-output interface</a>. Neither interface guarantees correct financial reasoning.</p>
+<p>If repair fails, the original overall estimate is discarded. Valid individual impacts may produce a labelled <code>AI partial signals</code> estimate. If none survive, available numeric rules can supply a fallback; otherwise the component is unavailable. Failed synthesis falls back to the deterministic quality-weighted estimate.</p>
+<p>These checks establish traceable source selection, <strong>not</strong> correct interpretation, causation, news relevance or whether an event is already priced in. Manual review remains necessary.</p>
+<h2 id="5-probability-and-weighting-policy">5. Probability and weighting policy</h2>
+<p>The target is a higher close after five scheduled sessions relative to the saved reference close. The alternative is not higher, including unchanged. Fifty percent means no directional preference; it does not predict a flat price.</p>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market</td>
+<td>Existing uncalibrated logistic probability. Fixed quality weight 0.50 because baseline advantage and contract mapping remain unresolved.</td>
+</tr>
+<tr>
+<td>AI components</td>
+<td>Subjective raw P(higher) from 20% to 80%, in five-point steps. Displayed estimate = round to five points of <code>0.5 + q × (raw_p − 0.5)</code>.</td>
+</tr>
+<tr>
+<td>Quality <code>q</code></td>
+<td>Start 0.75; subtract <code>0.20 × summary-only source share</code>, 0.15 for macro evidence from one publisher, and 0.10 for older selected evidence within the allowed window. Floor 0.25. Hand-chosen heuristics, not measured reliability.</td>
+</tr>
+<tr>
+<td>Partial AI</td>
+<td>Derive raw estimate from valid individual impacts around 50%, at most ten points away. Quality capped at 0.40, then shrink/round. Rejected overall reasoning is not retained.</td>
+</tr>
+<tr>
+<td>Numeric rules</td>
+<td>Upward/not-higher/no-preference map to 55%/45%/50%, quality weight 0.25. Illustrative mapping, not fitted probabilities. Missing input produces no percentage.</td>
+</tr>
+<tr>
+<td>AI synthesis</td>
+<td>Uses component methods, accepted evidence, estimates and quality. Same shrinkage; quality also capped by summed available component weights divided by three, reducing confidence with missing coverage.</td>
+</tr>
+<tr>
+<td>Weighted baseline</td>
+<td>Average available estimates using their quality weights, then round to five points. Weights are not learned from performance.</td>
+</tr>
+<tr>
+<td>Equal-vote baseline</td>
+<td>Original +1/0/−1 direction average; exclude unavailable components. No probability is assigned.</td>
+</tr>
+</tbody>
+</table>
+<p>Displayed estimates are the values saved for forward probability scoring. Directions use the displayed 45%/55% bands. Related sources/shared models remain correlated; quality weighting does not create independence or prove accuracy.</p>
+<h2 id="6-dashboard-and-reproducibility">6. Dashboard and reproducibility</h2>
+<p>User mode contains charts, component/combined outlooks, rough percentages, methods, evidence quality and source-linked popup explanations. Developer mode contains raw diagnostics, feature tables, evaluation, configuration and history, with <code>?</code> explanations and a thirty-minute local session. A combined popup compares active synthesis with both baselines.</p>
+<p><code>python -m atlas.cli ai-status</code> reports key presence, daily request count and saved methods without exposing keys. Key presence alone is not a successful API test. Validation/repair records remain private in developer mode.</p>
+<p>V2.2 uses separate SQLite namespaces. It retains inputs, selected passages, model/provider, prompt, responses, settings, source checks and forecast timing. Migration preserves earlier records. Changed inputs/methods create new immutable results. Updating never retrains the market model.</p>
+<h2 id="7-evaluation">7. Evaluation</h2>
+<p>Forward scoring requires all six scheduled closes from reference through target. It records component/combined binary correctness, abstention coverage, equal-vote correctness and Brier errors for component/combined/weighted probabilities. Unchanged correctly belongs to not-higher. A primary observation is the first run for a reference date produced before the first target session opens. Repeated versions are not independent samples; late/intraday runs are labelled and excluded from full forward primary selection.</p>
+<p>Existing market test accuracy was about 52.4%, versus 51.9% for its baseline, and balanced accuracy about 50.7%. That does not establish a convincing edge and says nothing about AI-component accuracy. No completed V2.2 primary forward outcomes or live-key AI accuracy results are claimed. Future comparisons should use matched dates and non-overlapping horizons where possible.</p>
+<h2 id="8-verification-and-remaining-work">8. Verification and remaining work</h2>
+<p>Release checks cover partial validation, bounded repair, invalid-ID rejection, budgets/cache, synthesis coverage, source deduplication, scoring, contribution reconstruction, popup rendering, viewer/developer boundaries, optional FinzData failure and non-overwriting migration. The final actual test count is in <code>reports/validation22/</code>.</p>
+<p><strong>AI calls were tested with simulated provider responses.</strong> Private live keys were unavailable here; real Groq/OpenRouter behavior must be checked on the user's machine. Cached real-data runs exercised collection and numerical fallbacks. Streamlit AppTest exercised navigation/dialogs; no visual browser screenshot or Windows-native execution is claimed.</p>
+<table>
+<thead>
+<tr>
+<th>Remaining issue</th>
+<th>Next action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live AI behavior and quotas</td>
+<td>Run update with local keys, then <code>ai-status</code>; inspect method, passage and explanation before presenting.</td>
+</tr>
+<tr>
+<td>Summary-only news / unavailable publisher</td>
+<td>Keep labels and lower quality. Review accessible alternatives before adding them.</td>
+</tr>
+<tr>
+<td>Source-linked reasoning can still be wrong</td>
+<td>Review evidence manually; retain unsuccessful outputs for comparison.</td>
+</tr>
+<tr>
+<td>Rough percentages</td>
+<td>Present as exploratory; collect forward Brier/calibration evidence.</td>
+</tr>
+<tr>
+<td>Weak market-model performance</td>
+<td>Keep baseline comparison; do not claim synthesis repairs the statistical model.</td>
+</tr>
+<tr>
+<td>Contract continuity / FinzData entitlement</td>
+<td>Keep feeds separate until contract/date mapping and provider access are verified.</td>
+</tr>
+<tr>
+<td>Free quotas</td>
+<td>Cache, bound requests and show explicit fallbacks.</td>
+</tr>
+<tr>
+<td>Local-only authentication</td>
+<td>Suitable for a local course demo; public multiuser hosting is outside this release.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-suggested-submission-wording">9. Suggested submission wording</h2>
+<p>“ATLAS V2.2 combines a statistical market model with source-linked AI assessments of crude-oil fundamentals and macro/news context. It provides an experimental five-session directional outlook, rough probabilities, supporting evidence and explicit fallback states. The interface and evaluation workflow are implemented; reliable predictive advantage and probability calibration have not yet been established.”</p></body></html>

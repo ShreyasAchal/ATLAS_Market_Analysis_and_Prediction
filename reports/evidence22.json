@@ -1,0 +1,370 @@
+{
+  "source_policy": "Fixed EIA/FRED/Federal Reserve/OilPrice RSS/CNBC energy RSS pool; no broad search discovery. News availability is not guaranteed.",
+  "collected_at": "2026-11-25T09:42:20.746301+00:00",
+  "fundamentals": [
+    {
+      "id": "cedc58dfe5b1b5131118",
+      "title": "EIA weekly summary \u2014 18 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/summary.txt",
+      "text": "For the week ending November 13, 2026, U.S. refineries processed 16.9 million barrels per day (b/d), down 129,000 b/d from the previous week, at 95.7% capacity utilization. Gasoline output averaged 9.4 million b/d, and distillate production increased to 5.2 million b/d. \r\n\r\nCrude oil imports decreased 1.1 million b/d to 5.6 million b/d, although the four-week average of 6.3 million b/d is 13.0% above the year-ago level. Gasoline imports averaged 533,000 b/d; distillate imports averaged 133,000 b/d. \r\n\r\nCommercial crude oil inventories (excluding the Strategic Petroleum Reserve) increased 3.4 million barrels to 417.8 million barrels, 3% below the five-year average. Gasoline inventories increased 5.2 million barrels, 3% above the five-year average. Distillate inventories increased 1.6 million barrels, 7% below the five-year average. Propane/propylene inventories remained unchanged, 12% above the five-year average. Total commercial petroleum inventories increased by 9.2 million barrels for the week.\r\n\r\nOver the past four weeks, total product supplied averaged 20.6 million b/d, down 0.3% year over year. The four-week average for gasoline product supplied decreased 1.8% year over year to 8.7 million b/d, while the four-week average for distillate product supplied increased 4.3% to 4.0 million b/d. The four-week average for jet fuel product supplied increased 0.3% year over year.",
+      "available_at": "2026-11-25T09:41:54.511773+00:00",
+      "published_at": "2026-11-18T00:00:00-05:00",
+      "kind": "eia_summary",
+      "fetch_mode": "network",
+      "event_group": "eia_2026-11-18"
+    },
+    {
+      "id": "076774316c5df5b139f1",
+      "title": "EIA weekly figures \u2014 18 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/table1.csv",
+      "text": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 417.797, previous 414.417, change 3.38 million barrels; observation week 2026-11-13.\nU.S. crude oil domestic production: current 14032, previous 14013, change 19 thousand barrels/day; observation week 2026-11-13.",
+      "available_at": "2026-11-25T09:41:55.102098+00:00",
+      "published_at": "2026-11-18T00:00:00-05:00",
+      "kind": "eia_table",
+      "fetch_mode": "network",
+      "rows": [
+        {
+          "observation_date": "2026-11-13",
+          "label": "Commercial (Excluding SPR)",
+          "value": 417.797,
+          "previous_value": 414.417,
+          "unit": "million barrels"
+        },
+        {
+          "observation_date": "2026-11-13",
+          "label": "U.S. crude oil domestic production",
+          "value": 14032.0,
+          "previous_value": 14013.0,
+          "unit": "thousand barrels/day"
+        }
+      ],
+      "event_group": "eia_2026-11-18"
+    },
+    {
+      "id": "e10f5a89cdb60312efe5",
+      "title": "EIA weekly summary \u2014 12 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/summary.txt",
+      "text": "For the week ending November 06, 2026, U.S. refineries processed 17.0 million barrels per day (b/d), up 322,000 b/d from the previous week, at 95.2% capacity utilization. Gasoline output averaged 9.6 million b/d, and distillate production decreased to 5.1 million b/d. \r\n\r\nCrude oil imports increased 325,000 b/d to 6.7 million b/d, and the four-week average of 6.3 million b/d is 14.0% above the year-ago level. Gasoline imports averaged 202,000 b/d; distillate imports averaged 99,000 b/d. \r\n\r\nCommercial crude oil inventories (excluding the Strategic Petroleum Reserve) increased 4.7 million barrels to 414.4 million barrels, 4% below the five-year average. Gasoline inventories increased 1.8 million barrels, 1% above the five-year average. Distillate inventories increased 4.1 million barrels, 8% below the five-year average. Propane/propylene inventories increased 0.1 million barrels, 12% above the five-year average. Total commercial petroleum inventories increased by 11.4 million barrels for the week.\r\n\r\nOver the past four weeks, total product supplied averaged 20.8 million b/d, up 0.9% year over year. The four-week average for gasoline product supplied decreased 1.0% year over year to 8.7 million b/d, while the four-week average for distillate product supplied increased 4.2% to 3.9 million b/d. The four-week average for jet fuel product supplied increased 1.8% year over year.",
+      "available_at": "2026-11-25T09:41:56.437260+00:00",
+      "published_at": "2026-11-12T00:00:00-05:00",
+      "kind": "eia_summary",
+      "fetch_mode": "network",
+      "event_group": "eia_2026-11-12"
+    },
+    {
+      "id": "1234fd121baa28f14647",
+      "title": "EIA weekly figures \u2014 12 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/table1.csv",
+      "text": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 414.417, previous 409.76, change 4.657 million barrels; observation week 2026-11-06.\nU.S. crude oil domestic production: current 14013, previous 14003, change 10 thousand barrels/day; observation week 2026-11-06.",
+      "available_at": "2026-11-25T09:41:57.170474+00:00",
+      "published_at": "2026-11-12T00:00:00-05:00",
+      "kind": "eia_table",
+      "fetch_mode": "network",
+      "rows": [
+        {
+          "observation_date": "2026-11-06",
+          "label": "Commercial (Excluding SPR)",
+          "value": 414.417,
+          "previous_value": 409.76,
+          "unit": "million barrels"
+        },
+        {
+          "observation_date": "2026-11-06",
+          "label": "U.S. crude oil domestic production",
+          "value": 14013.0,
+          "previous_value": 14003.0,
+          "unit": "thousand barrels/day"
+        }
+      ],
+      "event_group": "eia_2026-11-12"
+    },
+    {
+      "id": "af79130ca3462ca4affe",
+      "title": "EIA weekly summary \u2014 04 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/summary.txt",
+      "text": "For the week ending October 30, 2026, U.S. refineries processed 16.7 million barrels per day (b/d), up 199,000 b/d from the previous week, at 94.5% capacity utilization. Gasoline output averaged 9.7 million b/d, and distillate production decreased to 5.2 million b/d. \r\n\r\nCrude oil imports decreased 1,000 b/d to 6.4 million b/d, although the four-week average of 6.1 million b/d is 9.5% above the year-ago level. Gasoline imports averaged 351,000 b/d; distillate imports averaged 117,000 b/d. \r\n\r\nCommercial crude oil inventories (excluding the Strategic Petroleum Reserve) decreased 0.9 million barrels to 409.8 million barrels, 4% below the five-year average. Gasoline inventories decreased 0.2 million barrels, 2% below the five-year average. Distillate inventories decreased 3.6 million barrels, 13% below the five-year average. Propane/propylene inventories decreased 1.6 million barrels, 10% above the five-year average. Total commercial petroleum inventories decreased by 8.2 million barrels for the week.\r\n\r\nOver the past four weeks, total product supplied averaged 21.2 million b/d, up 4.2% year over year. The four-week average for gasoline product supplied decreased 0.4% year over year to 8.6 million b/d, while the four-week average for distillate product supplied increased 8.7% to 4.2 million b/d. The four-week average for jet fuel product supplied decreased 2.8% year over year.",
+      "available_at": "2026-11-25T09:41:58.392728+00:00",
+      "published_at": "2026-11-04T00:00:00-05:00",
+      "kind": "eia_summary",
+      "fetch_mode": "network",
+      "event_group": "eia_2026-11-04"
+    },
+    {
+      "id": "7278220282aa0701fce6",
+      "title": "EIA weekly figures \u2014 04 Nov 2026",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/table1.csv",
+      "text": "Verified table values; changes calculated in Python.\nCommercial (Excluding SPR): current 409.76, previous 410.625, change -0.865 million barrels; observation week 2026-10-30.\nU.S. crude oil domestic production: current 14003, previous 13992, change 11 thousand barrels/day; observation week 2026-10-30.",
+      "available_at": "2026-11-25T09:41:58.949592+00:00",
+      "published_at": "2026-11-04T00:00:00-05:00",
+      "kind": "eia_table",
+      "fetch_mode": "network",
+      "rows": [
+        {
+          "observation_date": "2026-10-30",
+          "label": "Commercial (Excluding SPR)",
+          "value": 409.76,
+          "previous_value": 410.625,
+          "unit": "million barrels"
+        },
+        {
+          "observation_date": "2026-10-30",
+          "label": "U.S. crude oil domestic production",
+          "value": 14003.0,
+          "previous_value": 13992.0,
+          "unit": "thousand barrels/day"
+        }
+      ],
+      "event_group": "eia_2026-11-04"
+    }
+  ],
+  "macro_news": [
+    {
+      "id": "fdc6264f53be9a811626",
+      "title": "US two-year Treasury yield",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2",
+      "text": "US two-year Treasury yield: 4.63 on 2026-11-23, versus 4.83 on 2026-11-16; change over five observations -0.2. This is current-vintage downloaded data, not a historical release reconstruction.",
+      "available_at": "2026-11-25T09:41:35.734489+00:00",
+      "published_at": null,
+      "kind": "macro_table",
+      "fetch_mode": "network",
+      "change": -0.20000000000000018,
+      "series": "fred_yield",
+      "normalized_title": "us two year treasury yield",
+      "event_group": "fred_yield"
+    },
+    {
+      "id": "6f4fbb28aff7f725d315",
+      "title": "Broad US dollar index",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS",
+      "text": "Broad US dollar index: 123.598 on 2026-11-20, versus 122.65 on 2026-11-13; change over five observations 0.9475. This is current-vintage downloaded data, not a historical release reconstruction.",
+      "available_at": "2026-11-25T09:41:35.013525+00:00",
+      "published_at": null,
+      "kind": "macro_table",
+      "fetch_mode": "network",
+      "change": 0.9475000000000051,
+      "series": "fred_dollar",
+      "normalized_title": "broad us dollar index",
+      "event_group": "fred_dollar"
+    },
+    {
+      "id": "b50105a7d80651fc0928",
+      "title": "Oil Prices Slide Despite Mounting Threats in the Strait of Hormuz (publisher RSS summary)",
+      "url": "https://oilprice.com/Energy/Energy-General/Oil-Prices-Slide-Despite-Mounting-Threats-in-the-Strait-of-Hormuz.html",
+      "text": "Oil Prices Slide Despite Mounting Threats in the Strait of Hormuz\nCrude oil prices moved lower in early Asian trading on Wednesday, extending the recent downward trend despite reports of increasingly frequent incidents involving tankers in the Strait of Hormuz, with Iranian authorities attributing them to mines and other sources suggesting strikes with projectiles. At the time of writing, Brent crude was trading at $90.10 per barrel, with West Texas Intermediate at $80.71, after the American Petroleum Institute reported a modest build in U.S. crude oil inventories, at 126,000 barrels for the week to November\u2026",
+      "available_at": "2026-11-25T09:42:01.869204+00:00",
+      "published_at": "2026-11-25T05:50:00+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "oil prices slide despite mounting threats in the strait of hormuz ",
+      "event_group": "5abdc1b6ea248680"
+    },
+    {
+      "id": "921cdbdbd3f2ccde9ad7",
+      "title": "China Goes on Oil Buying Spree as Crude Prices Slide (publisher RSS summary)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Goes-on-Oil-Buying-Spree-as-Crude-Prices-Slide.html",
+      "text": "China Goes on Oil Buying Spree as Crude Prices Slide\nChinese refiners have started buying more crude oil from abroad, taking advantage of lower prices in recent weeks to replenish the country\u2019s oil inventories, Bloomberg has reported, citing traders. According to the report, Sinopec has bought about 20 million barrels of crude since the start of this month from West Africa alone, for loading in December. This compares with 20-25 million barrels of West African crude for all Chinese buyers monthly, on average. Yet Chinese refiners are also stepping up their purchases of Middle Eastern and Brazilian\u2026",
+      "available_at": "2026-11-25T09:42:01.869204+00:00",
+      "published_at": "2026-11-25T05:25:00+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "china goes on oil buying spree as crude prices slide ",
+      "event_group": "ee52f7d304cd04e3"
+    },
+    {
+      "id": "3967af3724ec59b5bc67",
+      "title": "Senate Investigates Vance\u2019s Alleged Role in Venezuela Oil Deal (publisher RSS summary)",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Senate-Investigates-Vances-Alleged-Role-in-Venezuela-Oil-Deal.html",
+      "text": "Senate Investigates Vance\u2019s Alleged Role in Venezuela Oil Deal\nThe US Senate has launched an investigation into alleged ties between Vice President JD Vance and Vitol regarding an oil-trading contract for Venezuela. The investigation follows a Reuters report from earlier this month, which said the U.S. Vice President had met with a Vitol trader before the U.S. invaded Venezuela. The report, dated November 11, quoted an unnamed source as saying JD Vance had met with a gasoline trader from Vitol named John Addison, whom Reuters described as \u201can old friend and early financier of his political career\u201d\u2026",
+      "available_at": "2026-11-25T09:42:01.869204+00:00",
+      "published_at": "2026-11-25T00:00:00+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "senate investigates vance s alleged role in venezuela oil deal ",
+      "event_group": "d5561e18ff8fbca8"
+    },
+    {
+      "id": "0130a83b83819f5255f8",
+      "title": "US Crude Oil Inventories Inches Up as Gasoline Holds Steady (publisher RSS summary)",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Crude-Oil-Inventories-Inches-Up-as-Gasoline-Holds-Steady.html",
+      "text": "US Crude Oil Inventories Inches Up as Gasoline Holds Steady\nThe American Petroleum Institute (API) estimated that crude oil inventories in the United States rose 126,000 barrels in the week ending November 20\u2014the last count before the Thanksgiving holiday. In the week prior, US crude oil inventories rose by 5.3 million barrels. Commercial crude oil inventories excluding the SPR have lost more than 49 million barrels over the last 32 weeks, but have gained 1.7 million over the course of this year, according to API data, which has been kept in check in part thanks to draws from the SPR. For the week\u2026",
+      "available_at": "2026-11-25T09:42:01.869204+00:00",
+      "published_at": "2026-11-24T22:00:00+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "us crude oil inventories inches up as gasoline holds steady ",
+      "event_group": "56176e8d4ef97903"
+    },
+    {
+      "id": "3f11b8c63d1627369fcd",
+      "title": "Is This Tiny Oil Giant The Real Crown Jewel Of Trump\u2019s New World Order? (publisher RSS summary)",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Is-This-Tiny-Oil-Giant-The-Real-Crown-Jewel-Of-Trumps-New-World-Order.html",
+      "text": "Is This Tiny Oil Giant The Real Crown Jewel Of Trump\u2019s New World Order?\nBack in December last year, U.S. President Donald Trump laid out his vision for a world split into three major blocs. As delineated in the \u20182025 National Security Strategy\u2019 document, he saw one of the blocs being Asia, in which China would hold the dominant role, while in the Europe bloc, the dominant role would be held either by Russia or key European countries, depending on how any future conflict between European NATO members and Moscow unfolded. But, at the top of this new global order, the U.S. would maintain its overall dominance\u2026",
+      "available_at": "2026-11-25T09:42:01.869204+00:00",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "is this tiny oil giant the real crown jewel of trump s new world order  ",
+      "event_group": "8077b85c27492ed7"
+    },
+    {
+      "id": "f64ca44ce272d0d9a5f8",
+      "title": "Iran says three tankers hit mines in Hormuz despite U.S. escort, as Treasury widens sanctions (publisher RSS summary)",
+      "url": "https://www.cnbc.com/2026/11/24/iran-trump-hormuz-crude-.html",
+      "text": "Iran says three tankers hit mines in Hormuz despite U.S. escort, as Treasury widens sanctions\nIran said three oil tankers caught fire after hitting naval mines in the Strait of Hormuz, as the U.S. escalates sanctions aimed at cutting off Tehran's financial lifelines.",
+      "available_at": "2026-11-25T09:42:16.612553+00:00",
+      "published_at": "2026-11-24T05:05:08+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "iran says three tankers hit mines in hormuz despite u s  escort  as treasury widens sanctions ",
+      "event_group": "e72f0f27571d1574"
+    },
+    {
+      "id": "35b76101e3c8f8e8a870",
+      "title": "Yemen's Houthis claim attacks on Saudi oil refinery as Trump warns of new strikes next year (publisher RSS summary)",
+      "url": "https://www.cnbc.com/2026/11/23/trump-iran-war-hormuz-saudi-.html",
+      "text": "Yemen's Houthis claim attacks on Saudi oil refinery as Trump warns of new strikes next year\nYemen's Iran-aligned Houthis claimed an operation against Saudi Arabia's Rabigh oil refinery, as diplomatic efforts to end the war face long odds.",
+      "available_at": "2026-11-25T09:42:16.612553+00:00",
+      "published_at": "2026-11-23T03:52:17+00:00",
+      "kind": "news_summary",
+      "fetch_mode": "network",
+      "normalized_title": "yemen s houthis claim attacks on saudi oil refinery as trump warns of new strikes next year ",
+      "event_group": "6522d87583429f30"
+    }
+  ],
+  "checks": [
+    {
+      "title": "eia_weekly_index",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "status": "network"
+    },
+    {
+      "title": "eia_issue_20261118",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/wpsr_2026_11_18.php",
+      "status": "network"
+    },
+    {
+      "title": "eia_archive_9937d7a68d70b5a1",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/summary.txt",
+      "status": "network"
+    },
+    {
+      "title": "eia_archive_e21b596176f2c4b9",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_18/download/table1.csv",
+      "status": "network"
+    },
+    {
+      "title": "eia_issue_20261112",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/wpsr_2026_11_12.php",
+      "status": "network"
+    },
+    {
+      "title": "eia_archive_d538289520dcbfbe",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/summary.txt",
+      "status": "network"
+    },
+    {
+      "title": "eia_archive_ec3b1c9cf6479186",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_12/download/table1.csv",
+      "status": "network"
+    },
+    {
+      "title": "eia_issue_20261104",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/wpsr_2026_11_04.php",
+      "status": "network"
+    },
+    {
+      "title": "eia_archive_94414e0f1211fd80",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/summary.txt",
+      "status": "network"
+    },
+    {
+      "title": "eia_archive_63aa151caaa4c456",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_11_04/download/table1.csv",
+      "status": "network"
+    },
+    {
+      "title": "Broad US dollar index",
+      "status": "usable_numeric_data",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
+    },
+    {
+      "title": "US two-year Treasury yield",
+      "status": "usable_numeric_data",
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2"
+    },
+    {
+      "title": "oilprice_rss",
+      "url": "https://oilprice.com/rss/main",
+      "status": "network"
+    },
+    {
+      "title": "news_fe723f77b6037538",
+      "url": "https://oilprice.com/Energy/Energy-General/Oil-Prices-Slide-Despite-Mounting-Threats-in-the-Strait-of-Hormuz.html",
+      "status": "network"
+    },
+    {
+      "title": "Oil Prices Slide Despite Mounting Threats in the Strait of Hormuz",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_8bf1381eb5643b92",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/China-Goes-on-Oil-Buying-Spree-as-Crude-Prices-Slide.html",
+      "status": "network"
+    },
+    {
+      "title": "China Goes on Oil Buying Spree as Crude Prices Slide",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_3c6f3f609337d8b4",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Senate-Investigates-Vances-Alleged-Role-in-Venezuela-Oil-Deal.html",
+      "status": "network"
+    },
+    {
+      "title": "Senate Investigates Vance\u2019s Alleged Role in Venezuela Oil Deal",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_60edded142c18541",
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Crude-Oil-Inventories-Inches-Up-as-Gasoline-Holds-Steady.html",
+      "status": "network"
+    },
+    {
+      "title": "US Crude Oil Inventories Inches Up as Gasoline Holds Steady",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_449a97e8de69df35",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Is-This-Tiny-Oil-Giant-The-Real-Crown-Jewel-Of-Trumps-New-World-Order.html",
+      "status": "network"
+    },
+    {
+      "title": "Is This Tiny Oil Giant The Real Crown Jewel Of Trump\u2019s New World Order?",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "cnbc_energy_rss",
+      "url": "https://www.cnbc.com/id/19836768/device/rss/rss.html",
+      "status": "network"
+    },
+    {
+      "title": "news_998f84c11d485fb8",
+      "url": "https://www.cnbc.com/2026/11/24/iran-trump-hormuz-crude-.html",
+      "status": "network"
+    },
+    {
+      "title": "Iran says three tankers hit mines in Hormuz despite U.S. escort, as Treasury widens sanctions",
+      "status": "publisher_summary_only"
+    },
+    {
+      "title": "news_d7d7f3c77fe797c0",
+      "url": "https://www.cnbc.com/2026/11/23/trump-iran-war-hormuz-saudi-.html",
+      "status": "network"
+    },
+    {
+      "title": "Yemen's Houthis claim attacks on Saudi oil refinery as Trump warns of new strikes next year",
+      "status": "publisher_summary_only"
+    }
+  ],
+  "news_articles": 7
+}

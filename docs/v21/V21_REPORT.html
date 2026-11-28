@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS V2.1 implementation</title><style>body{font:16px/1.6 system-ui;color:#203040;background:#eef3f6;margin:0}main{max-width:1050px;margin:35px auto;background:white;padding:42px;border-top:7px solid #187b78}h1,h2{color:#155659;line-height:1.2}h2{margin-top:32px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:12px;border:1px solid #dae2e7;text-align:left;vertical-align:top}th{background:#173b49;color:white}tr:nth-child(even){background:#f2f7f8}code{background:#eef2f4;padding:2px 4px}@media print{body{background:white}main{margin:0;padding:0;border:0}h2{break-after:avoid}tr{break-inside:avoid}}</style><main><h1>ATLAS V2.1 — implementation and submission notes</h1>
+<p>Prepared 23 November 2026, India. Execution logs use UTC.</p>
+<h2>What changed</h2>
+<p>V2.1 is a hybrid five-session directional forecasting prototype. The market component uses the historical statistical model. Fundamentals and macro/context now request a <strong>directional judgment</strong>, with quoted evidence, counterarguments and invalidation conditions, rather than stopping at event extraction. They do not require a historically trained contextual model before producing an AI assessment.</p>
+<p>A failed AI call can invoke an explicitly labelled rule-based fallback using observed EIA inventory/production changes or broad-dollar/two-year-yield changes. These mechanical relationships are simplified assumptions, not trained or validated contextual forecasts. When sufficient current observations are absent, the component remains unavailable. A no-clear-direction judgment is different from failure or absent evidence.</p>
+<h2>Data and prediction workflow</h2>
+<ol>
+<li>Collect completed Yahoo CL=F daily prices and available FinzData contract bars separately. Validate dates, OHLCV and missing rows.</li>
+<li>Discover the latest three EIA release pages and fetch their archived summaries/tables. Compute numeric changes in Python.</li>
+<li>Gather macro observations, recent official releases and relevant dated publisher news. Publisher RSS summaries are explicitly identified when full article extraction is unavailable.</li>
+<li>Freeze the evidence cutoff and completed reference close. Ask the two AI roles for the same five-session target. Model, prompt/schema and exact supplied input are retained.</li>
+<li>Validate source IDs, quotes and numeric factual claims. Normalize commas, trailing decimals and Unicode minus signs without changing sign or magnitude. Rejected responses are retained privately for diagnosis.</li>
+<li>Convert usable component directions to +1/upward, 0/no clear direction and −1/downward. Equal weighting gives the combined bias. Reduced coverage is labelled. <strong>The score is not a probability.</strong></li>
+<li>Preserve the saved run, source snapshot and version. Score outcomes only after all required closes exist. Count primary forward records and report abstention coverage separately from directional accuracy.</li>
+</ol>
+<p>The market model's uncalibrated P(higher) remains visible in its detail dialog. It is not averaged with fabricated AI percentages. A shared LLM and related sources create correlated judgments, not three independent confirmations.</p>
+<h2>Missing prices and provider boundaries</h2>
+<p>The original long-window model remains primary. A separately trained short-feature logistic model uses one- and five-session dollar changes plus the current daily range when long rolling windows are unavailable. It is evaluated on its own eligible dates, not declared superior through an unmatched comparison.</p>
+<p>Missing outcome prices are never imputed, and the five-session endpoint is never shifted. A delayed reference up to two scheduled sessions old can produce an explicitly dated outlook; older reference prices block a new run. Generation after the first target session opens is flagged and excluded from the primary full-forward selection rule.</p>
+<p>FinzData is used for a separate recent contract chart and, when current metadata identifies a matching date/contract, a comparison with Yahoo's latest price. This is a comparison only: historical contract mapping and close-definition compatibility are not verified. The code does not splice these feeds or fill arbitrary Yahoo gaps with another contract.</p>
+<h2>UI and roles</h2>
+<table>
+<thead>
+<tr>
+<th>User mode</th>
+<th>Developer mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price chart and readable dates</td>
+<td>All user views</td>
+</tr>
+<tr>
+<td>Three component directions and method labels</td>
+<td>One-click data update and AI outlook generation</td>
+</tr>
+<tr>
+<td>Combined outlook and fixed weights</td>
+<td>Source collection checks and private failure diagnostics</td>
+</tr>
+<tr>
+<td>Popup reasoning, caveats and source titles/links</td>
+<td>Market evaluation, saved history and configuration</td>
+</tr>
+<tr>
+<td>No raw IDs, private diagnostic records or backend settings</td>
+<td>Question-mark popup explanations for every research view</td>
+</tr>
+</tbody>
+</table>
+<p>Dialogs replace the old expanders. The login is also a popup, with salted password verification, session expiry and logout. Protected actions check developer access server-side. This remains a local demo, not a public authentication service.</p>
+<h2>Observations and unresolved limits</h2>
+<ul>
+<li>The EIA index and all three archived summary/table pairs were accessible in this implementation run.</li>
+<li>GDELT returned HTTP 503 and CNBC RSS returned HTTP 403. Access was not bypassed. The publisher RSS fallback supplied relevant OilPrice summaries, explicitly labelled as summaries rather than full articles. Current news coverage is limited and concentrated in one publisher; this must be stated when presenting the sample.</li>
+<li>The numeric-validation failure seen in V2 now has a diagnostic record. Equivalent formatting is accepted; unsupported numbers still fail validation. Schema/quote checks do not prove semantic correctness.</li>
+<li>Free-model requests are bounded and cached. No rotating paid fallback, automatic paid upgrade or unrestricted retry is implemented.</li>
+<li>The developer's new Groq/OpenRouter/FinzData credentials were not available in this workspace. No live AI or new-key FinzData success is claimed. AI success/failure paths were tested with controlled responses; the delivered local workflow uses the user's private configured keys.</li>
+<li>The included demonstration uses actual downloaded observations and <strong>rule fallbacks</strong>, not invented AI outputs. It is historical and visibly marked.</li>
+<li>The previous Windows <code>python -c</code> quoting failure was eliminated by removing embedded Python command strings. Full V2.1 Windows execution still needs the user's local smoke run.</li>
+<li>A headless Chromium visual screenshot attempt was blocked by the execution environment. App execution, navigation, dialogs and role access were tested through Streamlit's application testing interface; no screenshot-based visual verification is claimed.</li>
+</ul>
+<h2>Verification and evaluation</h2>
+<p>The automated suite checks horizon preservation, negative prices, training-only preprocessing, split purging, source/quote validation, numeric normalization, daily AI budgets, caching, retained failures, future-evidence exclusion, immutable forecasts and the viewer/developer UI. Exact counts and test results are in the validation folder.</p>
+<p>The retained market model has not demonstrated a convincing advantage over its majority baseline. Historical market evaluation is separate from AI factual assessment and prospective combined-outlook evaluation. V2.1 does not claim a historical three-factor backtest or proven combined accuracy. Newly generated five-session outcomes have not matured during this implementation session.</p>
+<h2>Recorded market results</h2>
+<p>The primary development test contains 210 observations. The figures below evaluate the market model only; they do not evaluate the AI judgments or combined vote.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Balanced accuracy</th>
+<th style="text-align: right;">Brier score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>market_logistic</td>
+<td style="text-align: right;">52.38%</td>
+<td style="text-align: right;">50.68%</td>
+<td style="text-align: right;">0.2519</td>
+</tr>
+<tr>
+<td>train_majority</td>
+<td style="text-align: right;">51.90%</td>
+<td style="text-align: right;">50.00%</td>
+<td style="text-align: right;">0.2506</td>
+</tr>
+</tbody>
+</table>
+<p>The 32-test suite passed. A replay of 415 stored validation/test probabilities matched exactly (maximum absolute difference 0.0). The complete three-component sample executed with a statistical market forecast and two clearly labelled rule fallbacks. No live AI performance is claimed.</p>
+<h2>Suggested course-report description</h2>
+<p>“ATLAS is a hybrid prototype for five-session crude oil direction assessment. It integrates historical price modelling, source-grounded language-model interpretation of commodity fundamentals and macroeconomic news, and a transparent fixed-weight directional aggregation. The project demonstrates data acquisition, cleaning, feature engineering, chronological model evaluation, evidence validation and an interactive dashboard. Contextual AI judgments and mechanical fallbacks are explicitly distinguished. Predictive improvement of the combined system remains an empirical question for prospective evaluation.”</p>
+<p>Show a completed run, the source-linked explanations, a rejected-response diagnostic, the market baseline comparison and the limitations. A polished interface and successful API call are implementation results, not evidence of forecasting skill.</p>
+<h2>Next research phase</h2>
+<p>Audit real AI outputs for source support and usefulness; broaden reliable news access; verify contract/settlement mapping; collect forward outcomes; then consider calibrated contextual models, weight learning, magnitude forecasting or paid data. Do not tune the fixed weights using already-observed outcomes from the demonstration.</p></main></html>

@@ -1,0 +1,34 @@
+{
+  "forecast_id": "0bb6052f3979763bacb1cd1c",
+  "combined": {
+    "direction": "no_clear_direction",
+    "method": "Quality-weighted fallback",
+    "status": "three_components",
+    "coverage": 3,
+    "probability_higher": 0.5,
+    "ai_issue": "AI synthesis disabled or fewer than two usable components"
+  },
+  "components": {
+    "fundamentals": {
+      "direction": "downward",
+      "method": "Rule-based fallback",
+      "status": "rule_fallback",
+      "ai_issue": "AI disabled explicitly for this run",
+      "probability_higher": 0.45
+    },
+    "macro_news": {
+      "direction": "no_clear_direction",
+      "method": "Rule-based fallback",
+      "status": "rule_fallback",
+      "ai_issue": "AI disabled explicitly for this run",
+      "probability_higher": 0.5
+    },
+    "market": {
+      "direction": "upward",
+      "method": "Statistical market model",
+      "status": "assessed",
+      "ai_issue": null,
+      "probability_higher": 0.556482952904075
+    }
+  }
+}

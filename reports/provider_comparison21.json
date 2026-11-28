@@ -1,0 +1,5 @@
+{
+  "status": "not_available",
+  "used_for_training": false,
+  "policy": "Separate feeds. No historical gap filling without verified contract and close-definition compatibility."
+}

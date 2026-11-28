@@ -1,0 +1,454 @@
+{
+  "model_id": "market_b55f45589ad2440f",
+  "trained_at": "2026-11-22T21:20:31.767639+00:00",
+  "status": "exploratory_unverified_contract_mapping",
+  "strict_evaluation_allowed": false,
+  "selected_C": 0.1,
+  "selection_metric": "validation Brier score",
+  "candidates": [
+    {
+      "C": 0.1,
+      "validation_brier": 0.2579506805628808
+    },
+    {
+      "C": 1.0,
+      "validation_brier": 0.2588605150618485
+    },
+    {
+      "C": 10.0,
+      "validation_brier": 0.25901152842330066
+    }
+  ],
+  "threshold": 0.5,
+  "features": [
+    "change_1",
+    "change_5",
+    "ma_gap_5",
+    "ma_gap_20",
+    "volatility_20",
+    "range_1",
+    "volume_log_change_5"
+  ],
+  "splits": {
+    "train": {
+      "n": 626,
+      "first_reference": "2016-12-23",
+      "last_reference": "2022-11-16",
+      "last_outcome": "2022-11-23"
+    },
+    "validation": {
+      "n": 205,
+      "first_reference": "2022-12-29",
+      "last_reference": "2024-12-30",
+      "last_outcome": "2025-01-07"
+    },
+    "test": {
+      "n": 210,
+      "first_reference": "2025-01-08",
+      "last_reference": "2026-11-13",
+      "last_outcome": "2026-11-20"
+    }
+  },
+  "baseline_probability": 0.549520766773163,
+  "metrics": [
+    {
+      "split": "validation",
+      "model": "market_logistic",
+      "n": 205,
+      "higher_fraction": 0.45365853658536587,
+      "accuracy": 0.4292682926829268,
+      "balanced_accuracy": 0.4712941628264209,
+      "brier_score": 0.2579506805628808,
+      "confusion_matrix_labels": [
+        "not higher",
+        "higher"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          110
+        ],
+        [
+          7,
+          86
+        ]
+      ]
+    },
+    {
+      "split": "validation",
+      "model": "train_majority",
+      "n": 205,
+      "higher_fraction": 0.45365853658536587,
+      "accuracy": 0.45365853658536587,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.25704203594516833,
+      "confusion_matrix_labels": [
+        "not higher",
+        "higher"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          112
+        ],
+        [
+          0,
+          93
+        ]
+      ]
+    },
+    {
+      "split": "test",
+      "model": "market_logistic",
+      "n": 210,
+      "higher_fraction": 0.5190476190476191,
+      "accuracy": 0.5238095238095238,
+      "balanced_accuracy": 0.506767190480516,
+      "brier_score": 0.25192400043453156,
+      "confusion_matrix_labels": [
+        "not higher",
+        "higher"
+      ],
+      "confusion_matrix": [
+        [
+          6,
+          95
+        ],
+        [
+          5,
+          104
+        ]
+      ]
+    },
+    {
+      "split": "test",
+      "model": "train_majority",
+      "n": 210,
+      "higher_fraction": 0.5190476190476191,
+      "accuracy": 0.5190476190476191,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.2505658009409196,
+      "confusion_matrix_labels": [
+        "not higher",
+        "higher"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          101
+        ],
+        [
+          0,
+          109
+        ]
+      ]
+    },
+    {
+      "split": "test_nonoverlapping",
+      "model": "market_logistic",
+      "n": 45,
+      "higher_fraction": 0.5111111111111111,
+      "accuracy": 0.5555555555555556,
+      "balanced_accuracy": 0.5454545454545454,
+      "brier_score": 0.2512085659657751,
+      "confusion_matrix_labels": [
+        "not higher",
+        "higher"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          20
+        ],
+        [
+          0,
+          23
+        ]
+      ]
+    },
+    {
+      "split": "test_nonoverlapping",
+      "model": "train_majority",
+      "n": 45,
+      "higher_fraction": 0.5111111111111111,
+      "accuracy": 0.5111111111111111,
+      "balanced_accuracy": 0.5,
+      "brier_score": 0.2513518448579539,
+      "confusion_matrix_labels": [
+        "not higher",
+        "higher"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          22
+        ],
+        [
+          0,
+          23
+        ]
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "bin_left": 0.2,
+      "bin_right": 0.4,
+      "n": 1,
+      "mean_prediction": 0.3782152043392905,
+      "observed_fraction": 0.0
+    },
+    {
+      "bin_left": 0.4,
+      "bin_right": 0.6,
+      "n": 183,
+      "mean_prediction": 0.5443036352720765,
+      "observed_fraction": 0.5081967213114754
+    },
+    {
+      "bin_left": 0.6,
+      "bin_right": 0.8,
+      "n": 26,
+      "mean_prediction": 0.6382073347725922,
+      "observed_fraction": 0.6153846153846154
+    }
+  ],
+  "source_snapshot": {
+    "source": "yahoo_cl",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/CL%3DF?range=10y&interval=1d",
+    "retrieved_at": "2026-11-22T18:41:27.910821+00:00",
+    "sha256": "05eca46c18be4dccd5230bb78e158601ef2d34f79615981effa96793de19e452",
+    "raw_path": "data/raw/yahoo_cl/05eca46c18be4dccd5230bb78e158601ef2d34f79615981effa96793de19e452.bin",
+    "http_status": 200,
+    "content_type": "application/json;charset=utf-8",
+    "fetch_mode": "fresh_cache",
+    "cache_age_hours": 0.21,
+    "quality": {
+      "provider_rows": 2518,
+      "calendar_rows": 2580,
+      "valid_closes": 2515,
+      "first_session": "2016-11-22",
+      "last_calendar_session": "2026-11-20",
+      "last_valid_session": "2026-11-20",
+      "excluded_incomplete_dates": [],
+      "quarantined_ohlcv_dates": [],
+      "provider_dates_outside_calendar": [],
+      "missing_close_dates": [
+        "2016-11-24",
+        "2017-01-16",
+        "2017-02-20",
+        "2017-05-29",
+        "2017-07-04",
+        "2017-09-04",
+        "2017-11-23",
+        "2018-01-15",
+        "2018-02-19",
+        "2018-05-28",
+        "2018-07-04",
+        "2018-09-03",
+        "2018-11-22",
+        "2018-12-05",
+        "2019-01-21",
+        "2019-02-18",
+        "2019-05-27",
+        "2019-07-04",
+        "2019-09-02",
+        "2019-11-28",
+        "2020-01-20",
+        "2020-02-17",
+        "2020-05-25",
+        "2020-07-03",
+        "2020-09-07",
+        "2020-11-26",
+        "2021-01-18",
+        "2021-02-15",
+        "2021-05-31",
+        "2021-07-05",
+        "2021-09-06",
+        "2021-11-25",
+        "2022-01-17",
+        "2022-02-21",
+        "2022-05-30",
+        "2022-06-20",
+        "2022-07-04",
+        "2022-09-05",
+        "2022-11-24",
+        "2023-01-16",
+        "2023-02-20",
+        "2023-05-29",
+        "2023-06-19",
+        "2023-07-04",
+        "2023-09-04",
+        "2023-11-23",
+        "2024-01-15",
+        "2024-02-19",
+        "2024-05-27",
+        "2024-06-19",
+        "2024-07-04",
+        "2024-09-02",
+        "2024-11-28",
+        "2025-01-20",
+        "2025-02-17",
+        "2025-05-26",
+        "2025-06-19",
+        "2025-09-01",
+        "2025-11-27",
+        "2026-01-19",
+        "2026-02-16",
+        "2026-05-25",
+        "2026-06-19",
+        "2026-07-03",
+        "2026-09-07"
+      ],
+      "nonpositive_close_dates": [
+        "2020-04-20"
+      ],
+      "historical_contract_mapping": "unavailable",
+      "strict_evaluation_allowed": false,
+      "price_definition": "Yahoo CL=F unadjusted close; not verified exchange settlement",
+      "provider_metadata": {
+        "currency": "USD",
+        "symbol": "CL=F",
+        "exchangeName": "NYM",
+        "fullExchangeName": "NY Mercantile",
+        "instrumentType": "FUTURE",
+        "firstTradeDate": 967003200,
+        "regularMarketTime": 1795211999,
+        "hasPrePostMarketData": false,
+        "gmtoffset": -18000,
+        "timezone": "EST",
+        "exchangeTimezoneName": "America/New_York",
+        "regularMarketPrice": 83.41,
+        "regularMarketChangePercent": 1.177,
+        "fulldayPrice": 83.41,
+        "fulldayChange": 0.97,
+        "fulldayChangePercent": 1.177,
+        "fiftyTwoWeekHigh": 119.48,
+        "fiftyTwoWeekLow": 54.98,
+        "regularMarketDayHigh": 84.07,
+        "regularMarketDayLow": 80.78,
+        "regularMarketVolume": 275335,
+        "shortName": "Crude Oil Jan 27",
+        "chartPreviousClose": 48.03,
+        "priceHint": 2,
+        "currentTradingPeriod": {
+          "pre": {
+            "timezone": "EST",
+            "end": 1795323600,
+            "start": 1795323600,
+            "gmtoffset": -18000
+          },
+          "regular": {
+            "timezone": "EST",
+            "end": 1795409940,
+            "start": 1795323600,
+            "gmtoffset": -18000
+          },
+          "post": {
+            "timezone": "EST",
+            "end": 1795409940,
+            "start": 1795409940,
+            "gmtoffset": -18000
+          }
+        },
+        "dataGranularity": "1d",
+        "range": "10y",
+        "validRanges": [
+          "1d",
+          "5d",
+          "1mo",
+          "3mo",
+          "6mo",
+          "1y",
+          "2y",
+          "5y",
+          "10y",
+          "ytd",
+          "max"
+        ]
+      }
+    },
+    "config": {
+      "horizon_sessions": 5,
+      "symbol": "CL=F",
+      "calendar": "CMEGlobex_CL",
+      "timezone": "America/New_York",
+      "price_field": "close",
+      "cutoff": "end_of_labelled_date",
+      "completion_grace_minutes": 30,
+      "train_fraction": 0.6,
+      "validation_fraction": 0.2,
+      "logistic_C_candidates": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "threshold": 0.5,
+      "random_state": 42,
+      "min_train_rows": 250,
+      "cache_hours": 6,
+      "news_article_limit_per_feed": 2,
+      "evaluation_status": "exploratory_unverified_contract_mapping"
+    }
+  },
+  "identity": {
+    "config": {
+      "horizon_sessions": 5,
+      "symbol": "CL=F",
+      "calendar": "CMEGlobex_CL",
+      "timezone": "America/New_York",
+      "price_field": "close",
+      "cutoff": "end_of_labelled_date",
+      "completion_grace_minutes": 30,
+      "train_fraction": 0.6,
+      "validation_fraction": 0.2,
+      "logistic_C_candidates": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "threshold": 0.5,
+      "random_state": 42,
+      "min_train_rows": 250,
+      "cache_hours": 6,
+      "news_article_limit_per_feed": 2,
+      "evaluation_status": "exploratory_unverified_contract_mapping"
+    },
+    "features": [
+      "change_1",
+      "change_5",
+      "ma_gap_5",
+      "ma_gap_20",
+      "volatility_20",
+      "range_1",
+      "volume_log_change_5"
+    ],
+    "data_hash": "a679de2c68149df52f27cad1c8278557c356411ea39f9a5c49939be88f161377",
+    "code_hash": "46504050d804715e9735fa38e3e5622d2ec277879678350710017904a41a20a4",
+    "sklearn": "1.8.0"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "streamlit": "1.67.0",
+      "plotly": "6.9.0",
+      "pyarrow": "24.0.0",
+      "pandas-market-calendars": "5.6.1",
+      "pydantic": "2.13.4",
+      "python-dotenv": "1.2.2",
+      "requests": "2.34.2"
+    }
+  },
+  "limitations": [
+    "Unresolved historical contract mapping/rolls; all results exploratory.",
+    "Downloaded history is current-vintage; historical provider corrections may exist.",
+    "Daily five-session outcomes overlap. Non-overlapping subset is also reported.",
+    "This development holdout is not the final untouched test of the future three-component system.",
+    "Model fitted to training portion only; routine forecast refresh never refits it.",
+    "Model probabilities are uncalibrated estimates, not demonstrated confidence levels."
+  ]
+}

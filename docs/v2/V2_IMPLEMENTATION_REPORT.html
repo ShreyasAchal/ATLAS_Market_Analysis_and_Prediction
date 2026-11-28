@@ -1,0 +1,206 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS V2 implementation report</title><style>body{font:16px/1.6 system-ui,sans-serif;color:#203040;background:#f3f5f8;margin:0}main{max-width:1100px;margin:40px auto;padding:44px;background:white;border-top:8px solid #157a6e}h1,h2{color:#124b49;line-height:1.25}h1{font-size:32px}h2{font-size:23px;margin-top:36px}table{border-collapse:collapse;width:100%;font-size:14px;margin:22px 0}th{background:#153f46;color:white;text-align:left}td,th{padding:11px 12px;border:1px solid #d7e2e5;vertical-align:top}tr:nth-child(even){background:#f4f8f9}code{background:#edf2f4;padding:2px 4px;border-radius:3px}li{margin:6px 0}@media print{body{background:white}main{margin:0;padding:0;border:0}h2{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}}@media(max-width:700px){main{padding:20px;margin:0}table{font-size:12px}td,th{padding:6px}}</style><main><h1>ATLAS V2 — implementation report</h1>
+<p>Prepared 23 November 2026 (India). Execution timestamps in the attached JSON records use UTC. Scope: free-first CL research, five-session forecasting, a revised local dashboard and explicit evidence tracking.</p>
+<h2>1. Delivery status</h2>
+<p><strong>V2 software is implemented and locally tested; a complete three-factor forecasting result is not yet demonstrated.</strong> The market model runs. FinzData and free AI adapters are implemented, but the new credentials were not configured in this workspace, so their live V2 checks remain pending. Verified contextual training history is also missing.</p>
+<p>The working V1 project was kept intact. V2 is a separate folder. There were no actual Groq/OpenRouter requests or paid calls during this implementation.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Implemented</th>
+<th>Current limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Market data</td>
+<td>Existing free price pipeline retained; missing sessions, incomplete bars and negative prices handled; paired indicator experiment</td>
+<td>CL=F historical contract/roll mapping and settlement definition remain unresolved</td>
+</tr>
+<tr>
+<td>FinzData</td>
+<td>Daily individual-contract adapter; strict bar checks; separate selectable chart; failed refresh preserves old data with a warning</td>
+<td>New key not available here; full coverage, expiry and exchange timing unverified</td>
+</tr>
+<tr>
+<td>Fundamentals</td>
+<td>EIA inventory/production capture; backward availability joins; audited CSV importer; independent logistic model trainer; official-report AI extraction path</td>
+<td>Zero eligible historical training rows in the actual captured dataset; numerical forecast withheld</td>
+</tr>
+<tr>
+<td>Macro/context</td>
+<td>Broad dollar index and two-year yield capture; independent trainer; official-text AI extraction path</td>
+<td>Same history gap; no trained text forecasting features</td>
+</tr>
+<tr>
+<td>AI</td>
+<td>Fixed Groq 120B/20B pilots; optional fixed OpenRouter free model; bounded requests; schema, quotation and numeric checks; comparison/review export</td>
+<td>Adapter tested with simulated responses; real extraction quality and quota behaviour pending</td>
+</tr>
+<tr>
+<td>Combined forecast</td>
+<td>Matching-target checks, equal weights over usable numerical models, explicit reduced mode</td>
+<td>Current market weight is 1; AI interpretations do not supply numerical probabilities</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>Dark three-page layout; candles/volume; visible-range reference lines; component cards; metrics, sources and monthly history views</td>
+<td>Advanced dialogs/settings editor and related-market cards deferred</td>
+</tr>
+<tr>
+<td>Storage/access</td>
+<td>Immutable SQLite evidence/version/forecast records; primary forward-record rule; local developer password, expiry/logout and server-side action checks</td>
+<td>Local demo security, not public multiuser authentication</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Measured results</h2>
+<p>All <strong>13 attempted public-source requests succeeded</strong> in the live collection check: Yahoo, EIA/FRED data, feeds, one EIA archive sample and four official articles. Parsing success does not establish long-term reliability or historical vintage correctness.</p>
+<p>The price table has 2,518 provider rows, 2,580 scheduled rows and 2,515 valid closes, covering 2016-11-22 through 2026-11-20. <strong>65 scheduled closes are missing</strong> and stay missing. No prices are interpolated. The genuine nonpositive April 2020 price remains included.</p>
+<p>The market split contains 626 training, 205 validation and 210 development-test observations after exclusions and boundary purging. Regularisation was selected on validation Brier score.</p>
+<table>
+<thead>
+<tr>
+<th>Development test</th>
+<th style="text-align: right;">Accuracy</th>
+<th style="text-align: right;">Balanced accuracy</th>
+<th style="text-align: right;">Brier score (lower is better)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seven-feature logistic model</td>
+<td style="text-align: right;">52.38%</td>
+<td style="text-align: right;">50.68%</td>
+<td style="text-align: right;">0.2519</td>
+</tr>
+<tr>
+<td>Training-majority baseline</td>
+<td style="text-align: right;">51.90%</td>
+<td style="text-align: right;">50.00%</td>
+<td style="text-align: right;">0.2506</td>
+</tr>
+</tbody>
+</table>
+<p>These results show <strong>no convincing forecasting advantage</strong>. Do not describe software completion as predictive success. This is an inspected development test, not a new untouched final holdout; daily five-session outcomes also overlap.</p>
+<p>The small feature experiment added RSI-14, ATR-14 and momentum acceleration on identical eligible dates:</p>
+<table>
+<thead>
+<tr>
+<th>Feature set</th>
+<th style="text-align: right;">Validation Brier</th>
+<th style="text-align: right;">Development-test Brier</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Existing seven features</td>
+<td style="text-align: right;">0.2580</td>
+<td style="text-align: right;">0.2519</td>
+<td>Retain</td>
+</tr>
+<tr>
+<td>Existing + three candidates</td>
+<td style="text-align: right;">0.2581</td>
+<td style="text-align: right;">0.2570</td>
+<td>Do not activate</td>
+</tr>
+</tbody>
+</table>
+<p>The first usable V2 development forecast uses reference session 20 November and a five-session target of 27 November 2026. It is market-only and exploratory. Its outcome is not yet known; there are no completed prospective V2 results to report.</p>
+<h2>3. Verification</h2>
+<ul>
+<li><strong>24 tests passed</strong> in a fresh Python 3.12 virtual environment, including the V1 safeguards and V2 evidence, timing, import, budget, failure, persistence and access tests.</li>
+<li>Fresh installation from the pinned dependency file succeeded; dependency consistency check passed.</li>
+<li>Both empty and populated dashboards executed without application exceptions across viewer/developer pages. Local Streamlit HTTP health returned 200.</li>
+<li>Two identical forecast refreshes returned the same saved record, without duplication.</li>
+<li>Saved model replay matched <strong>415 probabilities exactly</strong> (maximum difference 0.0). The frozen replay is included under <code>evidence/replay</code>; it is separate from live app state.</li>
+<li>The test runner emitted one third-party pytest deprecation warning; it did not affect results.</li>
+<li>Windows V1 launch had previously succeeded. These new V2 scripts still require a Windows smoke run on the user's machine.</li>
+</ul>
+<p>FinzData/AI request schemas and failure paths were tested with synthetic responses. This does <strong>not</strong> establish live provider access, output quality or coverage. No fabricated AI result is displayed as a real extraction.</p>
+<h2>4. Status of the 12 roadblocks</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Roadblock and effect</th>
+<th>V2 response / remaining action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>Unmapped CL=F contracts/rolls can distort features and outcomes</td>
+<td>FinzData contract adapter added and kept separate. Expiry/history/roll policy still unresolved; strict evaluation remains blocked.</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>Missing scheduled prices can shift the horizon if dropped</td>
+<td>Preserve gaps and reject incomplete feature/target windows. Reconcile provider holidays/shortened sessions; 65 gaps remain in this download.</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>No paid OpenAI budget prevents the original text automation</td>
+<td>Free-provider adapters and two-model benchmark/review workflow implemented. Add current keys locally and audit real outputs.</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>Revised EIA/FRED history can leak information</td>
+<td>First-seen capture, backward joins, bounded carry-forward and audited archive import implemented. Full historical reconstruction remains necessary.</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>EIA encoding/layout differences omit or break fields</td>
+<td>Encoding fallback retained; require both inventory and production rows. Live sample and regression tests passed.</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>Incomplete daily bars can corrupt inputs</td>
+<td>Conservative completed-date cutoff retained; final/completion checks added to FinzData. True exchange timing still needs verification.</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>Zero/negative crude prices break log returns</td>
+<td>Dollar-based features retained; percentage display guarded. Regression tests passed.</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>RSS timezone/staleness problems undermine news timing</td>
+<td>Preserve raw publication labels and review flags; use conservative source availability and recent-document window. No historical text model claimed.</td>
+</tr>
+<tr>
+<td>R09</td>
+<td>Navigation mixed into article text contaminates extraction</td>
+<td>Article-container extraction required; no whole-page fallback. Source quote/numeric checks added; manual audit remains necessary.</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Market performance does not beat the baseline convincingly</td>
+<td>Report actual metrics; extra indicators rejected on validation. Need better verified inputs and a fresh final evaluation.</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Several versions on one date inflate apparent sample size</td>
+<td>Immutable session/version records, distinct-session counts and first eligible forward-record rule added. Multiple versions remain development records.</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>V2 Windows installation is not yet verified</td>
+<td>Provide checked PowerShell setup, explicit Python-path option, pinned dependencies and instructions. Fresh Linux install passed; user Windows run pending.</td>
+</tr>
+</tbody>
+</table>
+<h2>5. What must happen next</h2>
+<ol>
+<li>Run the package in a new Windows folder, configure current FinzData/Groq keys privately and smoke-test the dashboard. OpenRouter is optional. Never commit the real <code>.env</code>.</li>
+<li>Confirm FinzData's returned contract coverage, final-bar semantics and expiry/session information. Keep its chart separate while these checks remain unresolved.</li>
+<li>Run <code>benchmark-ai</code>; manually review the same reports under both models. Record schema/quote failures, factual support, oil relevance, interpretation quality and real service limits. A valid JSON response is not a quality result.</li>
+<li>Reconstruct/import release-timed EIA and macro history before activating their numerical models. Today's values must not be backdated. A short free price window is insufficient for this training.</li>
+<li>Evaluate all available components on matched dates; reserve fresh data for the final assessment. Consider weight selection/calibration only once the component models and history are usable.</li>
+</ol>
+<p>Magnitude, event-similarity analysis, more markets, public accounts/Google sign-in, advanced settings management and paid integrations remain later work. No paid upgrade has been assumed or enabled.</p>
+<h2>6. Evidence and reproducibility</h2>
+<p><code>reports/validation/</code> contains the actual collection, quality, training, feature-comparison, readiness, replay, runtime and test records. <code>evidence/replay/</code> contains the compact frozen market experiment used for the reported replay. Fresh downloads may change source revisions and the rolling date window, so fresh training need not reproduce these particular headline metrics.</p>
+<p><code>START_HERE.md</code> supplies setup and commands. <code>docs/VERIFIED_HISTORY.md</code> defines the contextual import contract. <code>docs/V2_DESIGN.md</code> states the data, forecast, AI and access boundaries. Historical V1 notes remain in <code>docs/v1/</code>.</p></main></html>
