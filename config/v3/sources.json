@@ -1,0 +1,1 @@
+{"version":"3.0-1","refresh_hours":6,"sources":[{"id":"eia","enabled":true,"feed":"https://www.eia.gov/rss/todayinenergy.xml","permission":"official-publication-with-attribution"},{"id":"oilprice","enabled":false,"feed":"https://oilprice.com/rss/main","permission":"pending-automated-use-confirmation"}],"weekly_context_writable":false}

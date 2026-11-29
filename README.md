@@ -1,3 +1,9 @@
+# ATLAS V3 development branch
+
+V3 is being built incrementally on V2.2. Start with [V3 setup](docs/v3/SETUP.md) and [implementation status / remaining gates](docs/v3/STATUS.md). This branch is not yet a validated release. Main and the V2.2 archive are unchanged.
+
+---
+
 
 # ATLAS — AI-Driven Tracking and Analysis of Financial Markets
 

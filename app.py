@@ -15,6 +15,12 @@ ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="ATLAS • Crude oil outlook", page_icon="◈", layout="wide")
 c = settings(ROOT)
 
+# V3 route; legacy code remains available for regression review only.
+if os.getenv("ATLAS_LEGACY_V22") != "1":
+    from atlas.v3.dashboard import main as render_v3
+    render_v3(ROOT)
+    st.stop()
+
 
 def read(path, default=None):
     p = ROOT / path

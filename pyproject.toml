@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atlas-cl"
-version = "0.2.2"
-description = "Reproducible five-session CL futures research prototype"
+version = "0.3.0.dev1"
+description = "Three-session CL research with independent EIA and news context"
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "pydantic>=2.10,<3", "python-dotenv>=1,<2", "numpy>=1.26,<3", "pandas>=2.2,<3", "scikit-learn>=1.5,<1.9",
   "streamlit>=1.50,<2", "plotly>=5.24,<7", "pyarrow>=18,<25",
   "requests>=2.32,<3", "pandas-market-calendars>=5,<6",
-  "beautifulsoup4>=4.12,<5", "joblib>=1.4,<2", "tzdata>=2025.1"
+  "beautifulsoup4>=4.12,<5", "joblib>=1.4,<2", "tzdata>=2025.1", "xlrd==2.0.1", "psycopg[binary]==3.2.9"
 ]
 
 [project.optional-dependencies]

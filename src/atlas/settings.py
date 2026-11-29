@@ -96,7 +96,7 @@ def setup(root):
         "\n".join(
             k + "=" + json.dumps(str(v))
             for k, v in existing.items()
-            if k in [*credential_status(), "ATLAS_PASSWORD_HASH"]
+            if k in [*credential_status(), "ATLAS_PASSWORD_HASH", "ATLAS_V3_READER_DATABASE_URL", "ATLAS_V3_WORKER_DATABASE_URL", "ATLAS_V3_CURATOR_DATABASE_URL", "ATLAS_OILPRICE_AUTOMATION_APPROVED"]
         )
         + "\n",
         encoding="utf-8",
