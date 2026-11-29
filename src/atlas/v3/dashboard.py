@@ -89,6 +89,7 @@ def main(root):
                     point=output.get(key)
                     if point:
                         st.markdown('**'+title+'**');st.write(point['text'])
+                        if point.get('evidence_type')=='methodology':st.caption('ATLAS methodology note · not an EIA observation')
                         for eid in point['evidence_ids']:
                             source=f['comparisons'].get(eid,{})
                             if source.get('url'):st.link_button(source.get('name',eid),source['url'],key='ai_'+key+'_'+eid)
@@ -96,6 +97,7 @@ def main(root):
                 for title,key in [('Supporting interpretation','supporting_points'),('Opposing interpretation','opposing_points'),('Limitations','limitations')]:
                     for i,point in enumerate(output.get(key,[])):
                         st.markdown('**'+title+'**');st.write(point['text'])
+                        if point.get('evidence_type')=='methodology':st.caption('ATLAS methodology note · not an EIA observation')
                         for eid in point['evidence_ids']:
                             source=f['comparisons'].get(eid,{})
                             if source.get('url'):st.link_button(source.get('name',eid),source['url'],key=f'ai_{key}_{i}_{eid}')

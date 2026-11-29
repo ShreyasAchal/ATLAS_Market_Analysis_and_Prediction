@@ -23,3 +23,9 @@ This amendment supersedes the compact reference's requirement that Groq must agr
 Prompt/cache version is `3.0-commentary-3`, preventing reuse of an old strict explanation as if it followed this policy. Existing news analysis is unchanged; this adjustment addresses the fundamentals explanation failure.
 
 Tests cover partial retention, unknown citations, unchanged Python labels, labelled disagreement, deterministic numeric insertion including percentage-point units, all-points-unavailable handling, schema requirements, API failure fallback and user-facing rendering. Live Groq behaviour must be checked on the user's configured environment; no local key was supplied to this execution environment.
+
+## Follow-up from the first live commentary review
+
+Version `3.0-commentary-4` normalises Unicode hyphens for notation checks and recognises ordinal percentiles and explicitly labelled historical percentile bands. Approved, fixed methodology caveats can be returned without an EIA citation and are labelled as ATLAS methodology notes. This is not a blanket exemption for uncited factual claims.
+
+The observed live response incorrectly called `crude.value` and `utilisation.value` medians and claimed a largest observed SPR decline without a calculated ranking. Targeted checks now withhold these patterns and the prompt explicitly distinguishes current observations from seasonal medians. General semantic correctness is still not guaranteed by automated reference checking.

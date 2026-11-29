@@ -109,3 +109,22 @@ def test_rate_limit_returns_unavailable_without_erasing_assessment(tmp_path,monk
     def limited(*args):raise ValueError('Local rate limit; retry later')
     monkeypatch.setattr(ai,'pace_request',limited)
     assert ai.explain(tmp_path,'fundamentals',EVIDENCE)['status']=='unavailable'
+
+
+def test_unicode_method_notation_and_percentiles():
+    for text in ['The 4‑week increase is within the seasonal range.', 'Stocks remain above the 10th percentile.', 'Movements are within historical 10‑90% bands.']:
+        r=validate_commentary(packet(text),EVIDENCE)
+        assert r['output']['summary'] is not None
+
+
+def test_mislabeled_median_and_unproven_record_are_withheld():
+    for text in ['Crude stocks median {{crude.value}} million barrels is normal.', 'SPR has the largest 4‑week drop observed.']:
+        r=validate_commentary(packet(text),EVIDENCE)
+        assert r['output']['summary'] is None
+
+
+def test_only_approved_uncited_methodology_caveats_pass():
+    p=packet();p['limitations']=[{'text':'Seasonal benchmarks are based on a limited five‑year sample, which may not capture longer‑term shifts.','evidence_ids':[]}, {'text':'A refinery exploded yesterday.','evidence_ids':[]}]
+    r=validate_commentary(p,EVIDENCE)
+    assert len(r['output']['limitations'])==1
+    assert r['output']['limitations'][0]['evidence_type']=='methodology'
