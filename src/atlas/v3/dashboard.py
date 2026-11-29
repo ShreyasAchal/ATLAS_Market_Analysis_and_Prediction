@@ -80,8 +80,32 @@ def main(root):
             for warning in f['warnings']:st.warning(warning)
             if f.get('next_release_at'):st.caption('Assessment ends at next release: '+f['next_release_at'])
             ai=f.get('ai',{})
-            if ai.get('status')=='accepted':st.write(ai['output']['summary']['text']);st.caption('AI explanation · automated checks passed; not manually reviewed')
-            else:st.caption('AI explanation unavailable or not requested. Python assessment is retained.')
+            st.subheader('AI commentary · separate from the Python assessment')
+            if ai.get('status') in ('accepted','accepted_with_warnings'):
+                output=ai['output']
+                if ai.get('disagrees_with_python'):
+                    st.warning('Alternative AI interpretation: '+output['interpretation']+'. The Python assessment above is unchanged.')
+                for title,key in [('Summary','summary'),('Seasonal context','seasonal_context')]:
+                    point=output.get(key)
+                    if point:
+                        st.markdown('**'+title+'**');st.write(point['text'])
+                        for eid in point['evidence_ids']:
+                            source=f['comparisons'].get(eid,{})
+                            if source.get('url'):st.link_button(source.get('name',eid),source['url'],key='ai_'+key+'_'+eid)
+                    else:st.caption(title+' withheld because its claims could not be checked.')
+                for title,key in [('Supporting interpretation','supporting_points'),('Opposing interpretation','opposing_points'),('Limitations','limitations')]:
+                    for i,point in enumerate(output.get(key,[])):
+                        st.markdown('**'+title+'**');st.write(point['text'])
+                        for eid in point['evidence_ids']:
+                            source=f['comparisons'].get(eid,{})
+                            if source.get('url'):st.link_button(source.get('name',eid),source['url'],key=f'ai_{key}_{i}_{eid}')
+                if ai.get('warnings'):
+                    st.warning('Some commentary checks raised warnings. Unverifiable points were withheld; other commentary is retained.')
+                    if st.button('View commentary warnings'):detail('Commentary checks',ai['warnings'])
+                st.caption('AI interpretation is not independently fact-checked and cannot change the Python label, evidence strength or market probabilities.')
+                if dev and ai.get('withheld_claims'):
+                    if st.button('Inspect withheld claims (developer)'):detail('Unverified AI text — do not treat as facts',ai['withheld_claims'])
+            else:st.caption('AI commentary unavailable or not requested. Python assessment is retained.')
             rows=[{'Indicator':x['name'],'Latest':x['value'],'Previous':x['previous'],'Weekly change':x['weekly_change'],'Unit':x['unit'],'Seasonal position':x['level_position']} for x in f['comparisons'].values()]
             st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
             if st.button('How seasonal comparisons work'):detail('Seasonality','We compare the previous five completed years around the same seasonal date. We show both the usual level and the usual four-week rise or fall. P10–P90 is a historical range, not a forecast interval.')
