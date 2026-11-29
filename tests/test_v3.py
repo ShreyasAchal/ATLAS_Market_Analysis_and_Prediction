@@ -169,3 +169,20 @@ def test_waiting_keeps_original_forecast_dates(tmp_path):
     status=generate(tmp_path,'2026-11-29T22:00:00Z')
     assert status['status']=='historical_forecast_outcome_pending'
     assert read_json(path)==old
+
+
+def test_fundamentals_method_notation_is_normalised():
+    point={'text':'The 4-week change is compared with the 5-year P10–P90 band.', 'evidence_ids':['crude']}
+    payload={'summary':point,'seasonal_context':point,'supporting_points':[],'opposing_points':[],'limitations':[]}
+    result=validate(payload,Explanation,{'crude':{}})
+    assert 'four-week' in result['summary']['text']
+    assert 'historical percentile band' in result['summary']['text']
+    assert payload['summary']['text']==point['text']
+
+
+@pytest.mark.parametrize('text',['Stocks rose by 999 million barrels.','Price has a 90% chance of increasing.','The current 4-week mean is 412.5 million barrels.'])
+def test_numeric_claims_remain_blocked(text):
+    point={'text':text,'evidence_ids':['crude']}
+    payload={'summary':point,'seasonal_context':point,'supporting_points':[],'opposing_points':[],'limitations':[]}
+    with pytest.raises(ValueError,match='numerical claim'):
+        validate(payload,Explanation,{'crude':{}})
