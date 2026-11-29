@@ -107,7 +107,7 @@ implementation rules requiring report review, not empirically fitted effects.
     if oppose:return 'bearish',support,oppose
     return 'insignificant',[],['No corroborated material mechanism; ordinary seasonal movement remains context']
 
-def assess(frame,date,release_at=None,next_release_at=None,accounting_verified=False):
+def assess(frame,date,release_at=None,next_release_at=None,accounting_verified=False,as_of=None):
     c=comparisons(frame,date);label,support,opposition=mechanisms(c)
     sensitivities=[]
     for years,window in [(5,28),(10,14)]:
@@ -118,11 +118,23 @@ def assess(frame,date,release_at=None,next_release_at=None,accounting_verified=F
     warnings=[]
     if not stable:warnings.append('Conclusion changes or coverage fails under an alternative baseline')
     if not accounting_verified:warnings.append('Adjustment/transfer balance not verified; attribution and evidence strength limited')
-    if not release_at or not next_release_at:warnings.append('Publication window not verified; historical assessment only')
+    current=False
+    if not release_at or not next_release_at:
+        warnings.append('Publication window not verified; historical assessment only')
+    else:
+        try:
+            start,end=pd.Timestamp(release_at),pd.Timestamp(next_release_at)
+            now=pd.Timestamp.now(tz='UTC') if as_of is None else pd.Timestamp(as_of)
+            if start.tzinfo is None or end.tzinfo is None or now.tzinfo is None or end<=start:
+                raise ValueError('Invalid release interval')
+            current=start<=now<end
+            if not current:warnings.append('Outside verified publication window; historical assessment only')
+        except (ValueError,TypeError):
+            warnings.append('Invalid publication window; historical assessment only')
     strength='limited' if warnings or label=='insufficient evidence' else ('strong' if previous==label and label in ('bullish','bearish') else 'moderate')
     return {'rule_version':RULE_VERSION,'observed_week':str(pd.Timestamp(date).date()),'release_at':release_at,'next_release_at':next_release_at,
       'label':label,'strength':strength,'comparisons':c,'supporting':support,'opposing':opposition,'warnings':warnings,
-      'sensitivity':sensitivities,'ai_status':'not_requested','historical_only':not bool(release_at and next_release_at),
+      'sensitivity':sensitivities,'ai_status':'not_requested','historical_only':not current,
       'summary':'; '.join(support+opposition) or 'Insufficient evidence',
       'source_url':'https://www.eia.gov/petroleum/supply/weekly/'}
 
