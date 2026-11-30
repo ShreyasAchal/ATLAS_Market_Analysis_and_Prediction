@@ -33,7 +33,7 @@ def clean_bars(bars,sessions):
     flags['outside_sessions']=~b.date.isin(sessions)
     bad=flags.any(axis=1)
     rejected=b.loc[bad,['contract','date','status']].copy()
-    rejected['reasons']=flags.loc[bad].apply(lambda r:','.join(r.index[r]),axis=1)
+    rejected['reasons']=[','.join(r.index[r]) for _,r in flags.loc[bad].iterrows()]
     return b.loc[~bad].sort_values(['date','contract']),rejected
 
 def wilder_rsi(c):
