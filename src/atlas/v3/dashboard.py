@@ -27,7 +27,9 @@ def login():
             st.session_state.v3_retry=time.time()+10;st.error('Password not recognised. Run python -m atlas.cli setup locally.')
 
 def load(root,name,default=None):
-    p=root/name;return read_json(p) if p.exists() else default
+    p=root/name
+    if os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1' and name.startswith(('data/','artifacts/')):p=root/'demo/v3'/name
+    return read_json(p) if p.exists() else default
 
 def main(root):
     st.markdown('''<style>.block-container{max-width:1320px;padding-top:2rem} [data-testid="stMetric"]{border:1px solid #344154;border-radius:14px;padding:16px}h1{letter-spacing:-1px}</style>''',unsafe_allow_html=True)
@@ -43,22 +45,30 @@ def main(root):
     st.sidebar.caption('Context checks do not alter the market model probabilities. Research prototype.')
     f=load(root,'data/v3/fundamentals.json',{});n=load(root,'data/v3/news.json',{});m=load(root,'data/v3/forecast.json',{})
     st.title(page)
+    snapshot=os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1'
+    if snapshot:st.info('Read-only research snapshot · not a live trading service. Dates shown belong to the saved observations.')
+    now=pd.Timestamp.now(tz='UTC')
+    if f.get('next_release_at') and now>=pd.Timestamp(f['next_release_at']):
+        f=dict(f,historical_only=True)
+    evaluation=load(root,'artifacts/v3/research_summary.json',{})
+    if evaluation:st.caption('Model evaluation: '+evaluation.get('conclusion','Exploratory research'))
     if page=='Overview':
         st.caption('Three-session market direction, with independent petroleum and news context.')
         a,b,c=st.columns(3)
         with a:
-            st.subheader('Market data');st.metric('Direction',m.get('display_direction','Awaiting validated model'))
+            st.subheader('Market data');st.metric('Direction',m.get('display_direction','Awaiting final price data' if evaluation else 'Awaiting evaluated model'))
             st.caption('FinzData daily close · individual CL contracts')
             if m:
                 st.write(m.get('probabilities',{}));st.caption(m['contract']+' · Reference '+m['reference_date']+' · Target '+m['target_date'])
                 st.caption('Calibration: '+m.get('calibration','unavailable'))
-            else:st.write('The V3 model must pass data and evaluation checks before a forecast is published.')
+                if now>=pd.Timestamp(m['target_close_at']):st.warning('Saved forecast target has passed; this is historical, not a current outlook.')
+            else:st.write('An evaluated model is available, but a current forecast requires complete final price inputs.' if evaluation else 'Data and evaluation checks must finish before a forecast is published.')
             state=load(root,'data/v3/market_status.json',{})
             if state.get('status') not in (None,'current'):st.warning(state.get('reason',state['status']))
         with b:
             st.subheader('Fundamentals');st.metric('Assessment',f.get('label','Awaiting EIA data').title())
             st.caption('Evidence: '+f.get('strength','unavailable'))
-            if f.get('historical_only'):st.warning('Historical assessment · release window not yet verified')
+            if f.get('historical_only'):st.warning('Historical assessment · publication window unverified or no longer current')
             st.write(f.get('summary','Refresh the official EIA series.'))
         with c:
             st.subheader('News & context');st.metric('Context',n.get('direction','unavailable').title())
@@ -114,7 +124,7 @@ def main(root):
         elif view=='Reference & baselines':
             st.markdown((root/'docs/v3/ATLAS_Fundamentals_Compact_Reference.md').read_text())
         else:
-            p=root/'data/v3/eia_history.csv'
+            p=(root/'demo/v3' if snapshot else root)/'data/v3/eia_history.csv'
             if not p.exists():st.info('Retrieve EIA history first.');return
             d=pd.read_csv(p,index_col=0,parse_dates=True);key=st.selectbox('Indicator',list(d.columns))
             from .fundamentals import comparisons,INDICATORS
@@ -164,13 +174,26 @@ def main(root):
                     st.subheader(x['title']);st.write(x['narrative']);st.caption(x['status'])
                     for sid in x.get('source_ids',[]):st.write(context['sources'].get(sid,''))
     elif page=='Market data':
-        st.write('Three-session classification: bearish, neutral or bullish. Logistic regression and histogram gradient boosting will be compared using the same verified data.')
-        quality=load(root,'data/v3/market_quality.json',{})
-        report=load(root,'artifacts/v3/development_report.json',{})
-        if not report:st.warning('V3 model evaluation has not been completed. V2.2 results are not evidence for the new three-class task.')
-        if report:st.write(report['status']);st.dataframe(pd.DataFrame(report['candidates']))
+        st.write('Three-session market direction: bearish, neutral or bullish. Fundamentals and news provide separate context checks.')
+        if not evaluation:
+            st.warning('Evaluation summary is not available in this installation.')
+        else:
+            st.subheader('What the evaluation shows')
+            st.warning(evaluation['conclusion'])
+            st.caption(evaluation['period_note'])
+            st.dataframe(pd.DataFrame(evaluation['comparison']),hide_index=True,width='stretch')
+            if st.button('Understand these results'):detail('Model evaluation', 'Macro-F1 measures performance across all three directions. Balanced accuracy gives each direction equal importance. Higher is better for both. Lower probability loss is better. Compare probabilities against historical frequency: momentum is a hard-label rule, so its one-hot probability loss is not a useful probability benchmark. Reused historical results are exploratory; they do not establish future accuracy.')
+            if st.button('How the model was chosen'):detail('Selection and limitations',evaluation['method'])
+            if evaluation.get('experiments'):
+                st.subheader('Improvement experiments')
+                st.write(evaluation['experiment_note'])
+                if st.button('Compare the tested approaches'):detail('Development comparison',evaluation['experiments'])
         if st.button('What does neutral mean?'):detail('Neutral and uncertainty','Neutral predicts an endpoint inside a volatility-scaled boundary after three sessions. Uncertainty means the model lacks strong evidence for any class. The boundary is not a predicted price range.')
-        if dev and quality:st.json(quality)
+        if dev:
+            quality=load(root,'data/v3/market_quality.json',{})
+            if st.button('? Data exclusions and validation'):detail('Data quality',quality)
+            report=load(root,'artifacts/v3/development_report.json',{})
+            if report and st.button('Inspect original model grid'):detail('Development candidates',report['candidates'])
     else:
         st.caption('Configuration presence is not proof of successful access.')
         st.json(doctor(root))

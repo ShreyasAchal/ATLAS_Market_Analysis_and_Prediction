@@ -1,0 +1,84 @@
+{
+  "conclusion": "No demonstrated predictive advantage. Probabilities are exploratory; no confident forecast is enabled.",
+  "period_note": "Later-period review: January 2025\u201330 October 2026, 394 examples. Previously inspected data; this improvement cycle is exploratory.",
+  "comparison": [
+    {
+      "Method": "Default logistic regression",
+      "Macro-F1": 0.3222,
+      "Balanced accuracy (%)": 32.3,
+      "Probability loss": 1.1046
+    },
+    {
+      "Method": "Experimental reduced boosting",
+      "Macro-F1": 0.346,
+      "Balanced accuracy (%)": 34.64,
+      "Probability loss": 1.1252
+    },
+    {
+      "Method": "Simple momentum baseline",
+      "Macro-F1": 0.3523,
+      "Balanced accuracy (%)": 35.23,
+      "Probability loss": 23.1448
+    },
+    {
+      "Method": "Historical-frequency baseline",
+      "Macro-F1": 0.1811,
+      "Balanced accuracy (%)": 33.33,
+      "Probability loss": 1.0914
+    }
+  ],
+  "method": "Original logistic regression remains the default: experimental boosting improves directional scores but worsens probability losses and does not beat momentum. All annual/monthly news and EIA context remains separate from market probabilities.",
+  "experiments": [
+    {
+      "Approach": "original_lr",
+      "Development macro-F1": 0.3139,
+      "Probability loss": 1.1225
+    },
+    {
+      "Approach": "lr_reduced",
+      "Development macro-F1": 0.3133,
+      "Probability loss": 1.1026
+    },
+    {
+      "Approach": "lr_robust",
+      "Development macro-F1": 0.318,
+      "Probability loss": 1.12
+    },
+    {
+      "Approach": "lr_balanced",
+      "Development macro-F1": 0.3285,
+      "Probability loss": 1.1039
+    },
+    {
+      "Approach": "lr_recent",
+      "Development macro-F1": 0.3127,
+      "Probability loss": 1.1013
+    },
+    {
+      "Approach": "boost_normalized",
+      "Development macro-F1": 0.3238,
+      "Probability loss": 1.2455
+    },
+    {
+      "Approach": "boost_reduced",
+      "Development macro-F1": 0.3308,
+      "Probability loss": 1.2311
+    },
+    {
+      "Approach": "rf_depth6",
+      "Development macro-F1": 0.313,
+      "Probability loss": 1.1162
+    },
+    {
+      "Approach": "rf_depth10",
+      "Development macro-F1": 0.3153,
+      "Probability loss": 1.1197
+    },
+    {
+      "Approach": "lr_ten_year",
+      "Development macro-F1": 0.3097,
+      "Probability loss": 1.0985
+    }
+  ],
+  "experiment_note": "Ten controlled variants tested smaller feature sets, robust scaling, relative volatility, class weighting, recency weighting, five/ten-year windows, boosting and random forest."
+}
