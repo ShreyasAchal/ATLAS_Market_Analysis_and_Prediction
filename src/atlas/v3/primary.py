@@ -56,6 +56,7 @@ def score_outcomes(root,now):
     count=0;prior={r['key'] for r in store.records('outcome')}
     for r in store.records('forecast'):
         f=r['payload']
+        if f.get('reconstructed'):continue
         if r['id'] in prior or pd.Timestamp(f['target_close_at'])>=now or pd.Timestamp(f['issued_at'])>=pd.Timestamp(f['target_close_at']):continue
         rows=b[(b.contract==f['contract'])&(b.date==pd.Timestamp(f['target_date']))&b.status.eq('final')]
         if len(rows)!=1:continue

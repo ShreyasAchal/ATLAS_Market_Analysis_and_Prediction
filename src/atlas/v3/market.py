@@ -17,7 +17,7 @@ def validate_registers(calendar,expiries,allow_reconciled=False):
     pd.to_datetime(calendar.close_utc,utc=True,errors='raise')
     return pd.DatetimeIndex(pd.to_datetime(calendar.loc[calendar.eligible.eq(True),'date'])).sort_values()
 
-def clean_bars(bars,sessions):
+def clean_bars(bars,sessions,allow_preliminary=False):
     required={'contract','date','root','open','high','low','close','volume','status'}
     if not required<=set(bars):raise ValueError('Missing FinzData fields')
     b=bars.copy();b['date']=pd.to_datetime(b.date)
@@ -25,7 +25,7 @@ def clean_bars(bars,sessions):
     numbers=['open','high','low','close','volume']
     for k in numbers:b[k]=pd.to_numeric(b[k],errors='coerce')
     flags=pd.DataFrame(index=b.index)
-    flags['not_final']=b.status.ne('final')
+    flags['not_final']=~b.status.isin(['final','preliminary'] if allow_preliminary else ['final'])
     flags['wrong_contract']=b.root.ne('CL')|~b.contract.str.fullmatch(r'CL[FGHJKMNQUVXZ]\d{2,4}')
     flags['nonfinite']=~np.isfinite(b[numbers]).all(axis=1)
     flags['volume_invalid']=b.volume.lt(0)
@@ -106,11 +106,11 @@ def select_contract(day,active,expiries,sessions,date):
     if chosen not in day.index or day.loc[chosen,'volume']<=0:raise ValueError('Chosen contract has no eligible volume')
     return chosen,reason
 
-def dataset(bars,calendar,expiries):
+def dataset(bars,calendar,expiries,allow_preliminary=False):
     sessions=validate_registers(calendar,expiries,allow_reconciled=True)
     quarantined=pd.to_datetime(calendar.loc[calendar.get('reconciliation_status',pd.Series('',index=calendar.index)).eq('quarantined'),'date'])
     keep=~pd.to_datetime(bars.date).isin(quarantined)
-    good,rejected=clean_bars(bars.loc[keep],sessions)
+    good,rejected=clean_bars(bars.loc[keep],sessions,allow_preliminary=allow_preliminary)
     q=bars.loc[~keep,['contract','date','status']].copy();q['reasons']='quarantined_calendar_date'
     rejected=pd.concat([rejected,q],ignore_index=True)
     by_contract={k:features(g,sessions) for k,g in good.groupby('contract')}

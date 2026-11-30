@@ -32,7 +32,7 @@ FILES = {
     'data/v3/eia_history.csv', 'data/v3/news.json', 'data/v3/forecast.json',
     'data/v3/market_status.json', 'data/v3/market_quality.json',
     'data/v3/cloud_records.json', 'data/v3/cloud_operation.json',
-    'data/v3/cloud_ai_usage.json',
+    'data/v3/cloud_ai_usage.json', 'data/v3/monthly_forecasts.json',
     'data/v3/display/health.json',
     *{'data/v3/display/'+n+'.json' for n in
       ['cl_atlas','cl_daily','cl_hourly','quote_DXY','quote_CL','quote_BZ','quote_NG','quote_GC']},

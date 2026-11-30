@@ -119,7 +119,7 @@ def controls(repo):
                         except cloud.CloudError as error:st.error(str(error))
                         except Exception:
                             st.error('Operation did not complete. The previous private release is retained. Check required data, reference coverage and source availability.')
-        st.caption('Update market data → Generate forecast. Final prices, verified session/expiry coverage and the approved model remain required. Missing inputs retain the dated previous forecast.')
+        st.caption('Update market data → Generate forecast. Completed-session prices (including preliminary), verified session/expiry coverage and the approved model remain required. Missing inputs use the latest valid dated forecast. Generate forecast also prepares the monthly chart estimates.')
         if st.button('Check saved release and reader access'):
             try:
                 reader.clear();reader_root.clear()

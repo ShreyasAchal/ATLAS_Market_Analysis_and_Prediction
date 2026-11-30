@@ -51,6 +51,8 @@ def forecast_detail(m):
     st.write('The model estimates whether the same futures contract closes above, within or below a volatility-based movement boundary. These are experimental estimates, not verified confidence levels.')
     if not m:st.info('A current outlook will appear when all required final price inputs are available.');return
     if expired(m):st.warning('This saved outlook has expired. It is historical, not current.')
+    if m.get('uses_preliminary'):st.warning('Uses provider-preliminary inputs. Prices or volumes may be revised.')
+    if m.get('reconstructed'):st.caption('Reconstructed historical estimate, not a forecast recorded live at the time.')
     st.caption(f"{m.get('contract','CL')} · Reference {ui.date(m.get('reference_date'))} → Target {ui.date(m.get('target_date'))}")
     for col,(label,value) in zip(st.columns(3),m.get('probabilities',{}).items()):col.metric(label.title(),f'{100*value:.1f}%')
     st.caption('Neutral means limited endpoint movement; it does not mean that the price will stay flat along the way.')
@@ -350,12 +352,16 @@ def market(root,m,evaluation,dev,snapshot):
     ui.section('01','Market history')
     chart_col,brief=st.columns([2.25,1],gap='large')
     with chart_col:
-        with st.container(key='panel_market_chart'):market_chart(root,m,snapshot)
+        with st.container(key='panel_market_chart'):
+            from .monthly_market import chart as monthly_chart
+            monthly_chart(root,m)
     with brief:
         with st.container(key='panel_dashboard_9'):
-            ui.panel('Three-session outlook',outlook_label(m),'Based on final daily prices for the selected CL contract.','Experimental','amber')
+            ui.panel('Three-session outlook',outlook_label(m),'Based on available daily prices for the selected CL contract; preliminary bars are permitted.','Experimental','amber')
             if m:st.caption('Reference '+ui.date(m.get('reference_date'))+' · Target '+ui.date(m.get('target_date')))
             if expired(m):st.warning('This saved outlook has expired. It is historical, not current.')
+            if m.get('uses_preliminary'):st.caption('Includes preliminary inputs · subject to revision.')
+            if m.get('reconstructed'):st.caption('Reconstructed historical estimate.')
             if st.button('View forecast details',width='stretch'):forecast_detail(m)
         with st.container(key='panel_dashboard_10'):
             st.markdown('**A research estimate**');st.write('The market model has not established a reliable advantage over simple benchmarks. Treat the direction and probabilities as experimental.')
