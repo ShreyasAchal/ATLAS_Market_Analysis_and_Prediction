@@ -26,15 +26,15 @@ def test_landing_has_no_navigation_and_workspace_home_round_trip(monkeypatch):
 
 def test_wider_table_is_in_dialog_and_reference_combines_history(monkeypatch):
     a=app(monkeypatch);click(a,'start_analysis');click(a,'nav_Fundamentals')
-    assert len(a.dataframe)==0
+    assert len(a.table)==0
     next(b for b in a.button if b.label=='Open petroleum indicator table').click().run()
-    assert not a.exception and len(a.dataframe)==1 and len(a.json)==0
+    assert not a.exception and len(a.table)==1 and len(a.json)==0
     next(r for r in a.radio if r.label=='View').set_value('Reference & history').run()
     assert not a.exception and not a.selectbox
-    assert len(a.dataframe)==1 and len(a.get('plotly_chart'))==1
+    assert len(a.table)==1 and len(a.get('plotly_chart'))==1
     assert any(s.value=='Commercial crude stocks' for s in a.subheader)
     next(r for r in a.radio if r.label=='Choose an indicator').set_value('gas_demand').run()
-    assert not a.exception and len(a.dataframe)==1
+    assert not a.exception and len(a.table)==1
     assert any(s.value=='Gasoline products supplied' for s in a.subheader)
 
 def test_chart_controls_use_button_style_choices(monkeypatch):

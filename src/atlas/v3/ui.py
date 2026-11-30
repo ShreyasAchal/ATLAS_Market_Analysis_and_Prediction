@@ -17,7 +17,12 @@ def choices(label,options,key,format_func=str,disabled=False,label_visibility='v
         return st.radio(label,options,key=key,horizontal=True,format_func=format_func,disabled=disabled,label_visibility=label_visibility)
 
 def style():
-    st.markdown('<style>'+(ASSETS/'fonts.css').read_text()+'\n'+(ASSETS/'dashboard.css').read_text()+'\n'+(ASSETS/'trading.css').read_text()+'\n'+(ASSETS/'workspace.css').read_text()+('\n'+(ASSETS/'dark.css').read_text() if dark() else '')+'</style>',unsafe_allow_html=True)
+    st.markdown('<style>'+(ASSETS/'fonts.css').read_text()+'\n'+(ASSETS/'dashboard.css').read_text()+'\n'+(ASSETS/'trading.css').read_text()+'\n'+(ASSETS/'workspace.css').read_text()+('\n'+(ASSETS/'dark.css').read_text() if dark() else '')+'\n'+(ASSETS/'surfaces.css').read_text()+'</style>',unsafe_allow_html=True)
+
+def table(frame):
+    # Small reader reference tables use HTML cells so both appearance modes can
+    # style headers and body. Developer evaluation retains its interactive grid.
+    st.table(frame,hide_index=True)
 
 def html(s):st.markdown(s,unsafe_allow_html=True)
 def text(s):return escape(str(s))

@@ -1,3 +1,4 @@
+:root{--surface:#fffef9;--surface-alt:#edf1eb;--surface-hover:#e4ece3;--surface-edge:#85988d;--primary-bg:#20584c;--primary-ink:#fffef7;--notice-bg:#edf2f7;--notice-ink:#223d52;--notice-edge:#8cabc3;--veil:#14221e88}
 :root{--ink:#182f2c;--pine:#20584c;--muted:#5e6d68;--line:#d9ddd5;--paper:#f5f4ee;--gold:#a67d37}
 html{scroll-behavior:smooth}body,.stApp,[data-testid="stAppViewContainer"]{font-family:'Atlas Sans',sans-serif;background:var(--paper);color:var(--ink)}
 [data-testid="stHeader"]{background:rgba(245,244,238,.94)}

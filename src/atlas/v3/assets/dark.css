@@ -26,3 +26,5 @@ button[kind="primary"]{background:linear-gradient(120deg,#e8d7af,#bfa774)!import
 [class*="st-key-choices_"] label:hover{border-color:#d1d8d8!important}
 .quote-change.green{color:#8be4b2}.quote-change.red{color:#ffaaa2}.quote-meta{color:#bdc5c7}
 .stButton button,.stLinkButton a{border-color:#747e82}
+
+:root{--surface:#171e23;--surface-alt:#242e35;--surface-hover:#334039;--surface-edge:#7a898d;--primary-bg:#dec895;--primary-ink:#17201c;--notice-bg:#243541;--notice-ink:#e0edf5;--notice-edge:#7399b3;--veil:#000a}

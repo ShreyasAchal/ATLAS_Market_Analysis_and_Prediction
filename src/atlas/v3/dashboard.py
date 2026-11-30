@@ -38,7 +38,7 @@ def expired(m):
 def detail(title,payload):
     st.subheader(title)
     if isinstance(payload,str):st.markdown(payload)
-    elif isinstance(payload,list):st.dataframe(pd.DataFrame(payload),hide_index=True,width='stretch')
+    elif isinstance(payload,list):ui.table(pd.DataFrame(payload))
     else:st.json(payload) # Structured diagnostics are invoked only by developer controls.
 
 @st.dialog('Model outlook',width='large')
@@ -211,7 +211,7 @@ def indicator_reference(root,f,key,snapshot):
     rows=load(root,'data/v3/fundamentals_monthly.json',[])
     selected=[r for r in rows if r['indicator']==key and (year is None or r['month'].startswith(str(year)))]
     clean=[{'Month':pd.Timestamp(r['month']).strftime('%B %Y'),'Average':r['mean'],'Month-end observation':r['last'],'Change from prior month':r['change_from_prior_last'],'Coverage':'Complete' if r['complete_observations'] else 'Partial'} for r in selected]
-    if clean:st.dataframe(pd.DataFrame(clean),hide_index=True,width='stretch')
+    if clean:ui.table(pd.DataFrame(clean))
     else:st.info('Monthly observations are not available for this indicator.')
     st.caption('Weekly observations grouped by week-ending month. Incomplete months remain labelled partial.')
 
@@ -289,37 +289,49 @@ def news(root,n,dev,view='This week'):
         if dev and st.button('? Collection and interpretation checks'):detail('News diagnostics',n)
     elif view=='Monthly watchlist':
         ui.section('01','Developments to follow');st.caption('Manually maintained context · '+('Awaiting review' if 'pending' in context.get('review_status','') else context.get('review_status','Not reviewed').replace('_',' ')))
-        for i,x in enumerate(context.get('watchlist',[])):
-            with st.container(key='panel_dashboard_7'+str(i)):
-                ui.html('<div class="source-label">WATCH '+str(i+1).zfill(2)+'</div>');st.subheader(x['event']);st.write(x['implication']);st.markdown('**What to watch next**');st.write(x['review_trigger'])
-        if not context.get('watchlist'):st.info('The monthly watchlist has not been loaded.')
+        watchlist=context.get('watchlist',[])
+        for offset in range(0,len(watchlist),4):
+            with st.container(key='watchlist_row_'+str(offset)):
+                for col,(i,x) in zip(st.columns(min(4,len(watchlist)-offset),gap='medium'),enumerate(watchlist[offset:offset+4],start=offset)):
+                    with col:
+                        with st.container(key='panel_watch_'+str(i)):
+                            ui.html('<div class="source-label">WATCH '+str(i+1).zfill(2)+'</div>')
+                            st.subheader(x['event']);st.write(ui.prose(x['implication']))
+                            st.markdown('**What to watch next**');st.write(ui.prose(x['review_trigger']))
+        if not watchlist:st.info('The monthly watchlist has not been loaded.')
     else:
-        ui.section('01','The year in perspective');spot_chart(root,390)
-        if st.button('View monthly price table'):
-            prices=pd.read_csv(root/'docs/v3/news/monthly_wti_2026.csv')
-            columns={'month':'Month','mean_usd_bbl':'Average ($/bbl)','low_daily_spot_usd_bbl':'Lowest daily price ($/bbl)','high_daily_spot_usd_bbl':'Highest daily price ($/bbl)','mean_change_pct':'Average change from prior month (%)','observations':'Daily observations','last_observation':'Last observation','status':'Record status'}
-            prices=prices[[c for c in columns if c in prices]].rename(columns=columns)
-            if 'Record status' in prices:prices['Record status']=prices['Record status'].str.replace('_',' ').str.capitalize()
-            detail('Historical WTI spot prices',prices.to_dict('records'))
-        ui.section('02','Month-by-month context');months=context.get('months',[])
-        if not months:st.info('The annual context record has not been loaded.');return
-        month=ui.choices('Month',[x['month'] for x in months],'news_month',format_func=lambda m:pd.Timestamp(m).strftime('%b'))
-        x=next(x for x in months if x['month']==month)
-        with st.container(key='panel_dashboard_8'):
-            st.subheader(x['title']);st.caption('Retrospective research · '+('Draft awaiting review' if 'pending' in x.get('status','') else x.get('status','').replace('_',' ')))
-            st.write(ui.prose(x['narrative']))
-            if st.button('Read supporting sources'):context_sources(context.get('sources',{}),x.get('source_ids',[]))
+        chart_col,context_col=st.columns([1.9,1],gap='large')
+        with chart_col:
+            ui.section('01','The year in perspective')
+            with st.container(key='panel_annual_chart'):
+                spot_chart(root,420)
+                if st.button('View monthly price table'):
+                    prices=pd.read_csv(root/'docs/v3/news/monthly_wti_2026.csv')
+                    columns={'month':'Month','mean_usd_bbl':'Average ($/bbl)','low_daily_spot_usd_bbl':'Lowest daily price ($/bbl)','high_daily_spot_usd_bbl':'Highest daily price ($/bbl)','mean_change_pct':'Average change from prior month (%)','observations':'Daily observations','last_observation':'Last observation','status':'Record status'}
+                    prices=prices[[c for c in columns if c in prices]].rename(columns=columns)
+                    if 'Record status' in prices:prices['Record status']=prices['Record status'].str.replace('_',' ').str.capitalize()
+                    detail('Historical WTI spot prices',prices.to_dict('records'))
+        with context_col:
+            ui.section('02','Month-by-month context');months=context.get('months',[])
+            if not months:st.info('The annual context record has not been loaded.');return
+            with st.container(key='panel_annual_context'):
+                month=ui.choices('Month',[x['month'] for x in months],'news_month',format_func=lambda m:pd.Timestamp(m).strftime('%b'))
+                x=next(x for x in months if x['month']==month)
+                st.subheader(x['title']);st.caption('Retrospective research · '+('Draft awaiting review' if 'pending' in x.get('status','') else x.get('status','').replace('_',' ')))
+                st.write(ui.prose(x['narrative']))
+                if st.button('Read supporting sources'):context_sources(context.get('sources',{}),x.get('source_ids',[]))
 
 def market(root,m,evaluation,dev,snapshot):
-    ui.section('01','Market history');market_chart(root,m,snapshot)
-    a,b=st.columns([1.4,1])
-    with a:
+    ui.section('01','Market history')
+    chart_col,brief=st.columns([2.25,1],gap='large')
+    with chart_col:
+        with st.container(key='panel_market_chart'):market_chart(root,m,snapshot)
+    with brief:
         with st.container(key='panel_dashboard_9'):
             ui.panel('Three-session outlook',outlook_label(m),'Based on final daily prices for the selected CL contract.','Experimental','amber')
             if m:st.caption('Reference '+ui.date(m.get('reference_date'))+' · Target '+ui.date(m.get('target_date')))
             if expired(m):st.warning('This saved outlook has expired. It is historical, not current.')
             if st.button('View forecast details',width='stretch'):forecast_detail(m)
-    with b:
         with st.container(key='panel_dashboard_10'):
             st.markdown('**A research estimate**');st.write('The market model has not established a reliable advantage over simple benchmarks. Treat the direction and probabilities as experimental.')
             if st.button('How the model was chosen',width='stretch'):detail('Model choice','The primary model uses gradient boosting with 11 price, volatility, volume and contract-spread inputs. It was chosen after reviewing historical experiments. Logistic regression and momentum are retained as separate comparisons. This choice has not been independently validated on new observations.')

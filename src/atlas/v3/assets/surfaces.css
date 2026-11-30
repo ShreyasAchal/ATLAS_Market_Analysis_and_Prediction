@@ -1,0 +1,38 @@
+/* Explicit surface/text pairs; loaded last, including in portal-mounted dialogs. */
+.block-container{padding-top:4.6rem}
+[data-testid="stDialog"]{background:var(--veil)!important}
+/* Streamlit's outer modal shell and inner dialog are distinct elements. */
+[data-testid="stDialog"]>div{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--surface-edge);border-radius:12px;width:min(1180px,94vw)!important;max-width:94vw!important;max-height:90vh;overflow:auto}
+[data-testid="stDialog"] [role="dialog"]{background:transparent!important;color:var(--ink)!important;width:100%!important;max-width:100%!important;border:0!important;box-shadow:none!important}
+[data-testid="stDialog"] button[aria-label="Close"]{color:var(--ink)!important;background:var(--surface-alt)!important;border:1px solid var(--surface-edge)}
+[data-testid="stPopoverBody"],[data-testid="stTooltipContent"],[role="tooltip"]{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--surface-edge)!important;border-radius:8px}
+[data-testid="stPopoverBody"] [data-testid="stMarkdownContainer"],[data-testid="stTooltipContent"] *{color:var(--ink)!important}
+[data-testid="stAlert"]>div{background:var(--notice-bg)!important;color:var(--notice-ink)!important;border:1px solid var(--notice-edge)!important;border-radius:7px}
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"],[data-testid="stAlert"] p,[data-testid="stAlert"] li,[data-testid="stAlert"] svg{color:var(--notice-ink)!important}
+.stButton button,.stLinkButton a,[data-testid="stPopoverButton"]{color:var(--ink)!important;background:var(--surface-alt)!important;border-color:var(--surface-edge)!important}
+.stButton button:hover,.stLinkButton a:hover,[data-testid="stPopoverButton"]:hover{background:var(--surface-hover)!important}
+.stButton button [data-testid="stMarkdownContainer"],.stLinkButton a [data-testid="stMarkdownContainer"],[data-testid="stPopoverButton"] [data-testid="stMarkdownContainer"]{color:inherit!important}
+button[kind="primary"],button[kind="primaryFormSubmit"]{background:var(--primary-bg)!important;color:var(--primary-ink)!important;border-color:var(--primary-bg)!important}
+button[kind="primary"] [data-testid="stMarkdownContainer"],button[kind="primaryFormSubmit"] [data-testid="stMarkdownContainer"]{color:var(--primary-ink)!important}
+[class*="st-key-choices_"] [data-testid="stMarkdownContainer"]{color:var(--ink)!important}
+/* React Aria selectors used by current Streamlit; retain native keyboard input. */
+[class*="st-key-choices_"] [data-testid="stRadioOption"]{padding:9px 13px!important;border:1px solid var(--surface-edge)!important;border-radius:6px;background:var(--surface-alt)!important;color:var(--ink)!important;min-height:40px}
+[class*="st-key-choices_"] [data-testid="stRadioOption"]>div>div:first-child{display:none}
+[class*="st-key-choices_"] [data-testid="stRadioOption"][data-selected],[class*="st-key-choices_"] [data-testid="stRadioOption"]:has(input:checked){background:var(--surface-hover)!important;border-color:var(--gold)!important;box-shadow:inset 0 -2px var(--gold)}
+[class*="st-key-choices_"] [data-testid="stRadioOption"]:hover{outline:1px solid var(--surface-edge)}
+[class*="st-key-choices_"] [data-testid="stRadioOption"][data-focus-visible]{outline:2px solid var(--gold);outline-offset:2px}
+[data-testid="stCaptionContainer"] p{color:var(--muted)!important}
+[data-testid="stTable"]{border:1px solid var(--surface-edge);border-radius:8px;overflow:auto;background:var(--surface)!important;color:var(--ink)!important}
+[data-testid="stTable"] table{width:100%;border-collapse:collapse}
+[data-testid="stTable"] th{background:var(--surface-alt)!important;color:var(--ink)!important;font-weight:700}
+[data-testid="stTable"] td{background:var(--surface)!important;color:var(--ink)!important;font-variant-numeric:tabular-nums}
+[data-testid="stTable"] td,[data-testid="stTable"] th{border-color:var(--surface-edge)!important;padding:10px 12px!important}
+[data-testid="stTable"] tr:nth-child(even) td{background:var(--surface-alt)!important}
+[data-testid="stTable"] tr:hover td{background:var(--surface-hover)!important}
+[data-testid="stTable"] [data-testid="stMarkdownContainer"]{color:inherit!important}
+[class*="st-key-watchlist_row_"] [data-testid="stColumn"]{display:flex;flex-direction:column}
+[class*="st-key-panel_watch_"]{height:100%}
+@media(max-width:1000px) and (min-width:641px){[class*="st-key-watchlist_row_"]>[data-testid="stVerticalBlock"]>[data-testid="stHorizontalBlock"]{flex-wrap:wrap}[class*="st-key-watchlist_row_"] [data-testid="stColumn"]{min-width:calc(50% - 1rem)!important}}
+@media(max-width:640px){.block-container{padding-top:4.5rem!important}[data-testid="stDialog"]>div{width:96vw!important;max-width:96vw!important}}
+
+.stButton button[kind="primary"]:hover,button[kind="primaryFormSubmit"]:hover{background:var(--primary-bg)!important;color:var(--primary-ink)!important;filter:brightness(.94)}
