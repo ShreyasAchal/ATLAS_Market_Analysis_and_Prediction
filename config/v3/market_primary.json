@@ -1,0 +1,38 @@
+{
+  "status": "frozen",
+  "model_name": "Gradient boosting with contract spreads",
+  "spec": {
+    "id": "boost_curve",
+    "family": "boost",
+    "features": "curve",
+    "window": 5
+  },
+  "features": [
+    "move_1",
+    "move_5",
+    "move_20",
+    "rsi14",
+    "volatility_ratio",
+    "range_position",
+    "relative_volume",
+    "spread_atr",
+    "curvature_atr",
+    "spread_change5",
+    "log_next_volume"
+  ],
+  "k": 0.5182893908369863,
+  "calibration": "temperature",
+  "abstention_cutoff": null,
+  "experimental": true,
+  "selection_notice": "User-approved research choice after retrospective inspection; no independently established advantage. Historical balanced accuracy 38.60% is not a confidence percentage.",
+  "parameters": {
+    "max_iter": 150,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 40,
+    "l2_regularization": 10,
+    "learning_rate": 0.035,
+    "early_stopping": false,
+    "random_state": 17
+  },
+  "policy_id": "09008cd1673f3c104513f7534b163fd52b6f186f3ae10c227a94c3a34addd1c8"
+}

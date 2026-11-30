@@ -19,7 +19,11 @@ def generate(root,now=None):
         write_json(root/'data/v3/market_status.json',state)
         return state
     if not policy_path.exists():return waiting('Policy validation and model freeze not completed')
-    policy=read_json(policy_path)
+    primary=(root/'config/v3/market_primary.json').exists()
+    if primary:
+        from .primary import policy as primary_policy
+        policy=primary_policy(root)
+    else:policy=read_json(policy_path)
     if policy.get('status')!='frozen':return waiting('Policy is not frozen')
     calendar=pd.read_csv(root/'config/v3/sessions.verified-current.csv');expiries=pd.read_csv(root/'config/v3/expiries.verified-current.csv')
     sessions=validate_registers(calendar,expiries)
@@ -39,18 +43,31 @@ def generate(root,now=None):
     expiry=pd.Timestamp(expiries.set_index('contract').loc[row.contract,'last_trade_date'])
     if future[-1]>=expiry:return waiting('Target reaches contract expiry')
     refit=reference.to_period('M').start_time
-    matured=d.dropna(subset=FEATURES+['z','target_date'])
-    base,cal=split_for_refit(matured,refit,policy['spec']['years'])
-    model=make_model(policy['spec']);y=classes(base.z,policy['k'])
-    if len(set(y))!=3:return waiting('Missing base-training class')
-    model.fit(base[FEATURES],y)
-    t=1.;supported=False
-    if policy['calibration']=='temperature':t,supported=fit_temperature(model.predict_proba(cal[FEATURES]),classes(cal.z,policy['k']))
-    p=temperature(model.predict_proba(row[FEATURES].to_frame().T.astype(float)),t)[0]
+    comparisons={};model_signature=None
+    if primary:
+        from .primary import inputs,fitted,predict,COLUMNS
+        enhanced=inputs(root,d)
+        current=enhanced[enhanced.date==reference].iloc[0]
+        if not np.isfinite(current[COLUMNS].astype(float)).all():return waiting('Final same-date companion-contract prices or volume unavailable')
+        raw=pd.read_parquet(root/'data/v3/finz/bars.parquet')
+        selected=raw[(pd.to_datetime(raw.date)==reference)&raw.contract.eq(row.contract)]
+        if len(selected)!=1 or selected.iloc[0]['status']!='final' or not np.isclose(float(selected.iloc[0].close),float(row.close),rtol=0,atol=1e-10):return waiting('Rebuild market dataset: current raw bar and features disagree')
+        bundle=fitted(root,enhanced,refit,policy)
+        p,comparisons=predict(bundle,current,policy);supported=bundle['supported'];model_signature=bundle['signature']
+    else:
+        matured=d.dropna(subset=FEATURES+['z','target_date'])
+        base,cal=split_for_refit(matured,refit,policy['spec']['years'])
+        model=make_model(policy['spec']);y=classes(base.z,policy['k'])
+        if len(set(y))!=3:return waiting('Missing base-training class')
+        model.fit(base[FEATURES],y)
+        t=1.;supported=False
+        if policy['calibration']=='temperature':t,supported=fit_temperature(model.predict_proba(cal[FEATURES]),classes(cal.z,policy['k']))
+        p=temperature(model.predict_proba(row[FEATURES].to_frame().T.astype(float)),t)[0]
     names=['bearish','neutral','bullish'];direction=names[int(p.argmax())]
     cutoff=policy.get('abstention_cutoff')
     confident=cutoff is not None and float(p.max())>=cutoff
-    result={'direction':direction,'display_direction':direction if confident else 'No confident forecast','confidence_policy_supported':cutoff is not None,
+    result={'direction':direction,'display_direction':(direction.title()+' · experimental') if primary else (direction if confident else 'No confident forecast'),'confidence_policy_supported':cutoff is not None,
+      'model_name':policy.get('model_name','Logistic regression'),'experimental':bool(primary),'model_signature':model_signature,'comparison_models':comparisons,'selection_notice':policy.get('selection_notice','Exploratory probability estimates'),
       'probabilities':dict(zip(names,map(float,p))),'calibration':'temperature' if supported else 'uncalibrated',
       'contract':row.contract,'reference_date':str(reference.date()),'reference_close':float(row.close),'reference_close_at':eligible.loc[eligible.date==reference,'close_utc'].iloc[0].isoformat(),
       'issued_at':now.isoformat(),'target_date':str(future[-1].date()),'target_close_at':calendar.loc[calendar.date==future[-1],'close_utc'].iloc[0].isoformat(),
@@ -59,7 +76,10 @@ def generate(root,now=None):
     store=Store(root,'curator')
     key=row.contract+':'+str(reference.date())+':'+policy['policy_id']
     prior=[r for r in store.records('forecast') if r['key']==key]
-    if prior:return {'status':'already_issued','forecast_id':prior[0]['id']}
+    if prior:
+        write_json(out,dict(prior[0]['payload'],id=prior[0]['id']))
+        write_json(root/'data/v3/market_status.json',{'status':'current','checked_at':now.isoformat(),'forecast_id':prior[0]['id']})
+        return {'status':'already_issued','forecast_id':prior[0]['id']}
     rid=store.append('forecast',key,result);write_json(out,dict(result,id=rid))
     write_json(root/'data/v3/market_status.json',{'status':'current','checked_at':now.isoformat(),'forecast_id':rid})
     return {'status':'issued','forecast_id':rid,'direction':result['display_direction']}

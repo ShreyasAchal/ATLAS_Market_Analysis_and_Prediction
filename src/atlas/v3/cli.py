@@ -6,7 +6,7 @@ from .store import Store
 
 def main():
     p=argparse.ArgumentParser(description='ATLAS V3 development commands')
-    p.add_argument('command',choices=['doctor','reconcile-market','import-context','fundamentals','news','download-market','build-market','sync','restore','develop','validate-policy','benchmark','forecast'])
+    p.add_argument('command',choices=['doctor','reconcile-market','import-context','fundamentals','news','download-market','build-market','sync','restore','develop','validate-policy','benchmark','forecast','score-outcomes'])
     p.add_argument('--root',type=Path,default=Path.cwd());p.add_argument('--offline',action='store_true');p.add_argument('--ai',action='store_true')
     p.add_argument('--start',default='2008-01-01');p.add_argument('--end');p.add_argument('--role',choices=['reader','worker','curator'],default='reader')
     args=p.parse_args();r=args.root.resolve();settings(r)
@@ -31,6 +31,10 @@ def main():
         elif args.command=='benchmark':
             from .experiment import final_benchmark
             out=final_benchmark(r)
+        elif args.command=='score-outcomes':
+            from .primary import score_outcomes
+            from atlas.storage import utc_now
+            out=score_outcomes(r,utc_now())
         elif args.command=='forecast':
             from .forecast import generate
             out=generate(r)

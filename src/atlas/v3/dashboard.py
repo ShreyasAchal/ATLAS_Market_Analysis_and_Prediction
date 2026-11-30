@@ -59,6 +59,9 @@ def main(root):
             st.subheader('Market data');st.metric('Direction',m.get('display_direction','Awaiting final price data' if evaluation else 'Awaiting evaluated model'))
             st.caption('FinzData daily close · individual CL contracts')
             if m:
+                st.caption(m.get('model_name','Market model'))
+                if m.get('experimental'):st.warning(m.get('selection_notice','Experimental model; probabilities are not validated confidence.'))
+                if m.get('comparison_models') and st.button('Compare market models'):detail('Comparison forecasts',m['comparison_models'])
                 st.write(m.get('probabilities',{}));st.caption(m['contract']+' · Reference '+m['reference_date']+' · Target '+m['target_date'])
                 st.caption('Calibration: '+m.get('calibration','unavailable'))
                 if now>=pd.Timestamp(m['target_close_at']):st.warning('Saved forecast target has passed; this is historical, not a current outlook.')

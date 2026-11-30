@@ -3,16 +3,16 @@
   "period_note": "Later-period review: January 2025\u201330 October 2026, 394 examples. Previously inspected data; this improvement cycle is exploratory.",
   "comparison": [
     {
-      "Method": "Default logistic regression",
+      "Method": "Approved research-primary boosting (post-selection)",
+      "Macro-F1": 0.379,
+      "Balanced accuracy (%)": 38.6,
+      "Probability loss": 1.0947
+    },
+    {
+      "Method": "Logistic comparison",
       "Macro-F1": 0.3222,
       "Balanced accuracy (%)": 32.3,
       "Probability loss": 1.1046
-    },
-    {
-      "Method": "Experimental reduced boosting",
-      "Macro-F1": 0.346,
-      "Balanced accuracy (%)": 34.64,
-      "Probability loss": 1.1252
     },
     {
       "Method": "Simple momentum baseline",
@@ -27,7 +27,7 @@
       "Probability loss": 1.0914
     }
   ],
-  "method": "Original logistic regression remains the default: experimental boosting improves directional scores but worsens probability losses and does not beat momentum. All annual/monthly news and EIA context remains separate from market probabilities.",
+  "method": "Approved experimental primary: 11-feature gradient boosting with contract spreads. Logistic regression and momentum are comparison models. Selection followed retrospective inspection; no independent predictive advantage is established. EIA and news remain separate context.",
   "experiments": [
     {
       "Approach": "original_lr",
