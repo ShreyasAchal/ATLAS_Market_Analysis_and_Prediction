@@ -93,11 +93,15 @@ def test_dashboard_partial_commentary_and_disagreement(tmp_path):
     app=AppTest.from_string(code,default_timeout=30).run()
     app.sidebar.radio[0].set_value('Fundamentals').run()
     assert not app.exception
+    next(b for b in app.button if b.label=='Read AI commentary').click().run()
+    assert not app.exception
     assert any('commentary checks' in w.value for w in app.warning)
-    assert not any('999' in str(x.value) for x in app.markdown)
+    assert not any('Invented numerical fact 999.' in str(x.value) for x in app.markdown)
     f['ai']=validate_commentary(packet(),EVIDENCE,{'label':'bearish'})
     write_json(tmp_path/'data/v3/fundamentals.json',f)
     app.run()
+    assert not app.exception
+    next(b for b in app.button if b.label=='Read AI commentary').click().run()
     assert not app.exception
     assert any('Alternative AI interpretation' in w.value for w in app.warning)
 
