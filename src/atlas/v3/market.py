@@ -128,4 +128,5 @@ def dataset(bars,calendar,expiries):
 
 def classes(z,k):
     if not np.isfinite(k) or k<=0:raise ValueError('Threshold must be positive and fitted on development data')
+    z=np.asarray(z,dtype=float)
     return np.where(z>k,2,np.where(z < -k,0,1)) # bearish, neutral, bullish

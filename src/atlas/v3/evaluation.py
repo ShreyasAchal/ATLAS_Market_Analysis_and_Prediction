@@ -27,7 +27,11 @@ def split_for_refit(d,origin,years):
     if len(tail)<126:raise ValueError('Calibration tail too short')
     cal=mature[mature.date.isin(tail)]
     start=cal.date.min();base=mature[(mature.target_date<start)&(mature.date>=start-pd.DateOffset(years=years))]
-    if base.empty or base.date.min()>start-pd.DateOffset(years=years)+pd.Timedelta(days=31):raise ValueError('Full requested training history unavailable')
+    window_start=start-pd.DateOffset(years=years)
+    # A quarantined first month is not evidence that the archive starts too late.
+    # Preserve the exact time window and require substantial usable coverage.
+    if d.date.min()>window_start or len(base)<200*years:
+        raise ValueError('Training archive/window coverage insufficient')
     return base,cal
 
 def temperature(p,t):

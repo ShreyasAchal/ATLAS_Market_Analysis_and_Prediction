@@ -36,3 +36,7 @@ The preserved V2 regression suite initially passed 49 tests with one skip. New V
 All six fundamentals/news subviews were exercised with retrieved EIA data and the supplied context pack, without Streamlit exceptions. Human visual review and live Groq evaluation remain outstanding.
 
 No merge or deployment has occurred. The existing main branch remains V2.2.
+
+## Model-comparison checkpoint
+
+The chronological comparison is recorded in MODEL_COMPARISON.md. This supersedes the earlier statement that no training has occurred once that report is present. Historical reconciliation and exclusions are recorded in RECONCILIATION.md. Deployment, live-data refresh and end-to-end runtime validation remain separate release gates.
