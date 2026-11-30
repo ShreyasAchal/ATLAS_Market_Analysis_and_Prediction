@@ -1,0 +1,198 @@
+{
+  "version": "1.0",
+  "prepared_date_ist": "2026-11-30",
+  "news_cutoff_date": "2026-11-29",
+  "price_cutoff_date": "2026-11-24",
+  "price_source": "https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls",
+  "price_series": "RWTC",
+  "benchmark": "Cushing WTI spot; not CL futures",
+  "review_status": "pending_user_approval",
+  "weekly_ai_writable": false,
+  "months": [
+    {
+      "month": "2026-01",
+      "title": "January — supply disruptions and risk premium",
+      "narrative": "1. U.S. cold-weather disruption and Kazakhstan outages tightened supply while cold weather supported consumption. EIA connected these disruptions with rising crude prices. Direction: upward pressure; WTI rose from $57.21 to $64.50 within the month. [8]\n2. Rising tensions with Iran added supply-risk concerns. This supported prices despite the prevailing expectation of ample global supply. Direction: upward risk premium, not evidence that physical losses had already occurred. [8]",
+      "source_ids": [
+        "8"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-02",
+      "title": "February — escalation before the supply shock",
+      "narrative": "1. Middle East conflict risk continued to lift prices before military action began on 28 February. WTI’s February observations end on 27 February, so the subsequent surge must not be attributed to February’s recorded closing price. Direction: upward risk premium, with the realised shipping shock principally in March. [9,10]\n2. OPEC+ reaffirmed flat first-quarter production plans on 1 February. This limited prospective additions but did not eliminate oversupply expectations. Direction: potentially supportive relative to an increase; a separate event-specific WTI reaction is not established. [8]",
+      "source_ids": [
+        "8",
+        "9",
+        "10"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-03",
+      "title": "March — Hormuz disruption and emergency mitigation",
+      "narrative": "1. Military action and avoidance of the Strait of Hormuz disrupted exports and forced production shut-ins. Both benchmarks rose sharply; EIA reported a stronger response in Brent than WTI. Direction: upward supply pressure. [9,10]\n2. Strategic-stock release plans and U.S. inventory availability moderated WTI’s relative response. Direction: downward offset to the supply shock, not an overall falling-price month. The two mechanisms should remain distinct. [9]",
+      "source_ids": [
+        "9",
+        "10"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-04",
+      "title": "April — scarce near-term barrels",
+      "narrative": "1. Continued shipping disruption and shut-ins tightened immediately deliverable supply. EIA reported Brent spot reaching $138/b on 7 April and a wide spot–futures gap; this was not a WTI price. Direction: upward physical scarcity pressure with substantial volatility; WTI’s monthly mean increased. [11]",
+      "source_ids": [
+        "11"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-05",
+      "title": "May — disruption followed by a reversal in expectations",
+      "narrative": "1. Continued disruption sustained scarce supply and high prices early in the month. Direction: upward pressure, although the month was not a one-way rally. [12]\n2. Negotiation and reopening expectations gained influence from mid-May into June, lowering Brent prices despite inventory draws. Direction: downward repricing of future supply risk. WTI’s first-to-last observation fell even though its monthly mean exceeded April’s. [12]",
+      "source_ids": [
+        "12"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-06",
+      "title": "June — agreement and shipping recovery",
+      "narrative": "1. A mid-June U.S.–Iran agreement and increased tanker movements improved expected supply availability; prices declined. Direction: downward risk-premium and supply pressure. WTI’s mean fell to $84.81. EIA sources date the agreement to 17 and 18 June respectively; retain this date discrepancy and use “mid-June” rather than invent exact intraday alignment. [12,13]",
+      "source_ids": [
+        "12",
+        "13"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-07",
+      "title": "July — renewed disruption after the June relief",
+      "narrative": "1. Renewed attacks on Hormuz shipping reduced flows and revived risk concerns. Direction: upward within-month repricing; WTI recovered from $69.74 to $86.16, even though its monthly mean remained below June’s. [14]\n2. Threats to Saudi exports through Bab el-Mandeb endangered a bypass route. Direction: additional upward logistics risk; EIA distinguished the threat from confirmed additional production shut-ins. [14]",
+      "source_ids": [
+        "14"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-08",
+      "title": "August — constraints on Iranian and Saudi exports",
+      "narrative": "1. Renewed restrictions on Iranian exports, sanctions and tanker attacks constrained supply. EIA associated these conditions with higher prices and greater shut-ins. Direction: upward pressure; WTI’s monthly mean rose. [15]\n2. Attacks affecting Saudi Red Sea exports reduced the usefulness of the Hormuz bypass and pushed shipments toward longer routes. Direction: upward transport/supply pressure; related to, but not independent of, the wider conflict. [15]",
+      "source_ids": [
+        "15"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-09",
+      "title": "September — wider infrastructure risk and less cushioning",
+      "narrative": "1. Escalation involving tankers, Saudi pumping stations and Russian export infrastructure increased supply concerns. EIA reported Brent futures moving above $100/b again on 9 September. Direction: upward pressure; WTI’s mean also increased. [16]\n2. Recovering Chinese imports and slower U.S. strategic-stock releases reduced earlier demand/supply cushions. Direction: supportive to prices, alongside the conflict; not an isolated causal attribution. [16]",
+      "source_ids": [
+        "16"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-10",
+      "title": "October — tight buffers despite improving flows",
+      "narrative": "1. Tanker attacks and depleted inventories kept physical markets tight. EIA also identified recovering consumption and high refinery activity as support. Direction: upward pressure; WTI’s mean rose to $102.07. [17,18]\n2. Restarted Saudi pipeline capacity and alternative shipping arrangements improved supply toward late October. Direction: downward counterpressure that became clearer in early November; avoid describing all October developments as bullish. [17]",
+      "source_ids": [
+        "17",
+        "18"
+      ],
+      "status": "research_draft_pending_user_review",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    },
+    {
+      "month": "2026-11",
+      "title": "November — provisional, news through 29 November",
+      "narrative": "1. Improving Middle East flows and expected additional strategic releases eased supply concerns. Direction: downward pressure during much of the month; the available WTI mean through 24 November is $90.43. [18]\n2. Renewed tanker and Saudi infrastructure attacks restored supply-risk concerns late in the month. Reuters reported Brent gaining about 3% during the week ending 27 November while WTI lost 0.9%. Direction: upward risk pressure, but a mixed benchmark response—not proof that WTI rose. [19]\n3. OPEC policy remained unresolved for the subsequent period: the 1 November statement retained December production levels; the 29 November statement deferred further production-level deliberations. Direction: uncertain policy context; no post-announcement WTI response is claimed at this cutoff. [20,21]",
+      "source_ids": [
+        "18",
+        "19",
+        "20",
+        "21"
+      ],
+      "status": "provisional",
+      "retrospective": true,
+      "news_cutoff": "2026-11-29",
+      "weekly_ai_writable": false
+    }
+  ],
+  "watchlist": [
+    {
+      "event": "Hormuz and alternative routes",
+      "implication": "More verified flows ease supply pressure; attacks or blocked routes add risk.",
+      "review_trigger": "Actual tanker/production evidence, not only diplomatic headlines. [17,18]"
+    },
+    {
+      "event": "Middle East/Russian infrastructure security",
+      "implication": "Disruption may tighten crude or products; effects differ by location and product.",
+      "review_trigger": "Confirmed outage duration, lost volumes and restoration. [16,19]"
+    },
+    {
+      "event": "OPEC production policy",
+      "implication": "Restraint can support prices; increased effective supply can weigh on them. Current future targets need confirmation.",
+      "review_trigger": "New official decisions; do not preserve pre-meeting speculation as settled policy. [20,21]"
+    },
+    {
+      "event": "Strategic releases, demand and rebuilding stocks",
+      "implication": "Additional supply can ease pressure; replenishment demand could later offset it.",
+      "review_trigger": "Delivered rather than announced volumes, current demand evidence and inventory trajectory. [18]"
+    }
+  ],
+  "sources": {
+    "1": "OilPrice discovery and listing. https://oilprice.com/rss/main ; https://oilprice.com/Latest-Energy-News/World-News/",
+    "2": "OilPrice terms, especially §§8 and 10. https://oilprice.com/terms-and-conditions",
+    "3": "S&P RSS directory. https://www.spglobal.com/energy/en/news-research/rss-feed",
+    "4": "S&P tested feeds. https://www.spglobal.com/content/spglobal/energy/us/en/rss/oil.xml ; https://www.spglobal.com/content/spglobal/energy/us/en/rss/oil-crude.xml",
+    "5": "EIA Today in Energy feed. https://www.eia.gov/rss/todayinenergy.xml",
+    "6": "EIA copyrights/reuse. https://www.eia.gov/about/copyrights_reuse.php",
+    "7": "EIA WTI daily spot XLS, RWTC. https://www.eia.gov/dnav/pet/hist_xls/RWTCd.xls",
+    "8": "EIA February STEO: January conditions and early-February policy. https://www.eia.gov/outlooks/steo/archives/feb26.pdf",
+    "9": "EIA first-quarter petroleum review, 7 April. https://www.eia.gov/todayinenergy/detail.php?id=67424",
+    "10": "EIA March STEO: conflict and flows. https://www.eia.gov/outlooks/steo/archives/mar26.pdf",
+    "11": "EIA May STEO: April physical-market conditions. https://www.eia.gov/outlooks/steo/archives/may26.pdf",
+    "12": "EIA second-quarter petroleum review. https://www.eia.gov/todayinenergy/detail.php?id=67865",
+    "13": "EIA July STEO: June agreement and prices. https://www.eia.gov/outlooks/steo/archives/jul26.pdf",
+    "14": "EIA August STEO: July events. https://www.eia.gov/outlooks/steo/archives/aug26.pdf",
+    "15": "EIA September STEO: August events. https://www.eia.gov/outlooks/steo/archives/sep26.pdf",
+    "16": "EIA third-quarter petroleum review, 5 October. https://www.eia.gov/todayinenergy/detail.php?id=68245",
+    "17": "EIA November global oil review (live page; archive for production). https://www.eia.gov/outlooks/steo/marketreview/crude.php",
+    "18": "EIA chokepoint review, 19 November. https://www.eia.gov/todayinenergy/detail.php?id=68485",
+    "19": "Reuters, 27 November: supply fears and benchmark divergence. https://www.reuters.com/business/energy/brent-trades-near-months-high-mideast-conflict-threatens-supply-2026-11-27/",
+    "20": "OPEC statement, 1 November. https://www.opec.org/pr-detail/620-1-november-2026.html",
+    "21": "OPEC ministerial statement, 29 November. https://www.opec.org/pr-detail/628-29-november-2026.html"
+  }
+}

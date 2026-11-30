@@ -1,0 +1,591 @@
+{
+  "label": "insignificant",
+  "strength": "limited",
+  "summary": "No corroborated material mechanism; ordinary seasonal movement remains context",
+  "historical_only": true,
+  "observed_week": "2026-11-20",
+  "release_at": null,
+  "next_release_at": null,
+  "source_url": "https://www.eia.gov/petroleum/supply/weekly/",
+  "comparisons": {
+    "crude": {
+      "id": "crude",
+      "series_id": "WCESTUS1",
+      "name": "Commercial crude stocks",
+      "unit": "million barrels",
+      "value": 418.906,
+      "previous": 417.797,
+      "weekly_change": 1.1089999999999804,
+      "comparison_value": 418.906,
+      "movement_4w": 8.281000000000006,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 422.9459,
+        "median": 430.9785,
+        "p90": 445.3333
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -9.226599999999973,
+        "median": 3.501999999999981,
+        "p90": 20.338800000000003
+      },
+      "level_position": "low",
+      "movement_position": "usual",
+      "seasonal_difference": 4.779000000000025,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCESTUS1&f=W"
+    },
+    "cushing": {
+      "id": "cushing",
+      "series_id": "W_EPC0_SAX_YCUOK_MBBL",
+      "name": "Cushing stocks",
+      "unit": "million barrels",
+      "value": 25.613,
+      "previous": 26.147,
+      "weekly_change": -0.5339999999999989,
+      "comparison_value": 25.613,
+      "movement_4w": -1.3569999999999993,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 21.814200000000003,
+        "median": 25.0305,
+        "p90": 28.6447
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -3.3539999999999996,
+        "median": 0.11100000000000065,
+        "p90": 4.800200000000002
+      },
+      "level_position": "usual",
+      "movement_position": "usual",
+      "seasonal_difference": -1.468,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=W_EPC0_SAX_YCUOK_MBBL&f=W"
+    },
+    "gas_stock": {
+      "id": "gas_stock",
+      "series_id": "WGTSTUS1",
+      "name": "Gasoline stocks",
+      "unit": "million barrels",
+      "value": 217.682,
+      "previous": 215.949,
+      "weekly_change": 1.7329999999999757,
+      "comparison_value": 217.682,
+      "movement_4w": 8.501999999999981,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 207.3392,
+        "median": 213.0045,
+        "p90": 219.1087
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -7.796700000000001,
+        "median": -1.1310000000000002,
+        "p90": 7.262799999999995
+      },
+      "level_position": "usual",
+      "movement_position": "high",
+      "seasonal_difference": 9.632999999999981,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGTSTUS1&f=W"
+    },
+    "dist_stock": {
+      "id": "dist_stock",
+      "series_id": "WDISTUS1",
+      "name": "Distillate stocks",
+      "unit": "million barrels",
+      "value": 105.616,
+      "previous": 104.901,
+      "weekly_change": 0.7150000000000034,
+      "comparison_value": 105.616,
+      "movement_4w": 2.7920000000000016,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 107.3026,
+        "median": 113.467,
+        "p90": 123.7042
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -6.161499999999995,
+        "median": 0.2500000000000071,
+        "p90": 4.225999999999999
+      },
+      "level_position": "low",
+      "movement_position": "usual",
+      "seasonal_difference": 2.5419999999999945,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDISTUS1&f=W"
+    },
+    "production": {
+      "id": "production",
+      "series_id": "WCRFPUS2",
+      "name": "Crude production",
+      "unit": "million barrels/day",
+      "value": 14.065,
+      "previous": 14.032,
+      "weekly_change": 0.032999999999999474,
+      "comparison_value": 14.065,
+      "movement_4w": 0.07299999999999862,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 11.59,
+        "median": 13.2,
+        "p90": 13.8169
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.09999999999999964,
+        "median": 0.09999999999999964,
+        "p90": 0.20049999999999937
+      },
+      "level_position": "high",
+      "movement_position": "usual",
+      "seasonal_difference": -0.027000000000001023,
+      "directional_trigger_allowed": false,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRFPUS2&f=W"
+    },
+    "runs": {
+      "id": "runs",
+      "series_id": "WCRRIUS2",
+      "name": "Refinery crude inputs",
+      "unit": "million barrels/day",
+      "value": 17.346,
+      "previous": 16.918,
+      "weekly_change": 0.4280000000000008,
+      "comparison_value": 17.009,
+      "movement_4w": 0.44150000000000134,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 15.339374999999999,
+        "median": 15.830625000000001,
+        "p90": 16.387525
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.17492500000000086,
+        "median": 0.41337500000000205,
+        "p90": 0.6967499999999996
+      },
+      "level_position": "high",
+      "movement_position": "usual",
+      "seasonal_difference": 0.02812499999999929,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRRIUS2&f=W"
+    },
+    "utilisation": {
+      "id": "utilisation",
+      "series_id": "WPULEUS3",
+      "name": "Refinery utilisation",
+      "unit": "percent",
+      "value": 97.5,
+      "previous": 95.7,
+      "weekly_change": 1.7999999999999972,
+      "comparison_value": 97.5,
+      "movement_4w": 4.700000000000003,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 87.81,
+        "median": 90.35,
+        "p90": 94.21
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 1.3300000000000054,
+        "median": 3.4000000000000057,
+        "p90": 5.339999999999998
+      },
+      "level_position": "high",
+      "movement_position": "usual",
+      "seasonal_difference": 1.2999999999999972,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WPULEUS3&f=W"
+    },
+    "imports": {
+      "id": "imports",
+      "series_id": "WCRIMUS2",
+      "name": "Crude imports",
+      "unit": "million barrels/day",
+      "value": 6.25,
+      "previous": 5.576,
+      "weekly_change": 0.6740000000000004,
+      "comparison_value": 6.2245,
+      "movement_4w": -0.030750000000000277,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 5.848375000000001,
+        "median": 6.2855,
+        "p90": 6.6047
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.19152499999999947,
+        "median": 0.17400000000000038,
+        "p90": 0.4142750000000002
+      },
+      "level_position": "usual",
+      "movement_position": "usual",
+      "seasonal_difference": -0.20475000000000065,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCRIMUS2&f=W"
+    },
+    "exports": {
+      "id": "exports",
+      "series_id": "WCREXUS2",
+      "name": "Crude exports",
+      "unit": "million barrels/day",
+      "value": 3.269,
+      "previous": 4.488,
+      "weekly_change": -1.2190000000000003,
+      "comparison_value": 3.72175,
+      "movement_4w": -0.6859999999999999,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 3.046725,
+        "median": 3.9065000000000003,
+        "p90": 4.742299999999999
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.29852499999999926,
+        "median": -0.06737500000000018,
+        "p90": 0.4220249999999996
+      },
+      "level_position": "usual",
+      "movement_position": "low",
+      "seasonal_difference": -0.6186249999999998,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCREXUS2&f=W"
+    },
+    "gas_demand": {
+      "id": "gas_demand",
+      "series_id": "WGFUPUS2",
+      "name": "Gasoline products supplied",
+      "unit": "million barrels/day",
+      "value": 8.714,
+      "previous": 8.79,
+      "weekly_change": -0.07599999999999874,
+      "comparison_value": 8.76975,
+      "movement_4w": 0.14050000000000118,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 8.591849999999999,
+        "median": 8.827875,
+        "p90": 9.174925
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.35022499999999895,
+        "median": -0.03074999999999939,
+        "p90": 0.2571999999999991
+      },
+      "level_position": "usual",
+      "movement_position": "usual",
+      "seasonal_difference": 0.17125000000000057,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGFUPUS2&f=W"
+    },
+    "dist_demand": {
+      "id": "dist_demand",
+      "series_id": "WDIUPUS2",
+      "name": "Distillate products supplied",
+      "unit": "million barrels/day",
+      "value": 3.917,
+      "previous": 3.785,
+      "weekly_change": 0.13199999999999967,
+      "comparison_value": 3.888,
+      "movement_4w": -0.0900000000000003,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 3.741575,
+        "median": 3.8802499999999998,
+        "p90": 4.136475
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.3193749999999998,
+        "median": -0.15087500000000031,
+        "p90": 0.07450000000000005
+      },
+      "level_position": "usual",
+      "movement_position": "usual",
+      "seasonal_difference": 0.06087500000000001,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDIUPUS2&f=W"
+    },
+    "total_demand": {
+      "id": "total_demand",
+      "series_id": "WRPUPUS2",
+      "name": "Total products supplied",
+      "unit": "million barrels/day",
+      "value": 21.239,
+      "previous": 20.376,
+      "weekly_change": 0.8629999999999995,
+      "comparison_value": 20.834,
+      "movement_4w": 0.03474999999999895,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 20.176000000000002,
+        "median": 20.46775,
+        "p90": 20.808025
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -0.699199999999999,
+        "median": 0.009374999999998579,
+        "p90": 0.35005000000000003
+      },
+      "level_position": "high",
+      "movement_position": "usual",
+      "seasonal_difference": 0.02537500000000037,
+      "directional_trigger_allowed": true,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WRPUPUS2&f=W"
+    },
+    "spr": {
+      "id": "spr",
+      "series_id": "WCSSTUS1",
+      "name": "Strategic petroleum reserve stocks",
+      "unit": "million barrels",
+      "value": 273.465,
+      "previous": 276.361,
+      "weekly_change": -2.896000000000015,
+      "comparison_value": 273.465,
+      "movement_4w": -9.118000000000052,
+      "seasonal_level": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": 351.5557,
+        "median": 391.1625,
+        "p90": 602.7509
+      },
+      "seasonal_movement": {
+        "available": true,
+        "n": 20,
+        "years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ],
+        "p10": -10.728399999999993,
+        "median": 0.1564999999999941,
+        "p90": 4.5327000000000055
+      },
+      "level_position": "low",
+      "movement_position": "usual",
+      "seasonal_difference": -9.274500000000046,
+      "directional_trigger_allowed": false,
+      "url": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W"
+    }
+  },
+  "warnings": [
+    "Adjustment/transfer balance not verified; attribution and evidence strength limited",
+    "Publication window not verified; historical assessment only",
+    "Saved research snapshot; no automatic refresh. AI commentary is not included in this snapshot."
+  ],
+  "rule_version": "FND-1.0-predicates-1",
+  "ai_status": "not_requested"
+}

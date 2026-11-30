@@ -5,8 +5,8 @@ __pycache__/
 *.egg-info/
 .env
 .streamlit/secrets.toml
-data/
-artifacts/
+/data/
+/artifacts/
 reports/runs/
 *.log
 .DS_Store
@@ -16,3 +16,5 @@ reports/runs/
 *.sqlite-wal
 *.sqlite-shm
 evidence/replay/
+
+ATLAS_V3_CL_Data_Checkpoint.zip
