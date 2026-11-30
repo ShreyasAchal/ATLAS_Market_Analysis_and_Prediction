@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from atlas.storage import read_json
 from atlas.settings import verify_password
 from .pipeline import doctor
-from . import ui, market_view, introduction
+from . import ui, market_view, introduction, cloud, cloud_ui
 
 NOTES={
  'crude':'Commercial crude held in storage, excluding the strategic reserve. A build can indicate supply exceeding refinery demand; imports and refinery activity help explain why.',
@@ -24,9 +24,13 @@ NOTES={
  'spr':'Government strategic crude stocks. Policy-related releases or purchases are context, not an independent directional vote.'}
 TITLES={'Overview':('WTI market briefing','Price direction, petroleum fundamentals and news context. One research workspace.'),'Fundamentals':('The physical market','Read the latest EIA observations against recent changes and the seasonal baseline.'),'News & context':('Events shaping the market','A weekly reading list, a monthly watchlist and the year in perspective.'),'Market data':('Price & outlook','A three-session market estimate, with its assumptions and limitations in view.'),'Developer tools':('Research operations','Source health, evaluation and reproducibility. Restricted developer workspace.')}
 
+def snapshot_mode(root):
+    return not (root/'.cloud_ready').exists() and (os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1' or cloud.enabled())
+
 def load(root,name,default=None):
     p=root/name
-    if os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1' and name.startswith(('data/','artifacts/')):p=root/'demo/v3'/name
+    if snapshot_mode(root) and name.startswith(('data/','artifacts/')):p=root/'demo/v3'/name
+    if name=='artifacts/v3/research_summary.json' and not p.exists():p=root/'demo/v3'/name
     return read_json(p) if p.exists() else default
 
 def goto(page):st.session_state['workspace']=page
@@ -95,6 +99,7 @@ def ai_detail(f,dev=False):
 
 @st.dialog('Developer sign-in')
 def login():
+    if cloud.enabled():cloud_ui.login_form();return
     st.caption('Protected research controls · 30-minute session')
     with st.form('v3_login'):
         password=st.text_input('Developer password',type='password');submit=st.form_submit_button('Sign in')
@@ -348,12 +353,13 @@ def market(root,m,evaluation,dev,snapshot):
         if st.button('? Saved forecast record'):detail('Forecast and provenance',m)
 
 def developer(root,f,n):
+    if cloud.enabled():cloud_ui.controls(st.session_state.cloud_repo)
     ui.section('01','Runtime readiness');st.caption('Presence of a credential or file does not prove a successful connection.')
     if st.button('? What these checks show'):detail('Runtime readiness','These checks report configuration presence and required files. They do not expose secret values. Source health describes retrieval success; AI status describes whether an interpretation passed its checks. These are engineering diagnostics, not forecast accuracy.')
     st.json(doctor(root));ui.section('02','Sources and interpretation')
     st.json({'news_source_health':n.get('health',[]),'news_ai':n.get('ai',{}),'fundamentals':{k:f.get(k) for k in ['rule_version','sensitivity','failures','ai_status']}})
     if st.button('? Inspect fundamentals evidence'):detail('Fundamentals diagnostics',f)
-    st.caption('Refresh, training and outcome scoring are explicit terminal operations. Opening a page never trains a model.')
+    st.caption('Opening a page never trains a model. Online operations use the frozen research artifact; retraining remains a separate reviewed task.' if cloud.enabled() else 'Refresh, training and outcome scoring are explicit terminal operations. Opening a page never trains a model.')
 
 def landing(root,m,snapshot):
     ui.html('<section class="atlas-hero"><div class="hero-kicker">ENERGY INTELLIGENCE / INDEPENDENT RESEARCH</div><div class="atlas-hero-title">ATLAS</div><p class="atlas-hero-subtitle">Understand crude oil through price, fundamentals and the events shaping its future.</p></section>')
@@ -371,6 +377,7 @@ def landing(root,m,snapshot):
 
 
 def sign_out():
+    if cloud.enabled():cloud_ui.sign_out()
     st.session_state.v3_expires=0
     if st.session_state.get('workspace')=='Developer tools':goto('Overview')
 
@@ -392,7 +399,10 @@ def navigation(page,dev):
 
 
 def main(root):
-    ui.style();dev=time.time()<st.session_state.get('v3_expires',0);snapshot=os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1'
+    st.session_state.cloud_repo=root
+    root=cloud_ui.resolve_root(root)
+    ui.style();dev=cloud_ui.active() if cloud.enabled() else time.time()<st.session_state.get('v3_expires',0);snapshot=snapshot_mode(root)
+    if st.session_state.get('cloud_read_warning'):st.warning(st.session_state.cloud_read_warning)
     choices=['Home','Overview','Fundamentals','News & context','Market data']+(['Developer tools'] if dev else [])
     if 'workspace' not in st.session_state:st.session_state['workspace']='Home'
     elif st.session_state['workspace'] not in choices:st.session_state['workspace']='Overview'
