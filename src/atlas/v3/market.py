@@ -4,12 +4,16 @@ import pandas as pd
 
 FEATURES=['move_1','move_5','move_20','ma_distance','ma_slope','rsi14','acceleration','atr20','volatility_ratio','range_position','relative_volume','volume_change']
 
-def validate_registers(calendar,expiries):
+def validate_registers(calendar,expiries,allow_reconciled=False):
     if not {'date','eligible','verified','source','close_utc'}<=set(calendar):raise ValueError('Incomplete session register')
     if not {'contract','last_trade_date','verified','source'}<=set(expiries):raise ValueError('Incomplete expiry register')
     for df,col in [(calendar,'date'),(expiries,'contract')]:
         if df[col].duplicated().any():raise ValueError('Duplicate register key')
-        if not df.verified.eq(True).all() or not df.source.astype(str).str.startswith('https://www.cmegroup.com/').all():raise ValueError('Unverified exchange register')
+        official=df.verified.eq(True)&df.source.astype(str).str.startswith('https://www.cmegroup.com/')
+        accepted=official
+        if allow_reconciled and 'reconciliation_status' in df:
+            accepted=official|df.reconciliation_status.isin(['rule_reconciled','holiday_reconciled','quarantined'])
+        if not accepted.all():raise ValueError('Unverified exchange register')
     pd.to_datetime(calendar.close_utc,utc=True,errors='raise')
     return pd.DatetimeIndex(pd.to_datetime(calendar.loc[calendar.eligible.eq(True),'date'])).sort_values()
 
@@ -78,23 +82,37 @@ def select_contract(day,active,expiries,sessions,date):
         return int(((sessions>date)&(sessions<=expiry)).sum())
     ids=eligible.contract.tolist()
     if active is None:active=ids[0]
-    if active not in ids:raise ValueError('Active contract expired or unknown')
+    if active not in ids:active=ids[0] # Resume after an excluded expiry interval; never move backwards.
+    def checked(contract):
+        r=ex.set_index('contract').loc[contract]
+        if r.get('reconciliation_status','official')=='quarantined':raise ValueError('Unresolved expiry: '+contract)
+    checked(active)
     if remaining(active)<=5:
-        later=[x for x in ids[ids.index(active)+1:] if remaining(x)>5]
-        if not later:raise ValueError('No contract beyond expiry buffer')
-        chosen=later[0];reason='expiry safeguard'
+        chosen=None
+        for candidate in ids[ids.index(active)+1:]:
+            checked(candidate)
+            if remaining(candidate)>5:
+                chosen=candidate;break
+        if chosen is None:raise ValueError('No contract beyond expiry buffer')
+        reason='expiry safeguard'
     else:
         later=ids[ids.index(active)+1:]
         if not later:raise ValueError('Missing next contract expiry')
-        nxt=later[0]
+        nxt=later[0];checked(nxt)
         if active not in day.index or nxt not in day.index:raise ValueError('Required roll comparison bars missing')
         chosen=nxt if day.loc[nxt,'volume']>day.loc[active,'volume'] else active
         reason='volume crossover' if chosen!=active else 'retain'
+    checked(chosen)
     if chosen not in day.index or day.loc[chosen,'volume']<=0:raise ValueError('Chosen contract has no eligible volume')
     return chosen,reason
 
 def dataset(bars,calendar,expiries):
-    sessions=validate_registers(calendar,expiries);good,rejected=clean_bars(bars,sessions)
+    sessions=validate_registers(calendar,expiries,allow_reconciled=True)
+    quarantined=pd.to_datetime(calendar.loc[calendar.get('reconciliation_status',pd.Series('',index=calendar.index)).eq('quarantined'),'date'])
+    keep=~pd.to_datetime(bars.date).isin(quarantined)
+    good,rejected=clean_bars(bars.loc[keep],sessions)
+    q=bars.loc[~keep,['contract','date','status']].copy();q['reasons']='quarantined_calendar_date'
+    rejected=pd.concat([rejected,q],ignore_index=True)
     by_contract={k:features(g,sessions) for k,g in good.groupby('contract')}
     active=None;rows=[];excluded=[]
     for date,day in good.groupby('date',sort=True):

@@ -21,7 +21,7 @@ def generate(root,now=None):
     if not policy_path.exists():return waiting('Policy validation and model freeze not completed')
     policy=read_json(policy_path)
     if policy.get('status')!='frozen':return waiting('Policy is not frozen')
-    calendar=pd.read_csv(root/'config/v3/sessions.csv');expiries=pd.read_csv(root/'config/v3/expiries.csv')
+    calendar=pd.read_csv(root/'config/v3/sessions.verified-current.csv');expiries=pd.read_csv(root/'config/v3/expiries.verified-current.csv')
     sessions=validate_registers(calendar,expiries)
     calendar['date']=pd.to_datetime(calendar.date);calendar['close_utc']=pd.to_datetime(calendar.close_utc,utc=True)
     eligible=calendar[calendar.eligible.eq(True)&(calendar.close_utc<now)]

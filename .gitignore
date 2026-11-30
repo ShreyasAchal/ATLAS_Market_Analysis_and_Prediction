@@ -16,3 +16,5 @@ reports/runs/
 *.sqlite-wal
 *.sqlite-shm
 evidence/replay/
+
+ATLAS_V3_CL_Data_Checkpoint.zip
