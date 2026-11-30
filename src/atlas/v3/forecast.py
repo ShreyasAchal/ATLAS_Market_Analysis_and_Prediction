@@ -11,6 +11,9 @@ from .store import Store
 def generate(root,now=None,bundle_loader=None):
     now=pd.Timestamp(now or utc_now())
     if now.tzinfo is None:raise ValueError('Issue time requires timezone')
+    if (root/'config/v3/market_primary.json').exists():
+        from .inference import generate_available
+        return generate_available(root,now,bundle_loader)
     out=root/'data/v3/forecast.json';policy_path=root/'artifacts/v3/frozen_policy.json'
     def waiting(reason,diagnostics=None):
         old=read_json(out) if out.exists() else None

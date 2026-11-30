@@ -15,10 +15,10 @@ CURVE=['spread_atr','curvature_atr','spread_change5','log_next_volume']
 EXTRA=['front_share','days_to_expiry','season_sin','season_cos','body_atr','close_location','gap_atr','relative_atr']
 SETS={'original':FEATURES,'core':CORE,'curve':CORE+CURVE,'full':CORE+CURVE+EXTRA}
 
-def enrich(dataset,bars,calendar,expiries):
+def enrich(dataset,bars,calendar,expiries,allow_preliminary=False):
     sessions=validate_registers(calendar,expiries,allow_reconciled=True)
     q=pd.to_datetime(calendar.loc[calendar.reconciliation_status.eq('quarantined'),'date'])
-    good,rejected=clean_bars(bars.loc[~pd.to_datetime(bars.date).isin(q)],sessions)
+    good,rejected=clean_bars(bars.loc[~pd.to_datetime(bars.date).isin(q)],sessions,allow_preliminary=allow_preliminary)
     b=good.set_index(['date','contract']).sort_index()
     ex=expiries.copy();ex['last_trade_date']=pd.to_datetime(ex.last_trade_date)
     ex=ex.sort_values('last_trade_date').set_index('contract');ids=ex.index.tolist()

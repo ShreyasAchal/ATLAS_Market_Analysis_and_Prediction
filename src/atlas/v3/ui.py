@@ -39,7 +39,7 @@ def badge(label,tone='gray'):
 def section(n,title):html(f'<div class="section-heading"><span class="section-index">{text(n)}</span><span class="section-title">{text(title)}</span></div>')
 def panel(label,value,note='',tag=None,tone='gray'):
     html(f'<div class="stat-label">{text(label)}</div><div class="stat-value">{text(value)}</div>'+ (badge(tag,tone) if tag else '')+f'<p class="stat-note">{text(note)}</p>')
-def chart(fig,height=330,interactive=False):
+def chart(fig,height=330,interactive=False,**selection):
     ink="#d9dfdc" if dark() else "#344e43"; grid="#333b3e" if dark() else "#e3e7de"
     if dark():
         for trace in fig.data:
@@ -49,7 +49,7 @@ def chart(fig,height=330,interactive=False):
     fig.update_layout(xaxis_rangeselector=dict(bgcolor='#242d31' if dark() else '#edf1e9',activecolor='#665d43' if dark() else '#d5e1d0',font=dict(color=ink)))
     fig.update_xaxes(showgrid=False,zeroline=False,showline=False,tickfont=dict(color=ink),title_font=dict(color=ink))
     fig.update_yaxes(gridcolor=grid,zeroline=False,automargin=True,tickfont=dict(color=ink),title_font=dict(color=ink))
-    st.plotly_chart(fig,width='stretch',config={'displaylogo':False,'scrollZoom':interactive,'modeBarButtonsToRemove':['select2d','lasso2d']})
+    return st.plotly_chart(fig,width='stretch',**selection,config={'displaylogo':False,'scrollZoom':interactive,'modeBarButtonsToRemove':['select2d','lasso2d']})
 def source(label,url,key=None):
     if isinstance(url,str) and urlparse(url).scheme in ('https','http'):st.link_button(label,url,width='stretch')
     else:st.caption('Original source link unavailable.')
