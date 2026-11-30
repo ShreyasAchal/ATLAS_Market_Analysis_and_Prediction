@@ -91,7 +91,7 @@ def test_dashboard_partial_commentary_and_disagreement(tmp_path):
     write_json(tmp_path/'data/v3/fundamentals.json',f)
     code='from pathlib import Path\nfrom atlas.v3.dashboard import main\nmain(Path('+repr(str(tmp_path))+'))'
     app=AppTest.from_string(code,default_timeout=30).run()
-    app.sidebar.radio[0].set_value('Fundamentals').run()
+    app.session_state['workspace']='Fundamentals';app.run()
     assert not app.exception
     next(b for b in app.button if b.label=='Read AI commentary').click().run()
     assert not app.exception

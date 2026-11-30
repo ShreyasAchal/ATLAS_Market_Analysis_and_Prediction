@@ -11,9 +11,9 @@ def reader(monkeypatch):
 
 def test_reader_pages_do_not_expose_raw_records_or_evaluation_grid(monkeypatch):
     app=reader(monkeypatch)
-    assert 'Developer tools' not in app.sidebar.radio[0].options
+    assert not any(b.key=='nav_Developer tools' for b in app.button)
     for page in ['Home','Overview','Fundamentals','News & context','Market data']:
-        app.sidebar.radio[0].set_value(page).run();assert not app.exception
+        app.session_state['workspace']=page;app.run();assert not app.exception
         assert len(app.json)==0
         assert not any(b.label=='Understand these results' for b in app.button)
         if page in ['Fundamentals','News & context']:
@@ -24,9 +24,9 @@ def test_reader_pages_do_not_expose_raw_records_or_evaluation_grid(monkeypatch):
 
 def test_context_navigation_and_indicator_dialog(monkeypatch):
     app=reader(monkeypatch)
-    app.sidebar.radio[0].set_value('Overview').run()
+    app.session_state['workspace']='Overview';app.run()
     next(b for b in app.button if b.label=='Explore fundamentals →').click().run()
-    assert app.sidebar.radio[0].value=='Fundamentals'
+    assert app.session_state['workspace']=='Fundamentals'
     next(b for b in app.button if b.key=='indicator_crude').click().run()
     assert not app.exception and len(app.json)==0
     assert any('Commercial crude stocks' in str(x.value) for x in app.subheader)
@@ -34,17 +34,17 @@ def test_context_navigation_and_indicator_dialog(monkeypatch):
 
 def test_expired_developer_session_removes_diagnostics(monkeypatch):
     app=reader(monkeypatch);app.session_state['v3_expires']=time.time()+1800;app.run()
-    app.sidebar.radio[0].set_value('Developer tools').run();assert len(app.json)>0
+    app.session_state['workspace']='Developer tools';app.run();assert len(app.json)>0
     app.session_state['v3_expires']=0;app.run()
-    assert app.sidebar.radio[0].value=='Overview'
-    assert 'Developer tools' not in app.sidebar.radio[0].options and len(app.json)==0
+    assert app.session_state['workspace']=='Overview'
+    assert not any(b.key=='nav_Developer tools' for b in app.button) and len(app.json)==0
 
 def test_expired_forecast_is_labelled_in_market_view_and_dialog(tmp_path):
     from atlas.storage import write_json
     write_json(tmp_path/'data/v3/forecast.json',{'direction':'bullish','contract':'CLZ20','reference_date':'2020-01-02','reference_close_at':'2020-01-02T22:00:00+00:00','target_date':'2020-01-07','target_close_at':'2020-01-07T22:00:00+00:00','probabilities':{'bearish':.2,'neutral':.3,'bullish':.5}})
     code='from pathlib import Path\nfrom atlas.v3.dashboard import main\nmain(Path('+repr(str(tmp_path))+'))'
     app=AppTest.from_string(code,default_timeout=30).run()
-    app.sidebar.radio[0].set_value('Market data').run()
+    app.session_state['workspace']='Market data';app.run()
     assert not app.exception
     assert any('has expired' in w.value for w in app.warning)
     next(b for b in app.button if b.label=='View forecast details').click().run()

@@ -143,7 +143,7 @@ def test_dashboard_views():
     a=AppTest.from_file(str(root/'app.py'),default_timeout=30).run()
     assert not a.exception
     for page in ['Fundamentals','News & context','Market data','Overview']:
-        a.sidebar.radio[0].set_value(page).run();assert not a.exception
+        a.session_state['workspace']=page;a.run();assert not a.exception
 
 
 def test_rss_est_timezone_preserved():

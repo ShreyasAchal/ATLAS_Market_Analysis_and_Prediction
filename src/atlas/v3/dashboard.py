@@ -38,7 +38,7 @@ def expired(m):
 def detail(title,payload):
     st.subheader(title)
     if isinstance(payload,str):st.markdown(payload)
-    elif isinstance(payload,list) and payload and isinstance(payload[0],dict):st.dataframe(pd.DataFrame(payload),hide_index=True,width='stretch')
+    elif isinstance(payload,list):st.dataframe(pd.DataFrame(payload),hide_index=True,width='stretch')
     else:st.json(payload) # Structured diagnostics are invoked only by developer controls.
 
 @st.dialog('Model outlook',width='large')
@@ -142,26 +142,26 @@ def overview(root,f,n,m,snapshot):
     ui.section('01','Market pulse')
     chart_col,brief=st.columns([2.15,1],gap='large')
     with chart_col:
-        with st.container(border=True):market_chart(root,m,snapshot)
+        with st.container(key='panel_dashboard_1'):market_chart(root,m,snapshot)
     with brief:
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_2'):
             ui.panel('Three-session market outlook',outlook_label(m),'Reference '+ui.date(m.get('reference_date'))+' → '+ui.date(m.get('target_date')) if m else 'A dated outlook appears once the required final prices are available.','Experimental' if m else 'Update pending','amber')
             if expired(m):st.warning('This saved outlook has expired. It is historical, not current.')
             if st.button('Understand the outlook',width='stretch'):forecast_detail(m)
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_3'):
             st.markdown('**How to read this workspace**')
             st.caption('Market data provides the estimate. EIA fundamentals and news help you examine whether the surrounding evidence agrees. Their different time windows remain separate.')
             st.button('How the components connect',width='stretch',on_click=introduction.open_intro)
     ui.section('02','Independent context')
     a,b=st.columns(2,gap='medium')
     with a:
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_4'):
             ui.html('<div class="card-head"><span class="stat-label">PETROLEUM FUNDAMENTALS</span><span class="card-number">EIA / WEEKLY</span></div>')
             ui.panel('Physical-market assessment',assessment_label(f),f.get('summary','The latest EIA assessment has not been loaded.'),'Historical' if f.get('historical_only') else ('Available' if f else 'Pending'),'amber' if f.get('historical_only') else 'gray')
             st.caption('Observation week ending '+ui.date(f.get('observed_week'))+' · Evidence: '+str(f.get('strength','unavailable')))
             st.button('Explore fundamentals →',on_click=goto,args=('Fundamentals',),width='stretch')
     with b:
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_5'):
             ui.html('<div class="card-head"><span class="stat-label">NEWS & MARKET CONTEXT</span><span class="card-number">EVENTS / WEEKLY</span></div>')
             ui.panel('Contextual check',str(n.get('direction','Awaiting coverage')).replace('_',' ').title(),n.get('summary','Current-week news has not been assessed.'),'Incomplete coverage' if n.get('coverage')!='complete' else 'Source-backed','amber' if n.get('coverage')!='complete' else 'gray')
             st.caption(str(len(n.get('articles',[])))+' articles in the saved weekly collection')
@@ -171,10 +171,54 @@ def overview(root,f,n,m,snapshot):
         check=lambda direction,start,end,available:context_check(m['direction'],direction,m['reference_close_at'],m['target_close_at'],start,end,available)
         st.caption('Fundamentals: '+check(f.get('label','unavailable'),f.get('release_at'),f.get('next_release_at'),bool(f) and not f.get('historical_only',True))+' · News: '+check(n.get('direction','unavailable'),n.get('week_start'),n.get('week_end'),n.get('coverage')=='complete'))
 
-def fundamentals(root,f,dev,snapshot):
-    view=st.radio('View',['Latest weekly report','Reference & baselines','Year & monthly context'],horizontal=True)
+def indicator_reference(root,f,key,snapshot):
+    from .fundamentals import INDICATORS,stats
+    evidence=f.get('comparisons',{});item=evidence.get(key,{})
+    st.subheader(item.get('name',INDICATORS[key][1]))
+    st.write(NOTES.get(key,''))
+    path=(root/'demo/v3' if snapshot else root)/'data/v3/eia_history.csv'
+    left,right=st.columns([2.5,1],gap='large');year=None
+    with left:
+        with st.container(key='panel_seasonal'):
+            if path.exists():
+                d=pd.read_csv(path,index_col=0,parse_dates=True)
+                if key in d and not d[key].dropna().empty:
+                    year=int(d[key].dropna().index.max().year)
+                    series=d[key].rolling(4).mean() if INDICATORS[key][2]=='flow' else d[key]
+                    current=series.loc[str(year)].dropna();base=[stats(series,t) for t in current.index]
+                    st.markdown(f'**{year} · seasonal variation**');fig=go.Figure()
+                    fig.add_trace(go.Scatter(x=current.index,y=[x['p10'] for x in base],line=dict(width=0),showlegend=False,hoverinfo='skip'))
+                    fig.add_trace(go.Scatter(x=current.index,y=[x['p90'] for x in base],fill='tonexty',fillcolor='rgba(66,110,84,.13)',name='Historical central 80%',line=dict(width=0)))
+                    fig.add_trace(go.Scatter(x=current.index,y=[x['median'] for x in base],name='Seasonal median',line=dict(dash='dot',color='#a67d37',width=1.5)))
+                    fig.add_trace(go.Scatter(x=current.index,y=current,name=str(year),line=dict(color='#20584c',width=2.5)))
+                    fig.update_yaxes(title=item.get('unit',''));ui.chart(fig,390)
+                    st.caption('Previous five completed years · same seasonal date ±14 days. '+('Flow series use four-week means; the latest observation at right is the individual weekly value.' if INDICATORS[key][2]=='flow' else 'The band describes historical indicator levels, not a future price range.'))
+                else:st.info('No history is available for this indicator.')
+            else:st.info('Seasonal history has not been loaded.')
+    with right:
+        with st.container(key='panel_indicator_facts'):
+            st.metric('Latest observation',ui.number(item.get('value')))
+            st.metric('Weekly change',ui.number(item.get('weekly_change')))
+            st.caption(item.get('unit','')+(' · weekly changes are percentage points' if key=='utilisation' else ''))
+            st.markdown('**Usual seasonal level**');base=item.get('seasonal_level',{})
+            if base.get('available'):
+                st.write('Historical middle value: **'+ui.number(base.get('median'))+'**.')
+                st.write('Central historical range: **'+ui.number(base.get('p10'))+'–'+ui.number(base.get('p90'))+'** '+item.get('unit','')+'.')
+                st.caption('Baseline years: '+', '.join(map(str,base.get('years',[]))))
+            else:st.caption('A sufficiently supported seasonal baseline is not available.')
+            if item.get('url'):ui.source('Official EIA series ↗',item['url'])
+    ui.section('02','Month-by-month variation')
+    rows=load(root,'data/v3/fundamentals_monthly.json',[])
+    selected=[r for r in rows if r['indicator']==key and (year is None or r['month'].startswith(str(year)))]
+    clean=[{'Month':pd.Timestamp(r['month']).strftime('%B %Y'),'Average':r['mean'],'Month-end observation':r['last'],'Change from prior month':r['change_from_prior_last'],'Coverage':'Complete' if r['complete_observations'] else 'Partial'} for r in selected]
+    if clean:st.dataframe(pd.DataFrame(clean),hide_index=True,width='stretch')
+    else:st.info('Monthly observations are not available for this indicator.')
+    st.caption('Weekly observations grouped by week-ending month. Incomplete months remain labelled partial.')
+
+
+def fundamentals(root,f,dev,snapshot,view='Weekly report'):
     evidence=f.get('comparisons',{})
-    if view=='Latest weekly report':
+    if view=='Weekly report':
         if not f:st.info('No EIA assessment is available yet.');return
         a,b=st.columns([2,1])
         with a:
@@ -182,56 +226,35 @@ def fundamentals(root,f,dev,snapshot):
             st.caption('Week ending '+ui.date(f.get('observed_week'))+' · Published '+ui.date(f.get('release_at')))
             if f.get('next_release_at'):st.caption('Assessment window ends '+ui.date(f['next_release_at']))
             else:st.caption('Publication window is unverified. This is historical context, not a current weekly confirmation.')
+            if f.get('warnings') and st.button('Assessment limitations'):detail('What this assessment cannot establish','\n\n'.join(f['warnings']))
         with b:
-            with st.container(border=True):
+            with st.container(key='panel_report'):
                 st.markdown('**Report & interpretation**');ui.source('Read the EIA weekly report ↗',f.get('source_url'))
                 if st.button('Read AI commentary',width='stretch'):ai_detail(f,dev)
                 st.caption('Evidence strength: '+f.get('strength','unavailable')+'. AI commentary is separate from the calculated assessment.')
                 if f.get('ai',{}).get('warnings'):st.caption('Some AI claims were withheld. Read the commentary limitations before using it.')
                 if f.get('ai',{}).get('disagrees_with_python'):st.caption('Alternative AI interpretation is available. The Python assessment is unchanged.')
-        if f.get('warnings'):
-            if st.button('Assessment limitations'):detail('What this assessment cannot establish','\n\n'.join(f['warnings']))
+            with st.container(key='panel_wider'):
+                st.markdown('**The wider petroleum picture**');st.caption('Compare all available indicators in one table.')
+                if st.button('Open petroleum indicator table',width='stretch'):
+                    rows=[{'Indicator':x['name'],'Latest':x['value'],'Weekly change':x['weekly_change'],'Unit':x['unit'],'Seasonal level':x['level_position'].replace('_',' ').title()} for x in evidence.values()]
+                    detail('The wider petroleum picture',rows)
         ui.section('02','Key observations')
         keys=[x for x in ['crude','cushing','runs','utilisation'] if x in evidence]
         for col,key in zip(st.columns(max(1,len(keys))),keys):
             x=evidence[key]
             with col:
-                with st.container(border=True):
+                with st.container(key='panel_key_'+key):
                     ui.panel(x['name'],ui.number(x['value']),x['unit']);st.caption('Weekly change '+ui.number(x['weekly_change']))
                     if st.button('Details & usual range',key='indicator_'+key,width='stretch'):indicator_detail(key,x)
-        ui.section('03','The wider petroleum picture')
-        rows=[{'Indicator':x['name'],'Latest':round(x['value'],3),'Weekly change':round(x['weekly_change'],3),'Unit':x['unit'],'Seasonal level':x['level_position'].replace('_',' ').title()} for x in evidence.values()]
-        st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
-        if evidence:
-            key=st.selectbox('Explore an indicator',list(evidence),format_func=lambda k:evidence[k]['name'])
-            if st.button('Open indicator explanation'):indicator_detail(key,evidence[key])
         if dev and st.button('? Raw evidence and AI checks'):detail('Verified evidence and extraction diagnostics',f)
-    elif view=='Reference & baselines':
-        ui.section('01','A guide to the indicators')
-        st.write('Use the same definitions and seasonal reference each week. A build or draw is read alongside supply, refinery activity and product conditions—not counted as a standalone vote.')
-        if evidence:
-            key=st.selectbox('Choose an indicator',list(evidence),format_func=lambda k:evidence[k]['name'])
-            with st.container(border=True):
-                st.subheader(evidence[key]['name']);st.write(NOTES.get(key,''));st.caption('Reported in '+evidence[key]['unit'])
-                if st.button('View stored seasonal baseline'):indicator_detail(key,evidence[key])
+    else:
+        from .fundamentals import INDICATORS
+        keys=list(evidence) or list(INDICATORS)
+        key=ui.choices('Choose an indicator',keys,'fundamental_indicator',format_func=lambda k:INDICATORS[k][1])
+        indicator_reference(root,f,key,snapshot)
         if st.button('How seasonal comparisons work'):detail('The seasonal reference','We compare observations with the previous five completed years around the same seasonal date. Both the usual level and the usual four-week change are checked. The central 80% historical range describes past conditions; it is not a price prediction. Flow indicators use four-week averages. Seasonal movement alone does not imply an unusual supply or demand shock.')
         if dev and st.button('? Full calculation specification'):detail('Implementation reference',(root/'docs/v3/ATLAS_Fundamentals_Compact_Reference.md').read_text())
-    else:
-        path=(root/'demo/v3' if snapshot else root)/'data/v3/eia_history.csv'
-        if not path.exists():st.info('Historical EIA observations have not been loaded.');return
-        from .fundamentals import INDICATORS,stats
-        d=pd.read_csv(path,index_col=0,parse_dates=True);key=st.selectbox('Indicator',list(d.columns),format_func=lambda k:INDICATORS.get(k,('',k))[1]);year=int(d.index.max().year)
-        s=d[key].rolling(4).mean() if INDICATORS[key][2]=='flow' else d[key];current=s.loc[str(year)].dropna();base=[stats(s,t) for t in current.index]
-        ui.section('01',f'{year} against the seasonal range');fig=go.Figure()
-        fig.add_trace(go.Scatter(x=current.index,y=[x['p10'] for x in base],line=dict(width=0),showlegend=False,hoverinfo='skip'))
-        fig.add_trace(go.Scatter(x=current.index,y=[x['p90'] for x in base],fill='tonexty',fillcolor='rgba(66,110,84,.13)',name='Usual seasonal range',line=dict(width=0)))
-        fig.add_trace(go.Scatter(x=current.index,y=[x['median'] for x in base],name='Seasonal middle',line=dict(dash='dot',color='#a67d37',width=1.5)))
-        fig.add_trace(go.Scatter(x=current.index,y=current,name=str(year),line=dict(color='#20584c',width=2.5)));ui.chart(fig,390)
-        st.caption('Five completed years · same seasonal date ±14 days · historical central 80% range. Values describe petroleum conditions, not predicted prices.')
-        rows=load(root,'data/v3/fundamentals_monthly.json',[]);selected=[r for r in rows if r['indicator']==key and r['month'].startswith(str(year))]
-        ui.section('02','Monthly record')
-        clean=[{'Month':pd.Timestamp(r['month']).strftime('%B'),'Average':r['mean'],'Month-end observation':r['last'],'Change from prior month':r['change_from_prior_last'],'Coverage':'Complete' if r['complete_observations'] else 'Partial'} for r in selected]
-        st.dataframe(pd.DataFrame(clean),hide_index=True,width='stretch');st.caption('Weekly observations grouped by week-ending month. Partial months are not treated as completed summaries.')
 
 @st.dialog('Sources for this context',width='large')
 def context_sources(sources,ids):
@@ -246,13 +269,13 @@ def article_detail(a):
     st.caption('This tag describes a potential implication, not a separate forecast or probability. Publisher outlook and ATLAS interpretation may differ.')
     ui.source('Read the original article ↗',a.get('url'))
 
-def news(root,n,dev):
-    view=st.radio('View',['This week','Monthly watchlist','Annual history'],horizontal=True);context=load(root,'docs/v3/news/context_2026.json',{})
+def news(root,n,dev,view='This week'):
+    context=load(root,'docs/v3/news/context_2026.json',{})
     if view=='This week':
         ui.section('01','Weekly reading list');ui.panel('Contextual check',str(n.get('direction','unavailable')).replace('_',' ').title(),n.get('summary','Current-week context has not been assessed.'),'Coverage incomplete' if n.get('coverage')!='complete' else 'Assessed','amber' if n.get('coverage')!='complete' else 'gray')
         st.caption(ui.date(n.get('week_start'))+' → '+ui.date(n.get('week_end'))+' · Dates belong to the saved collection.')
         for i,a in enumerate(n.get('articles',[])):
-            with st.container(border=True):
+            with st.container(key='panel_dashboard_6'+str(i)):
                 tag=a.get('tag') or 'Unassessed';tone={'bullish':'green','bearish':'red','mixed':'amber'}.get(tag,'gray')
                 ui.html('<div class="card-head"><span class="source-label">'+ui.text(a.get('source','Original publisher'))+' · '+ui.text(ui.date(a.get('published_at')))+'</span>'+ui.badge(tag.title(),tone)+'</div>')
                 st.subheader(a['title']);summary=a.get('summary',{});summary=summary.get('text') if isinstance(summary,dict) else summary
@@ -267,7 +290,7 @@ def news(root,n,dev):
     elif view=='Monthly watchlist':
         ui.section('01','Developments to follow');st.caption('Manually maintained context · '+('Awaiting review' if 'pending' in context.get('review_status','') else context.get('review_status','Not reviewed').replace('_',' ')))
         for i,x in enumerate(context.get('watchlist',[])):
-            with st.container(border=True):
+            with st.container(key='panel_dashboard_7'+str(i)):
                 ui.html('<div class="source-label">WATCH '+str(i+1).zfill(2)+'</div>');st.subheader(x['event']);st.write(x['implication']);st.markdown('**What to watch next**');st.write(x['review_trigger'])
         if not context.get('watchlist'):st.info('The monthly watchlist has not been loaded.')
     else:
@@ -280,9 +303,9 @@ def news(root,n,dev):
             detail('Historical WTI spot prices',prices.to_dict('records'))
         ui.section('02','Month-by-month context');months=context.get('months',[])
         if not months:st.info('The annual context record has not been loaded.');return
-        month=st.selectbox('Month',[x['month'] for x in months],format_func=lambda m:pd.Timestamp(m).strftime('%B %Y'))
+        month=ui.choices('Month',[x['month'] for x in months],'news_month',format_func=lambda m:pd.Timestamp(m).strftime('%b'))
         x=next(x for x in months if x['month']==month)
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_8'):
             st.subheader(x['title']);st.caption('Retrospective research · '+('Draft awaiting review' if 'pending' in x.get('status','') else x.get('status','').replace('_',' ')))
             st.write(ui.prose(x['narrative']))
             if st.button('Read supporting sources'):context_sources(context.get('sources',{}),x.get('source_ids',[]))
@@ -291,13 +314,13 @@ def market(root,m,evaluation,dev,snapshot):
     ui.section('01','Market history');market_chart(root,m,snapshot)
     a,b=st.columns([1.4,1])
     with a:
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_9'):
             ui.panel('Three-session outlook',outlook_label(m),'Based on final daily prices for the selected CL contract.','Experimental','amber')
             if m:st.caption('Reference '+ui.date(m.get('reference_date'))+' · Target '+ui.date(m.get('target_date')))
             if expired(m):st.warning('This saved outlook has expired. It is historical, not current.')
             if st.button('View forecast details',width='stretch'):forecast_detail(m)
     with b:
-        with st.container(border=True):
+        with st.container(key='panel_dashboard_10'):
             st.markdown('**A research estimate**');st.write('The market model has not established a reliable advantage over simple benchmarks. Treat the direction and probabilities as experimental.')
             if st.button('How the model was chosen',width='stretch'):detail('Model choice','The primary model uses gradient boosting with 11 price, volatility, volume and contract-spread inputs. It was chosen after reviewing historical experiments. Logistic regression and momentum are retained as separate comparisons. This choice has not been independently validated on new observations.')
             if st.button('What does neutral mean?',width='stretch'):detail('Neutral and uncertainty','Neutral means the target close falls inside a volatility-scaled movement boundary. It does not predict a flat path. Uncertainty is different: the model may lack strong evidence for any direction. The neutral boundary is not a price-confidence interval.')
@@ -322,33 +345,46 @@ def developer(root,f,n):
 
 def landing(root,m,snapshot):
     ui.html('<section class="atlas-hero"><div class="hero-kicker">ENERGY INTELLIGENCE / INDEPENDENT RESEARCH</div><div class="atlas-hero-title">ATLAS</div><p class="atlas-hero-subtitle">Understand crude oil through price, fundamentals and the events shaping its future.</p></section>')
-    left,right=st.columns([3,1],gap='large')
-    with left:
-        with st.container(border=True):market_chart(root,m,snapshot)
-    with right:
-        with st.container(border=True):market_view.pulse(root)
-    _,centre,_=st.columns([1,1,1])
+    _,centre,_=st.columns([1.3,1,1.3])
     with centre:
-        st.button('Start analysis →',type='primary',width='stretch',on_click=goto,args=('Overview',))
-        st.button('Discover how ATLAS works',width='stretch',on_click=introduction.open_intro)
-    st.caption('Explore the chart, then open the research workspace. Observations carry their own dates; the market clock does not imply that prices are live.')
+        st.button('Start analysing →',key='start_analysis',type='primary',width='stretch',on_click=goto,args=('Overview',))
+        st.button('How ATLAS works',key='about_atlas',width='stretch',on_click=introduction.open_intro)
+    ui.html('<div class="landing-divider"></div>')
+    left,right=st.columns([3.2,1],gap='large')
+    with left:
+        with st.container(key='panel_landing_chart'):market_chart(root,m,snapshot)
+    with right:
+        with st.container(key='panel_landing_prices'):market_view.pulse(root)
+    st.caption('Explore the chart, then enter the research workspace. Stored prices carry their own observation dates and may be preliminary.')
+
+
+def sign_out():
+    st.session_state.v3_expires=0
+    if st.session_state.get('workspace')=='Developer tools':goto('Overview')
+
+
+def navigation(page,dev):
+    with st.container(key='top_navigation'):
+        columns=st.columns([.45,1,1.2,1.4,1.15,.35,.45,1.4],gap='small')
+        with columns[0]:st.button('⌂',key='nav_Home',help='Return to landing page',on_click=goto,args=('Home',),width='stretch')
+        for col,name in zip(columns[1:5],['Overview','Fundamentals','News & context','Market data']):
+            with col:st.button(name,key='nav_'+name,type='primary' if page==name else 'secondary',on_click=goto,args=(name,),width='stretch')
+        with columns[6]:st.button('☀' if ui.dark() else '☾',key='appearance',help='Switch light / dark appearance',on_click=ui.toggle_theme,width='stretch')
+        with columns[7]:
+            if dev:
+                with st.popover('Developer mode',width='stretch'):
+                    st.caption('Protected session · 30-minute limit')
+                    st.button('Research operations',key='nav_Developer tools',on_click=goto,args=('Developer tools',),width='stretch')
+                    st.button('Sign out',on_click=sign_out,width='stretch')
+            elif st.button('Developer mode',key='developer_login',width='stretch'):login()
 
 
 def main(root):
     ui.style();dev=time.time()<st.session_state.get('v3_expires',0);snapshot=os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1'
-    with st.sidebar:
-        ui.html('<div class="wordmark">ATLAS</div><div class="brand-caption">ENERGY & MARKET RESEARCH</div><div class="sidebar-rule"></div><div class="sidebar-label">RESEARCH WORKSPACE</div>')
-        st.toggle('Dark appearance',value=True,key='dark_appearance')
-        choices=['Home','Overview','Fundamentals','News & context','Market data']+(['Developer tools'] if dev else [])
-        if 'workspace' not in st.session_state:st.session_state['workspace']='Home'
-        elif st.session_state['workspace'] not in choices:st.session_state['workspace']='Overview'
-        page=st.radio('Workspace',choices,key='workspace',label_visibility='collapsed')
-        ui.html('<div class="sidebar-rule"></div><div class="sidebar-label">COVERAGE</div><div class="sidebar-note">WTI crude oil<br>Daily observations<br>Three-session market horizon</div><div class="sidebar-rule"></div>')
-        if dev:
-            st.caption('Developer access · active session')
-            if st.button('Sign out',width='stretch'):st.session_state.v3_expires=0;st.rerun()
-        elif st.button('Developer sign-in',width='stretch'):login()
-        ui.html('<p class="sidebar-note" style="margin-top:20px">An independent research prototype.<br>Evidence first. Uncertainty visible.</p>')
+    choices=['Home','Overview','Fundamentals','News & context','Market data']+(['Developer tools'] if dev else [])
+    if 'workspace' not in st.session_state:st.session_state['workspace']='Home'
+    elif st.session_state['workspace'] not in choices:st.session_state['workspace']='Overview'
+    page=st.session_state['workspace']
     f=load(root,'data/v3/fundamentals.json',{});n=load(root,'data/v3/news.json',{});m=load(root,'data/v3/forecast.json',{});evaluation=load(root,'artifacts/v3/research_summary.json',{})
     now=pd.Timestamp.now(tz='UTC')
     if f.get('next_release_at') and now>=pd.Timestamp(f['next_release_at']):f=dict(f,historical_only=True)
@@ -356,12 +392,20 @@ def main(root):
         landing(root,m,snapshot)
         if st.session_state.get('atlas_intro'):introduction.show()
         return
-    ui.html('<div class="eyebrow">WTI CRUDE OIL &nbsp; / &nbsp; '+ui.text(page.upper())+'</div>');st.title(TITLES[page][0]);ui.html('<p class="page-deck">'+ui.text(TITLES[page][1])+'</p>')
+    navigation(page,dev)
+    ui.html('<div class="eyebrow">WTI CRUDE OIL &nbsp; / &nbsp; '+ui.text(page.upper())+'</div>')
+    head,views=st.columns([1.65,1.35],vertical_alignment='bottom')
+    with head:st.title(TITLES[page][0])
+    view=None
+    with views:
+        if page=='Fundamentals':view=ui.choices('View',['Weekly report','Reference & history'],'fundamental_view',label_visibility='collapsed')
+        elif page=='News & context':view=ui.choices('View',['This week','Monthly watchlist','Annual history'],'news_view',label_visibility='collapsed')
+    ui.html('<p class="page-deck">'+ui.text(TITLES[page][1])+'</p>')
     ui.html('<div class="status-strip">'+ui.badge('Saved research snapshot' if snapshot else 'Research prototype','amber')+'<span><strong>Market horizon</strong> &nbsp;3 trading sessions</span><span><strong>EIA observation</strong> &nbsp;'+ui.text(ui.date(f.get('observed_week')))+'</span><span><strong>Mode</strong> &nbsp;'+('Developer' if dev else 'Reader')+'</span></div>')
     if snapshot:st.caption('Saved observations · no live refresh in this preview. Dates on each panel show the evidence available.')
     if page=='Overview':overview(root,f,n,m,snapshot)
-    elif page=='Fundamentals':fundamentals(root,f,dev,snapshot)
-    elif page=='News & context':news(root,n,dev)
+    elif page=='Fundamentals':fundamentals(root,f,dev,snapshot,view)
+    elif page=='News & context':news(root,n,dev,view)
     elif page=='Market data':market(root,m,evaluation,dev,snapshot)
     else:developer(root,f,n)
     if st.session_state.get('atlas_intro'):introduction.show()

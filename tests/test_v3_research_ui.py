@@ -11,12 +11,12 @@ def test_all_research_views(monkeypatch,snapshot):
     assert not app.exception
     app.session_state['v3_expires']=time.time()+1800;app.run()
     for page in ['Overview','Fundamentals','News & context','Market data','Developer tools']:
-        app.sidebar.radio[0].set_value(page).run();assert not app.exception,page
+        app.session_state['workspace']=page;app.run();assert not app.exception,page
         if page in ['Fundamentals','News & context']:
             view=next(r for r in app.radio if r.label=='View')
             for option in view.options:
                 next(r for r in app.radio if r.label=='View').set_value(option).run()
                 assert not app.exception,(page,option)
-    app.sidebar.radio[0].set_value('Market data').run()
+    app.session_state['workspace']='Market data';app.run()
     next(b for b in app.button if b.label=='Understand these results').click().run()
     assert not app.exception

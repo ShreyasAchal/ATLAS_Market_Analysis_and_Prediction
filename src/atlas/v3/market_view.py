@@ -14,10 +14,10 @@ def chart(root,key='market'):
     if not choices and hourly.empty:return False
     a,b=st.columns([2,1])
     with a:
-        basis=st.selectbox('Price series',choices or ['Single-contract intraday'],key=key+'_series',disabled=st.session_state.get(key+'_interval')=='Hourly')
+        basis=ui.choices('Price series',choices or ['Single-contract intraday'],key+'_series',disabled=st.session_state.get(key+'_interval')=='Hourly')
     with b:
         options=(['Daily','Weekly'] if choices else [])+(['Hourly'] if not hourly.empty else [])
-        interval=st.selectbox('Bar interval',options,key=key+'_interval')
+        interval=ui.choices('Bar interval',options,key+'_interval')
     d,meta=data.series(root,'Hourly' if interval=='Hourly' else basis)
     if d.empty:st.info('No bars available for this selection.');return True
     if interval=='Hourly':st.caption('Hourly view uses a single contract, independently of the daily-series selector.')
@@ -25,9 +25,9 @@ def chart(root,key='market'):
     if not include:d=d[d.status.eq('final')]
     if d.empty:st.info('No final bars are available. Enable the display-only option to inspect unverified bars.');return True
     now=pd.Timestamp.now(tz='America/New_York').tz_localize(None)
-    a,b,c=st.columns([1.5,1.5,1])
-    with a:window=st.selectbox('Date window',['This year','Current month','All available','Custom dates'],key=key+'_window')
-    with b:style=st.radio('Chart style',['Candles','Close line'],horizontal=True,key=key+'_style')
+    a,b,c=st.columns([2.2,1.3,1])
+    with a:window=ui.choices('Date window',['This year','Current month','All available','Custom dates'],key+'_window')
+    with b:style=ui.choices('Chart style',['Candles','Close line'],key+'_style')
     with c:rolls=st.checkbox('Mark rollovers',value=True,key=key+'_rolls',disabled=interval=='Hourly')
     if window=='This year':start=pd.Timestamp(now.year,1,1);end=now
     elif window=='Current month':start=now.to_period('M').start_time;end=now
@@ -58,24 +58,30 @@ def chart(root,key='market'):
     if interval!='Hourly' and hourly.empty:st.caption('Hourly viewing becomes available after the private display-data refresh. Daily data is never interpolated into hourly bars.')
     return True
 
+def price_change(current,previous):
+    if previous is None:return 'gray','—','No prior close'
+    change=float(current)-float(previous)
+    tone,arrow=('green','↑') if change>0 else (('red','↓') if change<0 else ('gray','↔'))
+    pct=f' ({100*change/abs(previous):+.2f}%)' if previous!=0 else ''
+    return tone,arrow,f'{change:+.3f}'+pct
+
+
 def pulse(root):
-    now=pd.Timestamp.now(tz='America/New_York').tz_localize(None);monday=now.normalize()-pd.Timedelta(days=now.weekday());last=now.to_period('M').end_time
-    ui.html('<div class="eyebrow">MARKET CLOCK · NEW YORK</div>')
-    st.markdown('**This week**');st.caption(ui.date(monday)+' — '+ui.date(monday+pd.Timedelta(days=6)))
-    st.markdown('**'+now.strftime('%B %Y')+'**');st.caption(ui.date(now.to_period('M').start_time)+' — '+ui.date(last))
-    ui.html('<div class="sidebar-rule"></div>')
+    now=pd.Timestamp.now(tz='America/New_York').tz_localize(None);monday=now.normalize()-pd.Timedelta(days=now.weekday())
+    ui.html('<div class="eyebrow">MARKET SNAPSHOT · NEW YORK</div><div class="market-clock"><div><strong>This week</strong><span>'+ui.date(monday)+' — '+ui.date(monday+pd.Timedelta(days=6))+'</span></div><div><strong>'+now.strftime('%B %Y')+'</strong><span>'+ui.date(now.to_period('M').start_time)+' — '+ui.date(now.to_period('M').end_time)+'</span></div></div>')
+    details=[]
     for symbol in ['CL','DXY','BZ','NG','GC']:
-        name,unit=data.MARKETS[symbol]
-        d,meta=data.read(root,'quote_'+symbol)
+        name,unit=data.MARKETS[symbol];d,meta=data.read(root,'quote_'+symbol)
+        if d.empty and symbol=='CL':
+            d,meta=data.local_roll(root);meta.update({'basis':'ATLAS selected contract · final daily close'})
         if d.empty:
-            if symbol=='CL':
-                d,meta=data.local_roll(root)
-                meta.update({'basis':'ATLAS selected contract · final daily close'})
-            if d.empty:
-                st.markdown('**'+name+'**');st.caption('Quote not loaded');continue
-        row=d.iloc[-1];change=float(row.close)-float(d.iloc[-2].close) if len(d)>1 else None
-        ui.html('<div class="quote-row"><span>'+ui.text(name)+'</span><strong>'+ui.number(row.close,3 if symbol=='NG' else 2)+'</strong></div>')
-        st.caption(unit+' · '+ui.date(row.date)+' · '+str(row.get('contract',symbol)))
-        if change is not None:st.caption(f'{change:+.3f} from prior supplied close')
-        st.caption(meta.get('basis','Provider close')+' · '+str(row.status))
-    st.caption('Latest stored closes, not live ticks. Each quote has its own observation date. Related markets are context only.')
+            ui.html('<div class="compact-quote"><strong>'+ui.text(name)+'</strong><span class="quote-meta">Quote not loaded</span></div>');continue
+        row=d.iloc[-1];previous=float(d.iloc[-2].close) if len(d)>1 else None
+        tone,arrow,change=price_change(float(row.close),previous)
+        prior_date=ui.date(d.iloc[-2].date) if len(d)>1 else 'not available'
+        ui.html('<div class="compact-quote"><div class="quote-top"><strong>'+ui.text(name)+'</strong><b>'+ui.number(row.close,3 if symbol=='NG' else 2)+'</b></div><div class="quote-bottom"><span class="quote-meta">'+ui.date(row.date)+'</span><span class="quote-change '+tone+'" title="Compared with supplied close on '+ui.text(prior_date)+'">'+arrow+' '+ui.text(change)+'</span></div><span class="quote-meta">'+ui.text(unit)+' · '+ui.text(row.get('contract',symbol))+' · '+ui.text(row.status)+'</span></div>')
+        details.append(name+': '+meta.get('basis','Provider close')+'. Source: '+meta.get('source','FinzData')+'. Previous supplied observation: '+prior_date+'.')
+    st.caption('Stored closes, not live ticks. Arrows compare the previous available close, which may precede yesterday.')
+    with st.popover('Quote details',width='stretch'):
+        for note in details:st.write(note)
+        st.caption('Related-market prices are context only and do not enter the prediction model.')

@@ -39,9 +39,9 @@ def test_failed_refresh_retains_cache_and_does_not_touch_training(tmp_path,monke
 def test_landing_start_theme_and_all_workflow_dialogs(monkeypatch):
     monkeypatch.setenv('ATLAS_RESEARCH_SNAPSHOT','1')
     app=AppTest.from_file(str(ROOT/'app.py'),default_timeout=30).run()
-    assert not app.exception and app.sidebar.radio[0].value=='Home'
-    app.toggle[0].set_value(False).run();assert not app.exception
-    next(b for b in app.button if b.label=='Discover how ATLAS works').click().run()
+    assert not app.exception and app.session_state['workspace']=='Home'
+    assert len(app.sidebar)==0
+    next(b for b in app.button if b.key=='about_atlas').click().run()
     assert not app.exception
     for name in ['Market data','Fundamentals','News & context']:
         next(b for b in app.button if b.key=='workflow_'+name).click().run()
@@ -50,8 +50,10 @@ def test_landing_start_theme_and_all_workflow_dialogs(monkeypatch):
         next(b for b in app.button if b.label=='← Back to the three components').click().run()
         assert not app.exception
     app.session_state['atlas_intro']=None;app.run()
-    next(b for b in app.button if b.label=='Start analysis →').click().run()
-    assert app.sidebar.radio[0].value=='Overview' and not app.exception
+    next(b for b in app.button if b.key=='start_analysis').click().run()
+    assert app.session_state['workspace']=='Overview' and not app.exception
+    next(b for b in app.button if b.key=='appearance').click().run()
+    assert app.session_state['dark_appearance'] is False and not app.exception
 
 def test_hourly_and_weekly_views_with_private_pack(tmp_path):
     data.save(tmp_path,'cl_daily',bars(),{'label':'Provider continuous','timezone':'Session date'})
@@ -59,8 +61,8 @@ def test_hourly_and_weekly_views_with_private_pack(tmp_path):
     data.save(tmp_path,'cl_hourly',h,{'label':'CLF27 hourly','timezone':'America/New_York'})
     code='from pathlib import Path\nfrom atlas.v3.dashboard import main\nmain(Path('+repr(str(tmp_path))+'))'
     app=AppTest.from_string(code,default_timeout=30).run();assert not app.exception
-    next(s for s in app.selectbox if s.label=='Bar interval').set_value('Weekly').run();assert not app.exception
-    next(s for s in app.selectbox if s.label=='Bar interval').set_value('Hourly').run();assert not app.exception
+    next(s for s in app.radio if s.label=='Bar interval').set_value('Weekly').run();assert not app.exception
+    next(s for s in app.radio if s.label=='Bar interval').set_value('Hourly').run();assert not app.exception
     # A user's previous daily exclusion preference is retained; explicitly enable unverified hourly bars.
     next(c for c in app.checkbox if c.label=='Include preliminary / unverified bars').set_value(True).run()
     assert not app.exception

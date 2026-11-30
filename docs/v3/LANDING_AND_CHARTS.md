@@ -4,10 +4,11 @@ This change builds on the V3 reader layout. It does not change training features
 
 ## Reader experience
 
-- **Home:** large ATLAS wordmark, one-line introduction, scroll-linked shrinking typography, market chart, dated market clock and quote rail. **Start analysis** opens the existing Overview.
-- **Appearance:** dark by default, with graphite/black gradients, muted gold and sage accents. Turn off **Dark appearance** for the ivory design. Motion respects reduced-motion preferences; unsupported browsers retain a static wordmark.
+- **Home:** full-width ATLAS wordmark, centred introduction and **Start analysing** action above the market chart and compact quote rail. There is no sidebar or workspace navigation on the landing page. The action opens Overview; the workspace's Home icon returns here.
+- **Appearance:** dark by default, with graphite/black gradients, outlined cards, muted gold and sage accents. The workspace sun/moon button switches between dark and ivory designs. Motion respects reduced-motion preferences; unsupported browsers retain a static wordmark.
 - **Charts:** choose the available daily series, daily/weekly/hourly bars, candles or close line, current year/current month/all history/custom dates. Drag to pan, use the range navigator, or zoom. Rollover diamonds identify contract changes.
-- **Introduction:** a larger dialog explains the purpose of ATLAS, sources, methods and outputs through three component cards with robot icons. Each **See workflow** button opens that component's diagram within the dialog; Back returns to the introduction. Only one modal is active at a time.
+- **Introduction:** a larger dialog explains the purpose of ATLAS through three component cards with robot icons and first-person descriptions. Each **See workflow** button opens a branching technical diagram within the dialog; Back returns to the introduction. Only one modal is active at a time.
+- **Workspace:** top navigation replaces the sidebar. Fundamentals combines its reference and monthly history into **Reference & history**; the wider petroleum table opens in a popup. Fundamentals and news view buttons sit beside their page headings. Chart interval, window and style use button-shaped selectors.
 - **Related markets:** stored WTI, dollar-index, Brent, natural-gas and gold closes, with individual observation dates, units, instrument identifiers and finality. These are contextual display data, not model inputs or live ticks.
 
 ## Price-series distinctions
@@ -52,6 +53,6 @@ Provider documentation: https://finzdata.com/docs . Connector retrieval was exer
 
 ## Validation
 
-Tests cover the landing action, theme toggle, all three workflow dialogs, reader/developer separation, daily/weekly/hourly rendering, OHLC validation, duplicate/truncated-response rejection, partial weekly candles and failed-refresh cache retention. The existing model and pipeline tests remain part of the regression suite. Full run: 122 passed, one pre-existing skip; the focused landing tests also pass after the final control adjustment.
+Tests cover the landing action, top navigation, theme toggle, all three workflow dialogs, reader/developer separation, indicator reference views, quote changes, daily/weekly/hourly rendering, OHLC validation, duplicate/truncated-response rejection, partial weekly candles and failed-refresh cache retention. The existing model and pipeline tests remain part of the regression suite. Full run: 126 passed, one pre-existing skip. Package construction and the deployment startup command also pass; see `TOP_NAVIGATION_REFINEMENT.md`.
 
 Browser-level visual review is still required before merging/deploying. AppTest verifies rendered application elements and callbacks, not pixel-level appearance, mouse-wheel behaviour or scroll animation. No merge or deployment is included in this change.
