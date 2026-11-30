@@ -6,12 +6,16 @@ from .store import Store
 
 def main():
     p=argparse.ArgumentParser(description='ATLAS V3 development commands')
-    p.add_argument('command',choices=['doctor','reconcile-market','import-context','fundamentals','news','download-market','build-market','sync','restore','develop','validate-policy','benchmark','forecast','score-outcomes'])
+    p.add_argument('command',choices=['doctor','refresh-display','reconcile-market','import-context','fundamentals','news','download-market','build-market','sync','restore','develop','validate-policy','benchmark','forecast','score-outcomes'])
     p.add_argument('--root',type=Path,default=Path.cwd());p.add_argument('--offline',action='store_true');p.add_argument('--ai',action='store_true')
-    p.add_argument('--start',default='2008-01-01');p.add_argument('--end');p.add_argument('--role',choices=['reader','worker','curator'],default='reader')
+    p.add_argument('--contract',help='Optional CL contract for the display-only hourly chart');p.add_argument('--start',default='2008-01-01');p.add_argument('--end');p.add_argument('--role',choices=['reader','worker','curator'],default='reader')
     args=p.parse_args();r=args.root.resolve();settings(r)
     try:
         if args.command=='doctor':out=pipeline.doctor(r)
+        elif args.command=='refresh-display':
+            from .display_data import refresh
+            if not args.end:raise ValueError('Provide --start and --end for display history')
+            out=refresh(r,args.start,args.end,args.contract)
         elif args.command=='reconcile-market':
             from .reconcile import reconcile
             out=reconcile(r)

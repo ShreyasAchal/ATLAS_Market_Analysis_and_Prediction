@@ -6,7 +6,7 @@ import plotly.graph_objects as go
 from atlas.storage import read_json
 from atlas.settings import verify_password
 from .pipeline import doctor
-from . import ui
+from . import ui, market_view, introduction
 
 NOTES={
  'crude':'Commercial crude held in storage, excluding the strategic reserve. A build can indicate supply exceeding refinery demand; imports and refinery activity help explain why.',
@@ -119,6 +119,7 @@ def spot_chart(root,height=330):
     st.caption('EIA Cushing WTI spot · USD/barrel · observations through '+ui.date(context.get('price_cutoff_date'))+'. Shading shows the observed daily-price range. This is historical spot data, not a live CL futures chart.')
 
 def market_chart(root,m,snapshot):
+    if market_view.chart(root,key='chart_'+st.session_state.get('workspace','Overview')):return
     path=root/'data/v3/finz/bars.parquet';dataset=root/'data/v3/market_dataset.parquet'
     if snapshot or not path.exists() or not dataset.exists():
         st.markdown('**WTI spot · the year in perspective**');spot_chart(root);return
@@ -150,7 +151,7 @@ def overview(root,f,n,m,snapshot):
         with st.container(border=True):
             st.markdown('**How to read this workspace**')
             st.caption('Market data provides the estimate. EIA fundamentals and news help you examine whether the surrounding evidence agrees. Their different time windows remain separate.')
-            if st.button('How the components connect',width='stretch'):detail('Three views, separate roles','The market model estimates direction over three trading sessions. Fundamentals assess weekly EIA conditions. News describes event context. A supporting or opposing check is shown only when their information windows overlap. The three are not averaged into one probability.')
+            st.button('How the components connect',width='stretch',on_click=introduction.open_intro)
     ui.section('02','Independent context')
     a,b=st.columns(2,gap='medium')
     with a:
@@ -319,12 +320,28 @@ def developer(root,f,n):
     if st.button('? Inspect fundamentals evidence'):detail('Fundamentals diagnostics',f)
     st.caption('Refresh, training and outcome scoring are explicit terminal operations. Opening a page never trains a model.')
 
+def landing(root,m,snapshot):
+    ui.html('<section class="atlas-hero"><div class="hero-kicker">ENERGY INTELLIGENCE / INDEPENDENT RESEARCH</div><div class="atlas-hero-title">ATLAS</div><p class="atlas-hero-subtitle">Understand crude oil through price, fundamentals and the events shaping its future.</p></section>')
+    left,right=st.columns([3,1],gap='large')
+    with left:
+        with st.container(border=True):market_chart(root,m,snapshot)
+    with right:
+        with st.container(border=True):market_view.pulse(root)
+    _,centre,_=st.columns([1,1,1])
+    with centre:
+        st.button('Start analysis →',type='primary',width='stretch',on_click=goto,args=('Overview',))
+        st.button('Discover how ATLAS works',width='stretch',on_click=introduction.open_intro)
+    st.caption('Explore the chart, then open the research workspace. Observations carry their own dates; the market clock does not imply that prices are live.')
+
+
 def main(root):
     ui.style();dev=time.time()<st.session_state.get('v3_expires',0);snapshot=os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1'
     with st.sidebar:
         ui.html('<div class="wordmark">ATLAS</div><div class="brand-caption">ENERGY & MARKET RESEARCH</div><div class="sidebar-rule"></div><div class="sidebar-label">RESEARCH WORKSPACE</div>')
-        choices=['Overview','Fundamentals','News & context','Market data']+(['Developer tools'] if dev else [])
-        if st.session_state.get('workspace') not in choices:st.session_state['workspace']='Overview'
+        st.toggle('Dark appearance',value=True,key='dark_appearance')
+        choices=['Home','Overview','Fundamentals','News & context','Market data']+(['Developer tools'] if dev else [])
+        if 'workspace' not in st.session_state:st.session_state['workspace']='Home'
+        elif st.session_state['workspace'] not in choices:st.session_state['workspace']='Overview'
         page=st.radio('Workspace',choices,key='workspace',label_visibility='collapsed')
         ui.html('<div class="sidebar-rule"></div><div class="sidebar-label">COVERAGE</div><div class="sidebar-note">WTI crude oil<br>Daily observations<br>Three-session market horizon</div><div class="sidebar-rule"></div>')
         if dev:
@@ -335,6 +352,10 @@ def main(root):
     f=load(root,'data/v3/fundamentals.json',{});n=load(root,'data/v3/news.json',{});m=load(root,'data/v3/forecast.json',{});evaluation=load(root,'artifacts/v3/research_summary.json',{})
     now=pd.Timestamp.now(tz='UTC')
     if f.get('next_release_at') and now>=pd.Timestamp(f['next_release_at']):f=dict(f,historical_only=True)
+    if page=='Home':
+        landing(root,m,snapshot)
+        if st.session_state.get('atlas_intro'):introduction.show()
+        return
     ui.html('<div class="eyebrow">WTI CRUDE OIL &nbsp; / &nbsp; '+ui.text(page.upper())+'</div>');st.title(TITLES[page][0]);ui.html('<p class="page-deck">'+ui.text(TITLES[page][1])+'</p>')
     ui.html('<div class="status-strip">'+ui.badge('Saved research snapshot' if snapshot else 'Research prototype','amber')+'<span><strong>Market horizon</strong> &nbsp;3 trading sessions</span><span><strong>EIA observation</strong> &nbsp;'+ui.text(ui.date(f.get('observed_week')))+'</span><span><strong>Mode</strong> &nbsp;'+('Developer' if dev else 'Reader')+'</span></div>')
     if snapshot:st.caption('Saved observations · no live refresh in this preview. Dates on each panel show the evidence available.')
@@ -343,4 +364,5 @@ def main(root):
     elif page=='News & context':news(root,n,dev)
     elif page=='Market data':market(root,m,evaluation,dev,snapshot)
     else:developer(root,f,n)
+    if st.session_state.get('atlas_intro'):introduction.show()
     ui.html('<div class="footer"><span>ATLAS &nbsp; / &nbsp; Energy intelligence</span><span>Research estimates · not trading recommendations</span></div>')

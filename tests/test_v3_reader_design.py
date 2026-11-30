@@ -12,7 +12,7 @@ def reader(monkeypatch):
 def test_reader_pages_do_not_expose_raw_records_or_evaluation_grid(monkeypatch):
     app=reader(monkeypatch)
     assert 'Developer tools' not in app.sidebar.radio[0].options
-    for page in ['Overview','Fundamentals','News & context','Market data']:
+    for page in ['Home','Overview','Fundamentals','News & context','Market data']:
         app.sidebar.radio[0].set_value(page).run();assert not app.exception
         assert len(app.json)==0
         assert not any(b.label=='Understand these results' for b in app.button)
@@ -24,6 +24,7 @@ def test_reader_pages_do_not_expose_raw_records_or_evaluation_grid(monkeypatch):
 
 def test_context_navigation_and_indicator_dialog(monkeypatch):
     app=reader(monkeypatch)
+    app.sidebar.radio[0].set_value('Overview').run()
     next(b for b in app.button if b.label=='Explore fundamentals →').click().run()
     assert app.sidebar.radio[0].value=='Fundamentals'
     next(b for b in app.button if b.key=='indicator_crude').click().run()

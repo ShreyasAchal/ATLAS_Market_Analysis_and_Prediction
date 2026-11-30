@@ -1,0 +1,11 @@
+/* Landing design and native scroll-linked typography, with a static fallback. */
+.atlas-hero{position:relative;text-align:center;padding:3rem 0 2rem;min-height:330px;overflow:hidden}
+.atlas-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,#b6924730,transparent 65%);pointer-events:none}
+.atlas-hero-title{position:relative;font-family:Georgia,serif;font-weight:400;font-size:clamp(5rem,15vw,12rem);letter-spacing:.14em;line-height:1.1;color:var(--ink);transform-origin:50% 0;margin:0;padding-left:.14em}
+.atlas-hero-subtitle{position:relative;color:var(--muted);font-size:1rem;max-width:650px;margin:1.7rem auto 1rem;line-height:1.8}
+.hero-kicker{position:relative;color:var(--gold);font-size:.64rem;letter-spacing:.25em;margin-bottom:24px}
+@supports(animation-timeline:scroll()){@media(prefers-reduced-motion:no-preference){.atlas-hero-title{animation:atlas-shrink linear both;animation-timeline:scroll(nearest block);animation-range:0px 440px}@keyframes atlas-shrink{from{transform:scale(1);letter-spacing:.14em}to{transform:scale(.48);letter-spacing:.06em}}}}
+.agent-icon{width:38px;height:38px;flex-shrink:0;color:var(--gold)}.agent-heading{display:flex;gap:12px;align-items:center;margin:8px 0 16px}.quote-row{display:flex;justify-content:space-between;gap:15px;font-size:.8rem;margin-top:20px}.quote-row strong{font-variant-numeric:tabular-nums;color:var(--ink);font-size:1.2rem}.intro-title{font-family:Georgia,serif;font-size:1.7rem;color:var(--ink)}
+[data-testid="stDialog"] [role="dialog"]{width:min(1180px,94vw)!important;max-width:1180px!important;max-height:90vh;overflow:auto}
+[data-testid="stMarkdownContainer"], [data-testid="stMetricLabel"], [data-testid="stMetricValue"], [data-testid="stWidgetLabel"]{color:var(--ink)}
+@media(max-width:760px){.atlas-hero{min-height:240px;padding-top:2rem}.atlas-hero-subtitle{font-size:.86rem}.agent-heading{margin-top:0}.block-container{padding-inline:1rem!important}[data-testid="stDialog"] [role="dialog"]{width:96vw!important}.atlas-hero-title{font-size:20vw}}

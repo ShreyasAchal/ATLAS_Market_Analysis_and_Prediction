@@ -7,8 +7,10 @@ import pandas as pd
 import streamlit as st
 ASSETS=Path(__file__).parent/'assets'
 
+def dark():return st.session_state.get('dark_appearance',True)
+
 def style():
-    st.markdown('<style>'+(ASSETS/'fonts.css').read_text()+'\n'+(ASSETS/'dashboard.css').read_text()+'</style>',unsafe_allow_html=True)
+    st.markdown('<style>'+(ASSETS/'fonts.css').read_text()+'\n'+(ASSETS/'dashboard.css').read_text()+'\n'+(ASSETS/'trading.css').read_text()+('\n'+(ASSETS/'dark.css').read_text() if dark() else '')+'</style>',unsafe_allow_html=True)
 
 def html(s):st.markdown(s,unsafe_allow_html=True)
 def text(s):return escape(str(s))
@@ -25,11 +27,17 @@ def badge(label,tone='gray'):
 def section(n,title):html(f'<div class="section-heading"><span class="section-index">{text(n)}</span><span class="section-title">{text(title)}</span></div>')
 def panel(label,value,note='',tag=None,tone='gray'):
     html(f'<div class="stat-label">{text(label)}</div><div class="stat-value">{text(value)}</div>'+ (badge(tag,tone) if tag else '')+f'<p class="stat-note">{text(note)}</p>')
-def chart(fig,height=330):
-    fig.update_layout(template='plotly_white',height=height,margin=dict(l=8,r=12,t=20,b=20),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',font=dict(family='Atlas Sans, sans-serif',color='#344e43',size=12),colorway=['#20584c','#b58b46','#698a7b','#ad6c58'],hovermode='x unified',hoverlabel=dict(bgcolor='#fffef9',font_size=12),legend=dict(orientation='h',y=-.16,x=0,font_size=11),modebar=dict(bgcolor='rgba(0,0,0,0)'))
+def chart(fig,height=330,interactive=False):
+    ink="#d9dfdc" if dark() else "#344e43"; grid="#333b3e" if dark() else "#e3e7de"
+    if dark():
+        for trace in fig.data:
+            if hasattr(trace,"line") and getattr(trace.line,"color",None)=="#20584c":trace.line.color="#9ed3b8"
+            if hasattr(trace,"fillcolor") and trace.fillcolor:trace.fillcolor="rgba(137,185,155,.15)"
+    fig.update_layout(template='plotly_dark' if dark() else 'plotly_white',height=height,margin=dict(l=8,r=12,t=20,b=20),paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',font=dict(family='Atlas Sans, sans-serif',color=ink,size=12),colorway=['#20584c','#b58b46','#698a7b','#ad6c58'],hovermode='x unified',hoverlabel=dict(bgcolor='#1c2326' if dark() else '#fffef9',font_size=12),legend=dict(orientation='h',y=-.16,x=0,font_size=11),modebar=dict(bgcolor='rgba(0,0,0,0)'))
+    fig.update_layout(xaxis_rangeselector=dict(bgcolor='#242d31' if dark() else '#edf1e9',activecolor='#665d43' if dark() else '#d5e1d0',font=dict(color=ink)))
     fig.update_xaxes(showgrid=False,zeroline=False,showline=False)
-    fig.update_yaxes(gridcolor='#e3e7de',zeroline=False,automargin=True)
-    st.plotly_chart(fig,width='stretch',config={'displaylogo':False,'scrollZoom':False,'modeBarButtonsToRemove':['select2d','lasso2d']})
+    fig.update_yaxes(gridcolor=grid,zeroline=False,automargin=True)
+    st.plotly_chart(fig,width='stretch',config={'displaylogo':False,'scrollZoom':interactive,'modeBarButtonsToRemove':['select2d','lasso2d']})
 def source(label,url,key=None):
     if isinstance(url,str) and urlparse(url).scheme in ('https','http'):st.link_button(label,url,width='stretch')
     else:st.caption('Original source link unavailable.')
