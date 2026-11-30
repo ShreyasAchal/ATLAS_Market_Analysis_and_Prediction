@@ -1,0 +1,11 @@
+{
+  "model_sha256": "16dcba8476497f70f5147678d0eb0c0b94f73d36e56726d65be83289bd92d2be",
+  "policy_sha256": "457a0e7277e97090c690823d6000f0780a95f69c07531b1f48da433d9d40f080",
+  "policy_id": "09008cd1673f3c104513f7534b163fd52b6f186f3ae10c227a94c3a34addd1c8",
+  "sklearn_version": "1.8.0",
+  "reference_sha256": {
+    "config/v3/sessions.csv": "86a76a333bd59fc32d41a00caef4b050e93e76a8d0c9611e052ff31122086fcf",
+    "config/v3/expiries.csv": "84976c7ef708a945ddfdfe347e5acd9a5092efed278c5048ccbed4e3903b0570"
+  },
+  "notice": "Approved research artifact only. Hash verification precedes deserialization. Online operations never retrain."
+}

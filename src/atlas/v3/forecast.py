@@ -8,7 +8,7 @@ from .evaluation import make_model,split_for_refit,temperature,fit_temperature
 from .store import Store
 
 
-def generate(root,now=None):
+def generate(root,now=None,bundle_loader=None):
     now=pd.Timestamp(now or utc_now())
     if now.tzinfo is None:raise ValueError('Issue time requires timezone')
     out=root/'data/v3/forecast.json';policy_path=root/'artifacts/v3/frozen_policy.json'
@@ -20,6 +20,7 @@ def generate(root,now=None):
         return state
     if not policy_path.exists():return waiting('Policy validation and model freeze not completed')
     primary=(root/'config/v3/market_primary.json').exists()
+    if bundle_loader is not None and not primary:return waiting('Online inference requires the approved primary policy')
     if primary:
         from .primary import policy as primary_policy
         policy=primary_policy(root)
@@ -52,7 +53,8 @@ def generate(root,now=None):
         raw=pd.read_parquet(root/'data/v3/finz/bars.parquet')
         selected=raw[(pd.to_datetime(raw.date)==reference)&raw.contract.eq(row.contract)]
         if len(selected)!=1 or selected.iloc[0]['status']!='final' or not np.isclose(float(selected.iloc[0].close),float(row.close),rtol=0,atol=1e-10):return waiting('Rebuild market dataset: current raw bar and features disagree')
-        bundle=fitted(root,enhanced,refit,policy)
+        bundle=bundle_loader(reference) if bundle_loader is not None else fitted(root,enhanced,refit,policy)
+        refit=pd.Timestamp(bundle['refit_date'])
         p,comparisons=predict(bundle,current,policy);supported=bundle['supported'];model_signature=bundle['signature']
     else:
         matured=d.dropna(subset=FEATURES+['z','target_date'])
