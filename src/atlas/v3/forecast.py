@@ -12,9 +12,10 @@ def generate(root,now=None,bundle_loader=None):
     now=pd.Timestamp(now or utc_now())
     if now.tzinfo is None:raise ValueError('Issue time requires timezone')
     out=root/'data/v3/forecast.json';policy_path=root/'artifacts/v3/frozen_policy.json'
-    def waiting(reason):
+    def waiting(reason,diagnostics=None):
         old=read_json(out) if out.exists() else None
         state={'status':'waiting_for_updated_data','reason':reason,'checked_at':now.isoformat(),'last_forecast_id':old.get('id') if old else None}
+        if diagnostics is not None:state['diagnostics']=diagnostics
         if old and pd.Timestamp(old['target_close_at'])<now:state['status']='historical_forecast_outcome_pending'
         write_json(root/'data/v3/market_status.json',state)
         return state
@@ -38,7 +39,16 @@ def generate(root,now=None,bundle_loader=None):
     if ny.date()<=ref_ny.date() or ny.hour<8:return waiting('Awaiting next-day 08:00 New York final-bar check')
     d=pd.read_parquet(root/'data/v3/market_dataset.parquet');d['date']=pd.to_datetime(d.date);d['target_date']=pd.to_datetime(d.target_date)
     row=d[d.date==reference]
-    if len(row)!=1:return waiting('Required final contract bars or features unavailable')
+    if len(row)!=1:
+        raw_path=root/'data/v3/finz/bars.parquet';diagnostics={'required_session':str(reference.date()),'eligible_rows_for_session':len(row),'latest_feature_session':str(d.date.max().date()) if not d.empty else None}
+        if raw_path.exists():
+            raw=pd.read_parquet(raw_path);raw['date']=pd.to_datetime(raw.date)
+            recent=raw[raw.date==reference]
+            diagnostics['provider_status_counts']=recent.status.fillna('missing').value_counts().to_dict()
+            diagnostics['latest_raw_session']=str(raw.date.max().date()) if not raw.empty else None
+        audit=root/'data/v3/market_quality.json'
+        if audit.exists():diagnostics['exclusion_reasons']=[x for x in read_json(audit).get('excluded_origins',[]) if str(x.get('date'))[:10]==str(reference.date())]
+        return waiting('Required final contract bars or features unavailable',diagnostics)
     row=row.iloc[0];future=sessions[sessions>reference][:3]
     if len(future)!=3:return waiting('Verified calendar does not cover the target')
     expiry=pd.Timestamp(expiries.set_index('contract').loc[row.contract,'last_trade_date'])

@@ -75,6 +75,10 @@ def resolve_root(repo):
     return Path(old) if old and (Path(old)/'.cloud_ready').exists() else repo
 
 
+def remember_preview():
+    st.session_state.cloud_preview=st.session_state.cloud_preview_widget
+
+
 def controls(repo):
     from .cloud_operations import ACTIONS,execute
     st.subheader('Online data operations')
@@ -98,7 +102,10 @@ def controls(repo):
             except cloud.CloudError as error:st.error(str(error))
             except Exception:st.error('Bundle upload failed. Previous release retained; check the bundle and storage configuration.')
     else:
-        st.toggle('Preview saved cloud data in this session',key='cloud_preview')
+        if os.getenv('ATLAS_RESEARCH_SNAPSHOT')=='1':
+            st.session_state.cloud_preview_widget=st.session_state.get('cloud_preview',False)
+            st.toggle('Preview saved cloud data in this session',key='cloud_preview_widget',on_change=remember_preview)
+        else:st.caption('Saved cloud data is already enabled for all visitors; no preview switch is needed.')
         st.caption('Keep ATLAS_RESEARCH_SNAPSHOT="1" until the preview is checked. Setting it to "0" enables saved cloud data for all visitors.')
         use_ai=st.checkbox('Include Groq commentary for fundamentals/news',value=True)
         for row in [ACTIONS[:3],ACTIONS[3:]]:

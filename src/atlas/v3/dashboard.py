@@ -176,6 +176,22 @@ def overview(root,f,n,m,snapshot):
         check=lambda direction,start,end,available:context_check(m['direction'],direction,m['reference_close_at'],m['target_close_at'],start,end,available)
         st.caption('Fundamentals: '+check(f.get('label','unavailable'),f.get('release_at'),f.get('next_release_at'),bool(f) and not f.get('historical_only',True))+' · News: '+check(n.get('direction','unavailable'),n.get('week_start'),n.get('week_end'),n.get('coverage')=='complete'))
 
+@st.dialog('Tentative forecast',width='large')
+def tentative_detail(f):
+    from .tentative import groups
+    st.subheader('What this week’s changes may imply')
+    st.caption('Observation week ending '+ui.date(f.get('observed_week'))+' · Conditional price pressure, not a calibrated forecast.')
+    st.info('These readings describe the direction of weekly changes, even when they are ordinary seasonal movements. They do not change the main assessment, market probabilities or confirmation checks.')
+    if f.get('historical_only'):st.warning('This report is historical context; these indications are not a current-week forecast.')
+    for row in groups(f.get('comparisons',{})):
+        tone={'Bullish':'green','Bearish':'red','Mixed':'amber'}.get(row['indication'],'gray')
+        with st.container(border=True):
+            ui.html('<strong>'+ui.text(row['group'])+'</strong> &nbsp; '+ui.badge(row['indication'],tone))
+            st.write(row['observed']);st.write(row['explanation'])
+            st.caption('Seasonal levels: '+row['seasonal'])
+            for i,url in enumerate(dict.fromkeys(row['sources'])):ui.source('EIA evidence '+str(i+1)+' ↗',url)
+    st.caption('Read the groups together: no vote count, overall percentage or causal attribution is calculated. Expectations, seasonality and already-priced-in information can reverse the market reaction.')
+
 def indicator_reference(root,f,key,snapshot):
     from .fundamentals import INDICATORS,stats
     evidence=f.get('comparisons',{});item=evidence.get(key,{})
@@ -231,7 +247,11 @@ def fundamentals(root,f,dev,snapshot,view='Weekly report'):
             st.caption('Week ending '+ui.date(f.get('observed_week'))+' · Published '+ui.date(f.get('release_at')))
             if f.get('next_release_at'):st.caption('Assessment window ends '+ui.date(f['next_release_at']))
             else:st.caption('Publication window is unverified. This is historical context, not a current weekly confirmation.')
-            if f.get('warnings') and st.button('Assessment limitations'):detail('What this assessment cannot establish','\n\n'.join(f['warnings']))
+            limits,tentative=st.columns(2)
+            with limits:
+                if st.button('Assessment limitations'):detail('What this assessment cannot establish','\n\n'.join(f.get('warnings') or ['The assessment is conditional and is not a price probability.']))
+            with tentative:
+                if st.button('Tentative forecast'):tentative_detail(f)
         with b:
             with st.container(key='panel_report'):
                 st.markdown('**Report & interpretation**');ui.source('Read the EIA weekly report ↗',f.get('source_url'))
